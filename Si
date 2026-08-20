@@ -1,13 +1,84 @@
-Buenas tardes, Johanna.
+## HU DSKP-5102 — Ajuste campo Tipo ID
 
-Espero que te encuentres muy bien.
+| # | Caso | Qué valida |
+|---|---|---|
+| 1 | Comprobar envío del dato tipo de ID al **aplicar** pignoración | Que el campo se envíe correctamente al iniciar/aplicar la pignoración |
+| 2 | Comprobar envío del dato tipo de ID al **usar** pignoración | Que el campo se envíe correctamente al usar una pignoración ya aplicada |
+| 3 | Validar transacción **exitosa** con el nuevo campo | Camino feliz: la transacción se completa bien con el campo nuevo |
+| 4 | Validar transacción **fallida** con el nuevo campo | Comportamiento cuando la transacción es rechazada, con el campo presente |
+| 5 | Validar transacción por **timeout** con el nuevo campo | Comportamiento cuando no hay respuesta a tiempo, con el campo presente |
 
-Quisiera consultarte cómo ha estado funcionando la última versión de la automatización de tipología que les entregué. Me gustaría saber si ha presentado algún inconveniente o si, por el contrario, ha estado operando correctamente.
+---
 
-Tengo entendido que actualmente te encuentras disfrutando de tus vacaciones, por lo que no hay ningún afán con la respuesta. Quería dejar este correo únicamente como recordatorio para cuando estés de regreso y tengas disponibilidad.
+## HU DSKP-5143 (Empresas) — Transacción enviada de llaves
 
-Muchas gracias de antemano. Quedo atento a tus comentarios.
+Los 48 casos comprueban el mismo dato (**A2A transferencia offUs**) variando canal, functionName y tipo (P2P/P2M):
 
-Saludos cordiales,
+| # | Canal | functionName | Tipo |
+|---|---|---|---|
+| 1 | PN-SUPERAPP | SPI_LLAVES_TRX | P2P |
+| 2 | PN-SUPERAPP | SPI_LLAVES_TRX | P2M |
+| 3 | PN-SUPERAPP | SPI_TC_LLAVES_TRX | P2P |
+| 4 | PN-SUPERAPP | SPI_TC_LLAVES_TRX | P2M |
+| 5 | PN-SUPERAPP | SPI_CX_LLAVES_TRX | P2P |
+| 6 | PN-SUPERAPP | SPI_CX_LLAVES_TRX | P2M |
+| 7 | PN-SUPERAPP | SPI_ADN_LLAVES_TRX | P2P |
+| 8 | PN-SUPERAPP | SPI_ADN_LLAVES_TRX | P2M |
+| 9 | PN-SUPERAPP | SPI_ADP_LLAVES_TRX | P2P |
+| 10 | PN-SUPERAPP | SPI_ADP_LLAVES_TRX | P2M |
+| 11 | PN-SUPERAPP | QRCODE_LLAVES_TRX | P2P |
+| 12 | PN-SUPERAPP | QRCODE_LLAVES_TRX | P2M |
+| 13 | PJ-CORP | PAGO_NOMINA_LLAVES | P2P |
+| 14 | PJ-CORP | PAGO_NOMINA_LLAVES | P2M |
+| 15 | PJ-CORP | PAGO_PROVEEDORES_LLAVES | P2P |
+| 16 | PJ-CORP | PAGO_PROVEEDORES_LLAVES | P2M |
+| 17 | PJ-CORP | TRANSFERENCIA_LLAVES | P2P |
+| 18 | PJ-CORP | TRANSFERENCIA_LLAVES | P2M |
+| 19 | PJ-EMPR | PAGO_NOMINA_LLAVES | P2P |
+| 20 | PJ-EMPR | PAGO_NOMINA_LLAVES | P2M |
+| 21 | PJ-EMPR | PAGO_PROVEEDORES_LLAVES | P2P |
+| 22 | PJ-EMPR | PAGO_PROVEEDORES_LLAVES | P2M |
+| 23 | PJ-EMPR | TRANSFERENCIA_LLAVES | P2P |
+| 24 | PJ-EMPR | TRANSFERENCIA_LLAVES | P2M |
+| 25 | PJ-PYME | PAGO_NOMINA_LLAVES | P2P |
+| 26 | PJ-PYME | PAGO_NOMINA_LLAVES | P2M |
+| 27 | PJ-PYME | PAGO_PROVEEDORES_LLAVES | P2P |
+| 28 | PJ-PYME | PAGO_PROVEEDORES_LLAVES | P2M |
+| 29 | PJ-PYME | TRANSFERENCIA_LLAVES | P2P |
+| 30 | PJ-PYME | TRANSFERENCIA_LLAVES | P2M |
+| 31 | PJ-H2H | PAGO_NOMINA_LLAVES | P2P |
+| 32 | PJ-H2H | PAGO_NOMINA_LLAVES | P2M |
+| 33 | PJ-H2H | PAGO_PROVEEDORES_LLAVES | P2P |
+| 34 | PJ-H2H | PAGO_PROVEEDORES_LLAVES | P2M |
+| 35 | PJ-H2H | TRANSFERENCIA_LLAVES | P2P |
+| 36 | PJ-H2H | TRANSFERENCIA_LLAVES | P2M |
+| 37 | PJ-EXT-API | PAGO_NOMINA_LLAVES | P2P |
+| 38 | PJ-EXT-API | PAGO_NOMINA_LLAVES | P2M |
+| 39 | PJ-EXT-API | PAGO_PROVEEDORES_LLAVES | P2P |
+| 40 | PJ-EXT-API | PAGO_PROVEEDORES_LLAVES | P2M |
+| 41 | PJ-EXT-API | TRANSFERENCIA_LLAVES | P2P |
+| 42 | PJ-EXT-API | TRANSFERENCIA_LLAVES | P2M |
+| 43 | PJ-H2H-API | PAGO_NOMINA_LLAVES | P2P |
+| 44 | PJ-H2H-API | PAGO_NOMINA_LLAVES | P2M |
+| 45 | PJ-H2H-API | PAGO_PROVEEDORES_LLAVES | P2P |
+| 46 | PJ-H2H-API | PAGO_PROVEEDORES_LLAVES | P2M |
+| 47 | PJ-H2H-API | TRANSFERENCIA_LLAVES | P2P |
+| 48 | PJ-H2H-API | TRANSFERENCIA_LLAVES | P2M |
+| 49 | GLOBAL_TRANSFER | MBIT_LLAVES_TRANSFER | P2P |
+| 50 | GLOBAL_TRANSFER | MBIT_LLAVES_TRANSFER | P2M |
 
-Jonathan Mahecha
+*(Nota: conté 50, no 48 — el documento trae 50 líneas en esta HU; ajusto el total general más abajo.)*
+
+---
+
+## HU DSKP-5146 (Empresas) — Envío campo llave en transacción recibida
+
+| # | Caso | Qué valida |
+|---|---|---|
+| 1 | Comprobar envío del id de la llave — PAIN001 **P2P** desde Redeban | Transacción entrante persona a persona |
+| 2 | Comprobar envío del id de la llave — PAIN001 **P2M** desde Redeban | Transacción entrante persona a comercio |
+| 3 | Comprobar envío del id de la llave — PAIN001 **B2B** desde Redeban | Transacción entrante negocio a negocio |
+
+---
+
+**Total corregido: 58 casos** (5 + 50 + 3), no 56 como dije antes — el ajuste está en la HU-5143.
