@@ -82,3 +82,45 @@ Los 48 casos comprueban el mismo dato (**A2A transferencia offUs**) variando can
 ---
 
 **Total corregido: 58 casos** (5 + 50 + 3), no 56 como dije antes — el ajuste está en la HU-5143.
+
+
+
+
+## Resumen por HU
+
+### HU DSKP-5102 — Ajuste campo Tipo ID
+**5 casos.** Enfocada en validar que el nuevo campo "Tipo ID" se envíe correctamente a las APIs privadas al usar/aplicar **pignoración**, cubriendo:
+- Envío del dato en 2 escenarios de pignoración (aplicar / usar)
+- Transacción exitosa con el nuevo campo
+- Transacción fallida con el nuevo campo
+- Transacción por timeout con el nuevo campo
+
+**Cobertura:** camino feliz + 2 casos negativos (fallo y timeout) — buena cobertura de éxito/error/tiempo de espera.
+
+---
+
+### HU DSKP-5143 (Empresas) — Ajuste en caso de uso en transacción enviada de llaves
+**48 casos.** Todos siguen el mismo patrón: *comprobar dato A2A transferencia offUs* variando tres dimensiones:
+
+| Dimensión | Valores que varían |
+|---|---|
+| **Canal** | PN-SUPERAPP, PJ-CORP, PJ-EMPR, PJ-PYME, PJ-H2H, PJ-EXT-API, PJ-H2H-API, GLOBAL_TRANSFER |
+| **functionName** | SPI_LLAVES_TRX, SPI_TC_LLAVES_TRX, SPI_CX_LLAVES_TRX, SPI_ADN_LLAVES_TRX, SPI_ADP_LLAVES_TRX, QRCODE_LLAVES_TRX, PAGO_NOMINA_LLAVES, PAGO_PROVEEDORES_LLAVES, TRANSFERENCIA_LLAVES, MBIT_LLAVES_TRANSFER |
+| **Tipo de transacción** | P2P / P2M |
+
+**Es esencialmente una matriz combinatoria**: cada canal soporta ciertos functionNames, y cada combinación se prueba en P2P y P2M. Es el clásico caso de **tabla de decisión / combinación de parámetros**, no 48 casos distintos en lógica sino la misma validación repetida sobre cada combinación válida de canal × función × tipo.
+
+---
+
+### HU DSKP-5146 (Empresas) — Envío campo llave en transacción recibida en Davivienda
+**3 casos.** Valida el envío del **id de la llave** al recibir una transacción PAIN001 desde **Redeban**, cubriendo los 3 tipos de transacción:
+- P2P
+- P2M
+- B2B
+
+---
+
+## Observación general
+En total son **56 casos** documentados. La HU-5143 concentra el 85% del volumen porque es una matriz de combinaciones (canal × functionName × tipo), mientras que 5102 y 5146 son más acotadas y ya cubren camino feliz + negativos/variantes de forma directa.
+
+¿Quieres que te ayude a redactar estos como casos de prueba formales (con precondición/pasos/datos/resultado esperado) usando tu plantilla, o el resumen era para otro propósito (ej. reportar avance, estimar esfuerzo)?
