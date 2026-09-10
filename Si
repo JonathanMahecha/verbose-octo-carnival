@@ -1,72 +1,56 @@
-HU DSKP-5102 — Ajuste campo Tipo ID
+Configurar json en la lambda de entretenimiento
 
-1. Comprobar envío del dato tipo de ID al aplicar pignoración — Que el campo se envíe correctamente al iniciar/aplicar la pignoración
-2. Comprobar envío del dato tipo de ID al usar pignoración — Que el campo se envíe correctamente al usar una pignoración ya aplicada
-3. Validar transacción exitosa con el nuevo campo — Camino feliz: la transacción se completa bien con el campo nuevo
-4. Validar transacción fallida con el nuevo campo — Comportamiento cuando la transacción es rechazada, con el campo presente
-5. Validar transacción por timeout con el nuevo campo — Comportamiento cuando no hay respuesta a tiempo, con el campo presente
 
-HU DSKP-5143 (Empresas) — Transacción enviada de llaves
 
-Los 50 casos comprueban el mismo dato (A2A transferencia offUs) variando canal, functionName y tipo (P2P/P2M):
+Detalles clave
+Field Tab
+Cycle Time
+Descripción
 
-1. PN-SUPERAPP - SPI_LLAVES_TRX - P2P
-2. PN-SUPERAPP - SPI_LLAVES_TRX - P2M
-3. PN-SUPERAPP - SPI_TC_LLAVES_TRX - P2P
-4. PN-SUPERAPP - SPI_TC_LLAVES_TRX - P2M
-5. PN-SUPERAPP - SPI_CX_LLAVES_TRX - P2P
-6. PN-SUPERAPP - SPI_CX_LLAVES_TRX - P2M
-7. PN-SUPERAPP - SPI_ADN_LLAVES_TRX - P2P
-8. PN-SUPERAPP - SPI_ADN_LLAVES_TRX - P2M
-9. PN-SUPERAPP - SPI_ADP_LLAVES_TRX - P2P
-10. PN-SUPERAPP - SPI_ADP_LLAVES_TRX - P2M
-11. PN-SUPERAPP - QRCODE_LLAVES_TRX - P2P
-12. PN-SUPERAPP - QRCODE_LLAVES_TRX - P2M
-13. PJ-CORP - PAGO_NOMINA_LLAVES - P2P
-14. PJ-CORP - PAGO_NOMINA_LLAVES - P2M
-15. PJ-CORP - PAGO_PROVEEDORES_LLAVES - P2P
-16. PJ-CORP - PAGO_PROVEEDORES_LLAVES - P2M
-17. PJ-CORP - TRANSFERENCIA_LLAVES - P2P
-18. PJ-CORP - TRANSFERENCIA_LLAVES - P2M
-19. PJ-EMPR - PAGO_NOMINA_LLAVES - P2P
-20. PJ-EMPR - PAGO_NOMINA_LLAVES - P2M
-21. PJ-EMPR - PAGO_PROVEEDORES_LLAVES - P2P
-22. PJ-EMPR - PAGO_PROVEEDORES_LLAVES - P2M
-23. PJ-EMPR - TRANSFERENCIA_LLAVES - P2P
-24. PJ-EMPR - TRANSFERENCIA_LLAVES - P2M
-25. PJ-PYME - PAGO_NOMINA_LLAVES - P2P
-26. PJ-PYME - PAGO_NOMINA_LLAVES - P2M
-27. PJ-PYME - PAGO_PROVEEDORES_LLAVES - P2P
-28. PJ-PYME - PAGO_PROVEEDORES_LLAVES - P2M
-29. PJ-PYME - TRANSFERENCIA_LLAVES - P2P
-30. PJ-PYME - TRANSFERENCIA_LLAVES - P2M
-31. PJ-H2H - PAGO_NOMINA_LLAVES - P2P
-32. PJ-H2H - PAGO_NOMINA_LLAVES - P2M
-33. PJ-H2H - PAGO_PROVEEDORES_LLAVES - P2P
-34. PJ-H2H - PAGO_PROVEEDORES_LLAVES - P2M
-35. PJ-H2H - TRANSFERENCIA_LLAVES - P2P
-36. PJ-H2H - TRANSFERENCIA_LLAVES - P2M
-37. PJ-EXT-API - PAGO_NOMINA_LLAVES - P2P
-38. PJ-EXT-API - PAGO_NOMINA_LLAVES - P2M
-39. PJ-EXT-API - PAGO_PROVEEDORES_LLAVES - P2P
-40. PJ-EXT-API - PAGO_PROVEEDORES_LLAVES - P2M
-41. PJ-EXT-API - TRANSFERENCIA_LLAVES - P2P
-42. PJ-EXT-API - TRANSFERENCIA_LLAVES - P2M
-43. PJ-H2H-API - PAGO_NOMINA_LLAVES - P2P
-44. PJ-H2H-API - PAGO_NOMINA_LLAVES - P2M
-45. PJ-H2H-API - PAGO_PROVEEDORES_LLAVES - P2P
-46. PJ-H2H-API - PAGO_PROVEEDORES_LLAVES - P2M
-47. PJ-H2H-API - TRANSFERENCIA_LLAVES - P2P
-48. PJ-H2H-API - TRANSFERENCIA_LLAVES - P2M
-49. GLOBAL_TRANSFER - MBIT_LLAVES_TRANSFER - P2P
-50. GLOBAL_TRANSFER - MBIT_LLAVES_TRANSFER - P2M
+Yo como equipo técnico del Club Plateado,
+Quiero implementar el archivo JSON con la estructura de header, footer, banner con titulo y subtitulo, espacio en blanco que permita embeber los juegos del ecosistema
+Para facilitar la integración, gestión y consumo dinámico de información proveniente de diferentes fuentes, garantizando la correcta entrega de planes y actividades a los usuarios del ecosistema.
 
-Es esencialmente una matriz combinatoria: cada canal soporta ciertos functionNames, y cada combinación se prueba en P2P y P2M. Es el clásico caso de tabla de decisión / combinación de parámetros, no 50 casos distintos en lógica sino la misma validación repetida sobre cada combinación válida de canal x función x tipo.
+Criterios de aceptación
 
-HU DSKP-5146 (Empresas) — Envío campo llave en transacción recibida en Davivienda
+1. Recepción de payload JSON en la Lambda
+DADO que un servicio o componente envía información a la Lambda de planes y actividades
+CUANDO la solicitud incluya una estructura JSON válida,
+ENTONCES la Lambda deberá recibir y procesar correctamente la información contenida en el JSON.
 
-1. Comprobar envío del id de la llave - PAIN001 P2P desde Redeban — Transacción entrante persona a persona
-2. Comprobar envío del id de la llave - PAIN001 P2M desde Redeban — Transacción entrante persona a comercio
-3. Comprobar envío del id de la llave - PAIN001 B2B desde Redeban — Transacción entrante negocio a negocio
+2. Validación de estructura JSON
+DADO que la Lambda recibe un payload JSON,
+CUANDO se inicie el procesamiento de la solicitud,
+ENTONCES deberá validar que la estructura cumpla con el formato esperado antes de continuar con la ejecución.
 
-Total: 58 casos (5 + 50 + 3)
+3. Manejo de JSON inválido
+DADO que la Lambda reciba un JSON mal formado o con errores de formato,
+CUANDO intente procesar la solicitud,
+ENTONCES deberá retornar un mensaje de error controlado indicando que la estructura enviada no es válida.
+
+4. Procesamiento de atributos dinámicos
+DADO que el JSON contenga información de planes y actividades
+CUANDO la Lambda procese el contenido recibido,
+ENTONCES deberá interpretar y utilizar los atributos definidos según las reglas de negocio establecidas.
+
+5. Conservación de compatibilidad con integraciones existentes
+DADO que existen integraciones actualmente operativas con la Lambda,
+CUANDO se implemente la capacidad de recibir JSON,
+ENTONCES las funcionalidades existentes no deberán verse afectadas ni presentar cambios en su comportamiento esperado.
+
+6. Registro de errores de procesamiento
+DADO que ocurra una excepción durante el procesamiento del JSON,
+CUANDO la Lambda detecte el error,
+ENTONCES deberá registrar la información necesaria para facilitar la trazabilidad y análisis de incidentes.
+
+7. Soporte para nuevos campos en el JSON
+DADO que se requiera agregar nuevos atributos a la estructura JSON en futuras integraciones,
+CUANDO la Lambda reciba dichos campos adicionales,
+ENTONCES deberá gestionarlos de acuerdo con las reglas definidas sin afectar el procesamiento de los atributos existentes.
+
+8. Disponibilidad de documentación técnica
+DADO que un equipo de desarrollo o integración requiera consumir la Lambda,
+CUANDO consulte la documentación técnica,
+ENTONCES deberá encontrar la definición de la estructura JSON soportada, los campos requeridos, opcionales y los posibles mensajes de respuesta.
+
+Estructura del json a crear
