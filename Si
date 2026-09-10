@@ -1,56 +1,37 @@
-Configurar json en la lambda de entretenimiento
-
-
-
-Detalles clave
-Field Tab
-Cycle Time
-Descripción
-
 Yo como equipo técnico del Club Plateado,
-Quiero implementar el archivo JSON con la estructura de header, footer, banner con titulo y subtitulo, espacio en blanco que permita embeber los juegos del ecosistema
-Para facilitar la integración, gestión y consumo dinámico de información proveniente de diferentes fuentes, garantizando la correcta entrega de planes y actividades a los usuarios del ecosistema.
+Quiero ajustar la redirección cuando el usuario desiste de realizar una compra en la pasarela de pagos,
+Para que sea direccionado automáticamente a la landing del producto que estaba intentando comprar y pueda retomar su proceso de compra posteriormente.
 
-Criterios de aceptación
+Criterios de Aceptación
 
-1. Recepción de payload JSON en la Lambda
-DADO que un servicio o componente envía información a la Lambda de planes y actividades
-CUANDO la solicitud incluya una estructura JSON válida,
-ENTONCES la Lambda deberá recibir y procesar correctamente la información contenida en el JSON.
+1. Redirección al cancelar una compra
 
-2. Validación de estructura JSON
-DADO que la Lambda recibe un payload JSON,
-CUANDO se inicie el procesamiento de la solicitud,
-ENTONCES deberá validar que la estructura cumpla con el formato esperado antes de continuar con la ejecución.
+DADO que un usuario ha sido redireccionado a la pasarela de pagos desde la landing de un producto,
+CUANDO cancele voluntariamente la transacción o seleccione la opción de regresar sin completar el pago,
+ENTONCES el sistema deberá redireccionarlo a la landing del producto que estaba intentando adquirir.
 
-3. Manejo de JSON inválido
-DADO que la Lambda reciba un JSON mal formado o con errores de formato,
-CUANDO intente procesar la solicitud,
-ENTONCES deberá retornar un mensaje de error controlado indicando que la estructura enviada no es válida.
+2. Conservación del contexto del producto
 
-4. Procesamiento de atributos dinámicos
-DADO que el JSON contenga información de planes y actividades
-CUANDO la Lambda procese el contenido recibido,
-ENTONCES deberá interpretar y utilizar los atributos definidos según las reglas de negocio establecidas.
+DADO que el usuario inicia el proceso de compra de un producto específico,
+CUANDO desista del pago en la pasarela,
+ENTONCES el sistema deberá identificar correctamente el producto asociado a la transacción y redireccionarlo a su correspondiente landing.
 
-5. Conservación de compatibilidad con integraciones existentes
-DADO que existen integraciones actualmente operativas con la Lambda,
-CUANDO se implemente la capacidad de recibir JSON,
-ENTONCES las funcionalidades existentes no deberán verse afectadas ni presentar cambios en su comportamiento esperado.
+3. Visualización correcta de la landing de destino
 
-6. Registro de errores de procesamiento
-DADO que ocurra una excepción durante el procesamiento del JSON,
-CUANDO la Lambda detecte el error,
-ENTONCES deberá registrar la información necesaria para facilitar la trazabilidad y análisis de incidentes.
+DADO que el usuario retorna desde la pasarela de pagos después de cancelar la compra,
+CUANDO se complete la redirección,
+ENTONCES deberá visualizar la landing completa y operativa del producto seleccionado.
 
-7. Soporte para nuevos campos en el JSON
-DADO que se requiera agregar nuevos atributos a la estructura JSON en futuras integraciones,
-CUANDO la Lambda reciba dichos campos adicionales,
-ENTONCES deberá gestionarlos de acuerdo con las reglas definidas sin afectar el procesamiento de los atributos existentes.
 
-8. Disponibilidad de documentación técnica
-DADO que un equipo de desarrollo o integración requiera consumir la Lambda,
-CUANDO consulte la documentación técnica,
-ENTONCES deberá encontrar la definición de la estructura JSON soportada, los campos requeridos, opcionales y los posibles mensajes de respuesta.
 
-Estructura del json a crear
+Disponibilidad de la información para reintento de compra
+
+DADO que el usuario ha sido redireccionado nuevamente a la landing del producto,
+CUANDO visualice la página,
+ENTONCES deberá contar con la opción de reiniciar el proceso de compra desde dicha landing.
+
+5. Tiempo de respuesta de la redirección
+
+DADO que el usuario desiste del proceso de pago,
+CUANDO la pasarela notifique la cancelación o retorno de la transacción,
+ENTONCES la redirección a la landing del producto deberá realizarse de forma automática y sin requerir acciones adicionales por parte del usuario.
