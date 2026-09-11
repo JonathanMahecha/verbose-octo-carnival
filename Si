@@ -1,37 +1,9 @@
-Yo como equipo técnico del Club Plateado,
-Quiero ajustar la redirección cuando el usuario desiste de realizar una compra en la pasarela de pagos,
-Para que sea direccionado automáticamente a la landing del producto que estaba intentando comprar y pueda retomar su proceso de compra posteriormente.
-
-Criterios de Aceptación
-
-1. Redirección al cancelar una compra
-
-DADO que un usuario ha sido redireccionado a la pasarela de pagos desde la landing de un producto,
-CUANDO cancele voluntariamente la transacción o seleccione la opción de regresar sin completar el pago,
-ENTONCES el sistema deberá redireccionarlo a la landing del producto que estaba intentando adquirir.
-
-2. Conservación del contexto del producto
-
-DADO que el usuario inicia el proceso de compra de un producto específico,
-CUANDO desista del pago en la pasarela,
-ENTONCES el sistema deberá identificar correctamente el producto asociado a la transacción y redireccionarlo a su correspondiente landing.
-
-3. Visualización correcta de la landing de destino
-
-DADO que el usuario retorna desde la pasarela de pagos después de cancelar la compra,
-CUANDO se complete la redirección,
-ENTONCES deberá visualizar la landing completa y operativa del producto seleccionado.
-
-
-
-Disponibilidad de la información para reintento de compra
-
-DADO que el usuario ha sido redireccionado nuevamente a la landing del producto,
-CUANDO visualice la página,
-ENTONCES deberá contar con la opción de reiniciar el proceso de compra desde dicha landing.
-
-5. Tiempo de respuesta de la redirección
-
-DADO que el usuario desiste del proceso de pago,
-CUANDO la pasarela notifique la cancelación o retorno de la transacción,
-ENTONCES la redirección a la landing del producto deberá realizarse de forma automática y sin requerir acciones adicionales por parte del usuario.
+Modificar – cuando cambias un caso de prueba, script o dato existente.
+Configurar – cuando defines parámetros, entornos o condiciones iniciales.
+Corregir – cuando arreglas un error o falla detectada.
+Actualizar – cuando pones al día un caso de prueba, suite o documentación.
+Refactorizar – específico para cambios en código de automatización sin alterar su comportamiento.
+Calibrar – cuando afinas umbrales, tiempos de espera (timeouts) o criterios de aceptación.
+Adaptar – cuando cambias algo para que funcione en un nuevo contexto o versión.
+Optimizar – cuando mejoras rendimiento o eficiencia de un script/proceso.
+Parametrizar – específico para hacer un test data-driven o configurable.
