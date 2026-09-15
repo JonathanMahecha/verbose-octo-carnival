@@ -1,1 +1,19 @@
-https://stage.clubplateado.com/
+@tc001 @CA1 @happy-path
+Scenario: [FE][HP] Redirección exitosa a URL externa desde botón Quiero asistir
+  Given que el usuario se encuentra en el detalle de un evento con URL externa configurada
+  When el usuario hace clic en el botón "Quiero asistir"
+  Then el sistema debe redirigir al usuario a la URL del aliado configurada para ese evento
+  And la página debe abrirse en una nueva pestaña del navegador
+
+@tc002 @CA2 @happy-path
+Scenario: [BE][HP] Verificación de disponibilidad de URL externa en el servicio de eventos
+  Given que se consulta el detalle de un evento vía API
+  When se recibe la respuesta del servicio
+  Then el campo destinado a la URL externa debe contener una dirección válida (http/https)
+  And el botón "Quiero asistir" debe estar habilitado para este tipo de evento
+
+@tc003 @CA1 @AP @negative
+Scenario: [FE][AP] Comportamiento del botón cuando la URL externa no está configurada o es inválida
+  Given que el usuario se encuentra en el detalle de un evento que no tiene una URL externa válida configurada
+  When el usuario visualiza el botón "Quiero asistir"
+  Then el botón debe estar deshabilitado o no debe mostrarse para evitar errores de navegación
