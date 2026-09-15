@@ -1,19 +1,51 @@
-@tc001 @CA1 @happy-path
-Scenario: [FE][HP] Redirección exitosa a URL externa desde botón Quiero asistir
-  Given que el usuario se encuentra en el detalle de un evento con URL externa configurada
-  When el usuario hace clic en el botón "Quiero asistir"
-  Then el sistema debe redirigir al usuario a la URL del aliado configurada para ese evento
-  And la página debe abrirse en una nueva pestaña del navegador
+Permitir direccionar en botón de quiero asistir en eventos
 
-@tc002 @CA2 @happy-path
-Scenario: [BE][HP] Verificación de disponibilidad de URL externa en el servicio de eventos
-  Given que se consulta el detalle de un evento vía API
-  When se recibe la respuesta del servicio
-  Then el campo destinado a la URL externa debe contener una dirección válida (http/https)
-  And el botón "Quiero asistir" debe estar habilitado para este tipo de evento
 
-@tc003 @CA1 @AP @negative
-Scenario: [FE][AP] Comportamiento del botón cuando la URL externa no está configurada o es inválida
-  Given que el usuario se encuentra en el detalle de un evento que no tiene una URL externa válida configurada
-  When el usuario visualiza el botón "Quiero asistir"
-  Then el botón debe estar deshabilitado o no debe mostrarse para evitar errores de navegación
+
+Detalles clave
+Field Tab
+Cycle Time
+Descripción
+
+Como equipo técnico del Club Plateado
+Quiero implementar la redirección a URLs externas desde el botón "Quiero asistir" de los eventos
+Para permitir que los usuarios accedan a las páginas de aliados y completen su participación en eventos externos al ecosistema.
+
+Criterios de aceptación
+
+Escenario: Redirección a URL externa tras login exitoso (Happy Path)
+Dado que el evento tiene parametrizada una URL externa en el campo externalUrl del JSON
+Cuando el usuario hace clic en "Quiero asistir" y completa su autenticación/registro
+Entonces el sistema debe redireccionar al usuario a la URL definida en una nueva pestaña
+Y no debe mostrar el modal de inscripción exitosa interno
+
+ 
+
+Escenario: Mostrar modal de inscripción exitosa cuando no hay URL externa (Happy Path)
+Dado que el evento NO tiene parametrizada una URL externa en el JSON
+Cuando el usuario hace clic en "Quiero asistir" y completa su autenticación/registro
+Entonces el sistema debe mostrar el modal de inscripción exitosa estándar del Club Plateado
+Y registrar la asistencia en el log transaccional
+
+ 
+
+Escenario: Manejo de URL externa inválida o vacía (Edge Case)
+Dado que el campo externalUrl en el JSON está presente pero vacío o no tiene un formato de URL válido
+Cuando el usuario finaliza el proceso de login tras hacer clic en "Quiero asistir"
+Entonces el usuario es direccionado a la URL 
+Club Plateado 
+
+
+🔗 Historias similares en Jira:
+
+BCD-3545: Implementar la funcionalidad de inscripción a eventosPor Hacer
+
+BCD-3450: Bloquear el ecosistema para obligar al usuario a registrarsePor Hacer
+
+Contexto Técnico:
+
+Componente: La lógica debe integrarse en el componente de detalle de evento, validando el estado de autenticación antes de procesar la redirección.
+
+Configuración: Se debe extender el contrato del JSON de eventos (posiblemente en el bucket *-frontend-dynamic-files) para incluir el campo opcional de redirección.
+
+Seguridad: La redirección externa debe validar que el protocolo sea HTTPS.
