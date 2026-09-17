@@ -1,2 +1,41 @@
-https://stage.clubplateado.com/usuario/registro?refCode=c13ba5f0-20c1-70d8-c32a-ba928173eb1d
-d
+Implementar validación de índice
+Yo como equipo técnico del Club Plateado,
+Quiero ajustar el proceso de registro para gestionar correctamente los casos en los que el campo assistantIdentification no tenga un valor asociado,
+Para garantizar el almacenamiento exitoso de la información del usuario en DynamoDB, evitando errores de persistencia cuando el registro no provenga de una referencia.
+
+Criterios de aceptación
+
+1. Registro de usuarios sin referido
+
+DADO que un usuario realiza el proceso de registro sin haber sido referido por otra persona,
+CUANDO se procese la creación de su registro en la base de datos,
+ENTONCES el sistema deberá permitir almacenar la información del usuario sin generar errores relacionados con el campo assistantIdentification.
+
+2. Validación del campo assistantIdentification
+
+DADO que el sistema se encuentra preparando la información para persistirla en DynamoDB,
+CUANDO el campo assistantIdentification no contenga un valor válido,
+ENTONCES el sistema deberá aplicar la regla definida para evitar enviar un valor vacío a un índice de DynamoDB.
+
+3. Persistencia de usuarios referidos
+
+DADO que un usuario fue referido por otra persona y cuenta con un valor válido en assistantIdentification,
+CUANDO se almacene el registro en DynamoDB,
+ENTONCES el campo deberá guardarse correctamente y mantenerse disponible para las consultas asociadas al índice.
+
+Almacenamiento exitoso del registro
+
+DADO que el usuario complete correctamente el formulario de registro,
+CUANDO el sistema intente persistir la información,
+ENTONCES el registro deberá almacenarse exitosamente independientemente de si existe o no información de referido.
+
+NOTA: Validar los procesos de:
+
+Registro
+
+Encuentra
+
+Actualización de información
+
+Comprar un producto
+
