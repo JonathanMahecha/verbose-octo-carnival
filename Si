@@ -1,41 +1,85 @@
-Implementar validación de índice
+para la siguiente HU:
+
+Implementar banner de cifras en comunidad
+
+
+
+Detalles clave
+Field Tab
+Cycle Time
+Descripción
+
 Yo como equipo técnico del Club Plateado,
-Quiero ajustar el proceso de registro para gestionar correctamente los casos en los que el campo assistantIdentification no tenga un valor asociado,
-Para garantizar el almacenamiento exitoso de la información del usuario en DynamoDB, evitando errores de persistencia cuando el registro no provenga de una referencia.
+Quiero incluir un pie de página en el componente de cifras e implementar este banner en la sección de Comunidad desarrollado en la BCD-3278: Crear componentes del banner de cifras del ecosistema en la librería de diseño
+EN PRODUCCIÓN
+ ,
+Para visualizar indicadores relevantes de la comunidad de manera consistente con los lineamientos funcionales y visuales previamente definidos, fortaleciendo la experiencia y percepción de valor para los usuarios.
 
 Criterios de aceptación
 
-1. Registro de usuarios sin referido
+1. Visualización del banner de cifras en Comunidad
+DADO que un usuario accede a la sección de Comunidad,
+CUANDO se cargue la página,
+ENTONCES deberá visualizar el banner de cifras desarrollado en la HU BCD-3278 en la ubicación definida por diseño.
 
-DADO que un usuario realiza el proceso de registro sin haber sido referido por otra persona,
-CUANDO se procese la creación de su registro en la base de datos,
-ENTONCES el sistema deberá permitir almacenar la información del usuario sin generar errores relacionados con el campo assistantIdentification.
+2. Consumo de la configuración definida en la HU BCD-3278
+DADO que existe una estructura funcional y visual previamente desarrollada para el banner de cifras,
+CUANDO se implemente en la sección de Comunidad,
+ENTONCES deberá reutilizar los componentes, configuraciones y reglas establecidas en la HU BCD-3278.
 
-2. Validación del campo assistantIdentification
+3. Visualización correcta de las cifras
+DADO que el banner de cifras cuenta con información configurada en el archivo json,
+CUANDO el componente sea cargado,
+ENTONCES deberá mostrar los valores, textos descriptivos e iconografías correspondientes de forma correcta.
 
-DADO que el sistema se encuentra preparando la información para persistirla en DynamoDB,
-CUANDO el campo assistantIdentification no contenga un valor válido,
-ENTONCES el sistema deberá aplicar la regla definida para evitar enviar un valor vacío a un índice de DynamoDB.
+4. Comportamiento responsive
+DADO que un usuario acceda desde dispositivos móviles, tabletas o escritorio,
+CUANDO visualice el banner de cifras,
+ENTONCES este deberá adaptarse correctamente a la resolución de pantalla manteniendo la legibilidad y disposición de los elementos.
 
-3. Persistencia de usuarios referidos
+5. Consistencia visual con el diseño aprobado
+DADO que el banner se encuentre implementado en Comunidad,
+CUANDO sea visualizado por los usuarios,
+ENTONCES deberá conservar los colores, tipografías, estilos, espaciados y demás lineamientos definidos en la HU BCD-3278.
 
-DADO que un usuario fue referido por otra persona y cuenta con un valor válido en assistantIdentification,
-CUANDO se almacene el registro en DynamoDB,
-ENTONCES el campo deberá guardarse correctamente y mantenerse disponible para las consultas asociadas al índice.
+que tal estos casos ? 
 
-Almacenamiento exitoso del registro
 
-DADO que el usuario complete correctamente el formulario de registro,
-CUANDO el sistema intente persistir la información,
-ENTONCES el registro deberá almacenarse exitosamente independientemente de si existe o no información de referido.
+@CA1 @happy-path @FE
+Scenario: [FE][HP] Visualizacion del banner de cifras en la seccion Comunidad
+  Given que el usuario accede a la seccion de Comunidad
+  When la pagina termina de cargar
+  Then el sistema debe mostrar el banner de cifras en la posicion definida por el diseño
 
-NOTA: Validar los procesos de:
+@CA2 @CA3 @happy-path @BE @FE
+Scenario: [FE][HP] Verificacion de carga de datos desde configuracion JSON
+  Given que el banner de cifras tiene informacion configurada en el archivo JSON
+  When el componente es renderizado en la seccion Comunidad
+  Then el sistema debe mostrar los valores numericos, textos descriptivos e iconos configurados correctamente
+  And debe validar que se esten reutilizando las reglas de negocio de la HU BCD-3278
 
-Registro
+@CA4 @happy-path @FE @boundary
+Scenario Outline: [FE][HP] Validacion de comportamiento responsive del banner
+  Given que el usuario visualiza el banner de cifras en la seccion Comunidad
+  When accede desde un dispositivo con resolucion "<resolucion>"
+  Then el banner debe adaptarse manteniendo la legibilidad y disposicion de los elementos
 
-Encuentra
+  Examples:
+    | resolucion | descripcion |
+    | 375x667    | Movil       |
+    | 768x1024   | Tableta     |
+    | 1920x1080  | Escritorio  |
 
-Actualización de información
+@CA5 @happy-path @FE @UI
+Scenario: [FE][HP] Validacion de consistencia visual y estilos
+  Given que el banner se encuentra implementado en la seccion Comunidad
+  When el usuario visualiza el componente
+  Then el sistema debe aplicar los colores, tipografias y espaciados definidos en el diseño de Figma
+  And debe ser consistente con los estilos de la HU BCD-3278
 
-Comprar un producto
-
+@CA3 @negative @BE
+Scenario: [BE][AP] Comportamiento ante error en la carga del archivo de configuracion
+  Given que el archivo JSON de configuracion de cifras no esta disponible o tiene formato invalido
+  When el usuario accede a la seccion de Comunidad
+  Then el sistema no debe mostrar el banner de cifras
+  And no debe afectar el resto de la carga de la pagina de Comunidad
