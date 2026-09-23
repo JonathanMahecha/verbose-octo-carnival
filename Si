@@ -1,6 +1,4 @@
-para la siguiente HU:
-
-Implementar banner de cifras en comunidad
+Actualizar librerías sesión en frontend y api de comentarios
 
 
 
@@ -9,77 +7,52 @@ Field Tab
 Cycle Time
 Descripción
 
-Yo como equipo técnico del Club Plateado,
-Quiero incluir un pie de página en el componente de cifras e implementar este banner en la sección de Comunidad desarrollado en la BCD-3278: Crear componentes del banner de cifras del ecosistema en la librería de diseño
-EN PRODUCCIÓN
- ,
-Para visualizar indicadores relevantes de la comunidad de manera consistente con los lineamientos funcionales y visuales previamente definidos, fortaleciendo la experiencia y percepción de valor para los usuarios.
+Yo como Equipo Club Plateado Quiero que el portal de Club Plateado conserve de forma consistente el estado de sesión de los clientes y que los valores propios de cada ambiente se administren de forma centralizada Para que los clientes puedan navegar el sitio sin ver errores de carga ni estados de sesión incorrectos
 
 Criterios de aceptación
 
-1. Visualización del banner de cifras en Comunidad
-DADO que un usuario accede a la sección de Comunidad,
-CUANDO se cargue la página,
-ENTONCES deberá visualizar el banner de cifras desarrollado en la HU BCD-3278 en la ubicación definida por diseño.
+Encabezado consistente después del cierre automático de sesión
 
-2. Consumo de la configuración definida en la HU BCD-3278
-DADO que existe una estructura funcional y visual previamente desarrollada para el banner de cifras,
-CUANDO se implemente en la sección de Comunidad,
-ENTONCES deberá reutilizar los componentes, configuraciones y reglas establecidas en la HU BCD-3278.
+DADO que un cliente inició sesión en https://stage.clubplateado.com  y su sesión se cerró automáticamente por expiración CUANDO ingrese a https://stage.clubplateado.com/comunidad  ENTONCES el botón del encabezado se mostrará con la opción de iniciar sesión y permanecerá estable, sin alternar al estado de cliente autenticado
 
-3. Visualización correcta de las cifras
-DADO que el banner de cifras cuenta con información configurada en el archivo json,
-CUANDO el componente sea cargado,
-ENTONCES deberá mostrar los valores, textos descriptivos e iconografías correspondientes de forma correcta.
+Página disponible después del cierre automático de sesión
 
-4. Comportamiento responsive
-DADO que un usuario acceda desde dispositivos móviles, tabletas o escritorio,
-CUANDO visualice el banner de cifras,
-ENTONCES este deberá adaptarse correctamente a la resolución de pantalla manteniendo la legibilidad y disposición de los elementos.
+DADO que un cliente inició sesión, su sesión se cerró automáticamente y el navegador conserva información de perfil en localStorage bajo la llave persist:profile CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y abra la consola del navegador ENTONCES la página cargará su contenido, no se mostrará el mensaje de error de carga y la consola no registrará el error TypeError: Cannot convert undefined or null to object
 
-5. Consistencia visual con el diseño aprobado
-DADO que el banner se encuentre implementado en Comunidad,
-CUANDO sea visualizado por los usuarios,
-ENTONCES deberá conservar los colores, tipografías, estilos, espaciados y demás lineamientos definidos en la HU BCD-3278.
+Instalación de dependencias exitosa en el pipeline
 
-que tal estos casos ? 
+DADO que existe el pipeline de cada sitio en Jenkins CUANDO ejecute el pipeline y revise el paso de instalación de dependencias (npm ci) ENTONCES el paso finalizará exitosamente, sin el error EINTEGRITY ni el error EUSAGE
+
+Variable BASE_URL disponible por ambiente
+
+DADO que existe la función Lambda cdiamante-core-dev-ssr-training CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable BASE_URL con el valor https://<ambiente>.clubplateado.com 
+
+Endpoint de comentarios disponible por ambiente
+
+DADO que existe la función Lambda cdiamante-core-dev-ssr-community CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable NEXT_PUBLIC_APPSYNC_ENDPOINT con el valor https://comments.api.<ambiente>.clubplateado.com/graphql
+
+Ruta base de cada sitio
+
+DADO que los sitios están desplegados en el ambiente de pruebas CUANDO ingrese a https://<ambiente>.clubplateado.com/comunidad  y a https://<ambiente>.clubplateado.com/cursos-talleres  ENTONCES cada página cargará correctamente bajo su ruta base /comunidad y /cursos-talleres respectivamente
+
+Metadatos con la URL absoluta del ambiente
+
+DADO que la función Lambda del sitio tiene configurada la variable BASE_URL CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y consulte el código fuente HTML de la página ENTONCES las etiquetas og:url y og:image mostrarán URLs absolutas con el dominio https://<ambiente>.clubplateado.com 
+
+Sincronización de variables en el despliegue local
+
+DADO que un integrante del equipo ejecuta npm run deploy desde el subproyecto ssr-community CUANDO finalice el despliegue e ingrese a la consola de AWS, al servicio Lambda, en Configuration > Environment variables de cdiamante-core-dev-ssr-community ENTONCES se visualizarán todas las variables declaradas en el stack dev del archivo Jenkinsfile.yml, incluyendo APP_ENV, BASE_URL, APP_BASE_PATH y NEXT_PUBLIC_APPSYNC_ENDPOINT
 
 
-@CA1 @happy-path @FE
-Scenario: [FE][HP] Visualizacion del banner de cifras en la seccion Comunidad
-  Given que el usuario accede a la seccion de Comunidad
-  When la pagina termina de cargar
-  Then el sistema debe mostrar el banner de cifras en la posicion definida por el diseño
 
-@CA2 @CA3 @happy-path @BE @FE
-Scenario: [FE][HP] Verificacion de carga de datos desde configuracion JSON
-  Given que el banner de cifras tiene informacion configurada en el archivo JSON
-  When el componente es renderizado en la seccion Comunidad
-  Then el sistema debe mostrar los valores numericos, textos descriptivos e iconos configurados correctamente
-  And debe validar que se esten reutilizando las reglas de negocio de la HU BCD-3278
-
-@CA4 @happy-path @FE @boundary
-Scenario Outline: [FE][HP] Validacion de comportamiento responsive del banner
-  Given que el usuario visualiza el banner de cifras en la seccion Comunidad
-  When accede desde un dispositivo con resolucion "<resolucion>"
-  Then el banner debe adaptarse manteniendo la legibilidad y disposicion de los elementos
-
-  Examples:
-    | resolucion | descripcion |
-    | 375x667    | Movil       |
-    | 768x1024   | Tableta     |
-    | 1920x1080  | Escritorio  |
-
-@CA5 @happy-path @FE @UI
-Scenario: [FE][HP] Validacion de consistencia visual y estilos
-  Given que el banner se encuentra implementado en la seccion Comunidad
-  When el usuario visualiza el componente
-  Then el sistema debe aplicar los colores, tipografias y espaciados definidos en el diseño de Figma
-  And debe ser consistente con los estilos de la HU BCD-3278
-
-@CA3 @negative @BE
-Scenario: [BE][AP] Comportamiento ante error en la carga del archivo de configuracion
-  Given que el archivo JSON de configuracion de cifras no esta disponible o tiene formato invalido
-  When el usuario accede a la seccion de Comunidad
-  Then el sistema no debe mostrar el banner de cifras
-  And no debe afectar el resto de la carga de la pagina de Comunidad
+Scenario: [INFRA][HP] Validacion tecnica - BCD-3822
+  Given que se ha completado la implementacion de la historia BCD-3822 y el despliegue en el ambiente de pruebas
+  When se verifica la configuracion y el comportamiento tecnico del sitio
+  Then el encabezado en /comunidad debe mostrar "Iniciar Sesion" de forma estable tras la expiracion de sesion
+  And la consola del navegador en /cursos-talleres no debe registrar errores TypeError al detectar persist:profile expirado
+  And el pipeline de Jenkins debe completar el paso npm ci exitosamente sin errores de integridad
+  And la Lambda cdiamante-core-dev-ssr-training debe tener la variable BASE_URL configurada correctamente
+  And la Lambda cdiamante-core-dev-ssr-community debe tener la variable NEXT_PUBLIC_APPSYNC_ENDPOINT apuntando al API de comentarios
+  And las rutas /comunidad y /cursos-talleres deben cargar el contenido esperado sin errores de enrutamiento
+  And el codigo fuente HTML debe contener etiquetas og:url y og:image con URLs absolutas del dominio del ambiente
+  And la configuracion de la Lambda debe reflejar todas las variables definidas en el stack dev del archivo Jenkinsfile.yml
