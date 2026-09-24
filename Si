@@ -1,4 +1,4 @@
-Actualizar librerías sesión en frontend y api de comentarios
+Implementar marcaciones G4 y meta
 
 
 
@@ -7,52 +7,61 @@ Field Tab
 Cycle Time
 Descripción
 
-Yo como Equipo Club Plateado Quiero que el portal de Club Plateado conserve de forma consistente el estado de sesión de los clientes y que los valores propios de cada ambiente se administren de forma centralizada Para que los clientes puedan navegar el sitio sin ver errores de carga ni estados de sesión incorrectos
+Como equipo técnico del ecosistema club plateado
+
+deseo implementar las marcaciones de G4 y  meta en el flujo de compra de las asistencias y servicios pagos
+
+para para medir el flujo de compra, cuantas personas vieron la asistencia, cuantas personas le dieron en adquirir, cuantas continuaron a la pasarela y cuantos finalizaron la compra
 
 Criterios de aceptación
 
-Encabezado consistente después del cierre automático de sesión
+Escenario: Marcación al visualizar el detalle de la asistencia (Happy Path)
+Dado que el usuario ingresa a la landing de una asistencia (ej. Salud y Bienestar)
+Cuando la pagina carga completamente
+Entonces se dispara el evento de GA4 "view_item"
+Y se envía el evento de Meta "ViewContent" incluyendo el nombre y categoría de la asistencia
 
-DADO que un cliente inició sesión en https://stage.clubplateado.com  y su sesión se cerró automáticamente por expiración CUANDO ingrese a https://stage.clubplateado.com/comunidad  ENTONCES el botón del encabezado se mostrará con la opción de iniciar sesión y permanecerá estable, sin alternar al estado de cliente autenticado
+Escenario: Marcación al iniciar el proceso de adquisición (Happy Path)
+Dado que el usuario visualiza el detalle de la asistencia
+Cuando hace clic en el botón "Adquirir" o "Comprar"
+Entonces se dispara el evento de GA4 "select_item"
+Y se registra el clic en Meta como un evento personalizado "InitiateCheckout"
 
-Página disponible después del cierre automático de sesión
+Escenario: Marcación al redireccionar a la pasarela de pagos (Happy Path)
+Dado que el usuario ha confirmado sus datos y procede al pago
+Cuando el sistema inicia la redirección hacia la pasarela
+Entonces se dispara el evento de GA4 "begin_checkout"
+Y se incluyen las variables de valor y moneda correspondientes al servicio
 
-DADO que un cliente inició sesión, su sesión se cerró automáticamente y el navegador conserva información de perfil en localStorage bajo la llave persist:profile CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y abra la consola del navegador ENTONCES la página cargará su contenido, no se mostrará el mensaje de error de carga y la consola no registrará el error TypeError: Cannot convert undefined or null to object
+Escenario: Marcación de compra exitosa (Happy Path)
+Dado que el usuario retorna de la pasarela con una transaccion aprobada
+Cuando visualiza la pantalla de confirmacion de compra
+Entonces se dispara el evento de GA4 "purchase" con el ID de transacción y monto total
+Y se envía el evento de Meta "Purchase" para el seguimiento de conversiones
 
-Instalación de dependencias exitosa en el pipeline
+Escenario: Persistencia de variables según el servicio (Edge Case)
+Dado que el usuario cambia entre diferentes asistencias (ej. de Salud a Hogar)
+Cuando interactúa con los eventos de compra
+Entonces las variables de los eventos (item_name, item_category, value) deben actualizarse dinámicamente según el servicio activo
+Y no deben persistir valores de la asistencia consultada anteriormente 
 
-DADO que existe el pipeline de cada sitio en Jenkins CUANDO ejecute el pipeline y revise el paso de instalación de dependencias (npm ci) ENTONCES el paso finalizará exitosamente, sin el error EINTEGRITY ni el error EUSAGE
+NOTA:
 
-Variable BASE_URL disponible por ambiente
+A continuación, les comparto el mapa de etiquetado de los eventos que deben implementarse en el flujo de compra de las asistencias y servicios pagos.  Mapa de etiquetado - Asistencias Club Plateado.vsdx
 
-DADO que existe la función Lambda cdiamante-core-dev-ssr-training CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable BASE_URL con el valor https://<ambiente>.clubplateado.com 
+ Como lo revisamos durante la reunión, la idea es utilizar los mismos eventos ya definidos; únicamente cambiará la información contenida en las variables según corresponda a cada asistencia o servicio.
 
-Endpoint de comentarios disponible por ambiente
+ Adicionalmente, en el archivo eventos_meta_ga4 encontrarán un ejemplo basado en Sigma Asistencia Salud y Bienestar, con el fin de que les sirva como guía sobre cómo deben configurarse y visualizarse los eventos.
 
-DADO que existe la función Lambda cdiamante-core-dev-ssr-community CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable NEXT_PUBLIC_APPSYNC_ENDPOINT con el valor https://comments.api.<ambiente>.clubplateado.com/graphql
-
-Ruta base de cada sitio
-
-DADO que los sitios están desplegados en el ambiente de pruebas CUANDO ingrese a https://<ambiente>.clubplateado.com/comunidad  y a https://<ambiente>.clubplateado.com/cursos-talleres  ENTONCES cada página cargará correctamente bajo su ruta base /comunidad y /cursos-talleres respectivamente
-
-Metadatos con la URL absoluta del ambiente
-
-DADO que la función Lambda del sitio tiene configurada la variable BASE_URL CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y consulte el código fuente HTML de la página ENTONCES las etiquetas og:url y og:image mostrarán URLs absolutas con el dominio https://<ambiente>.clubplateado.com 
-
-Sincronización de variables en el despliegue local
-
-DADO que un integrante del equipo ejecuta npm run deploy desde el subproyecto ssr-community CUANDO finalice el despliegue e ingrese a la consola de AWS, al servicio Lambda, en Configuration > Environment variables de cdiamante-core-dev-ssr-community ENTONCES se visualizarán todas las variables declaradas en el stack dev del archivo Jenkinsfile.yml, incluyendo APP_ENV, BASE_URL, APP_BASE_PATH y NEXT_PUBLIC_APPSYNC_ENDPOINT
+Es importante que estos eventos comiencen a enviarse para todas las asistencias y servicios que actualmente se encuentran activos, así como para aquellos que serán lanzados próximamente.
 
 
 
-Scenario: [INFRA][HP] Validacion tecnica - BCD-3822
-  Given que se ha completado la implementacion de la historia BCD-3822 y el despliegue en el ambiente de pruebas
-  When se verifica la configuracion y el comportamiento tecnico del sitio
-  Then el encabezado en /comunidad debe mostrar "Iniciar Sesion" de forma estable tras la expiracion de sesion
-  And la consola del navegador en /cursos-talleres no debe registrar errores TypeError al detectar persist:profile expirado
-  And el pipeline de Jenkins debe completar el paso npm ci exitosamente sin errores de integridad
-  And la Lambda cdiamante-core-dev-ssr-training debe tener la variable BASE_URL configurada correctamente
-  And la Lambda cdiamante-core-dev-ssr-community debe tener la variable NEXT_PUBLIC_APPSYNC_ENDPOINT apuntando al API de comentarios
-  And las rutas /comunidad y /cursos-talleres deben cargar el contenido esperado sin errores de enrutamiento
-  And el codigo fuente HTML debe contener etiquetas og:url y og:image con URLs absolutas del dominio del ambiente
-  And la configuracion de la Lambda debe reflejar todas las variables definidas en el stack dev del archivo Jenkinsfile.yml
+Scenario: [INFRA][HP] Validacion tecnica - BCD-3648
+  Given que se ha completado la implementacion de las marcaciones GA4 y Meta para BCD-3648
+  When se verifica la activacion de eventos en el flujo de compra de asistencias
+  Then se valida el disparo del evento de visualizacion de asistencia con sus variables correspondientes
+  And se valida el disparo del evento al hacer clic en el boton "Adquirir"
+  And se valida el disparo del evento al redireccionar a la pasarela de pagos
+  And se valida el disparo del evento de finalizacion de compra exitosa
+  And se confirma que las variables de los eventos (nombre de asistencia, ID, etc.) cambian dinamicamente segun el servicio
