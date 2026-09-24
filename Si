@@ -1,67 +1,10 @@
-Implementar marcaciones G4 y meta
+5. Manejo de errores de integración
+DADO que exista una falla en la comunicación con la fuente de información que valida el estado de cliente,
+CUANDO el aliado realice una consulta,
+ENTONCES el sistema deberá mostrar un mensaje de error controlado y registrar la novedad para su seguimiento
 
-
-
-Detalles clave
-Field Tab
-Cycle Time
-Descripción
-
-Como equipo técnico del ecosistema club plateado
-
-deseo implementar las marcaciones de G4 y  meta en el flujo de compra de las asistencias y servicios pagos
-
-para para medir el flujo de compra, cuantas personas vieron la asistencia, cuantas personas le dieron en adquirir, cuantas continuaron a la pasarela y cuantos finalizaron la compra
-
-Criterios de aceptación
-
-Escenario: Marcación al visualizar el detalle de la asistencia (Happy Path)
-Dado que el usuario ingresa a la landing de una asistencia (ej. Salud y Bienestar)
-Cuando la pagina carga completamente
-Entonces se dispara el evento de GA4 "view_item"
-Y se envía el evento de Meta "ViewContent" incluyendo el nombre y categoría de la asistencia
-
-Escenario: Marcación al iniciar el proceso de adquisición (Happy Path)
-Dado que el usuario visualiza el detalle de la asistencia
-Cuando hace clic en el botón "Adquirir" o "Comprar"
-Entonces se dispara el evento de GA4 "select_item"
-Y se registra el clic en Meta como un evento personalizado "InitiateCheckout"
-
-Escenario: Marcación al redireccionar a la pasarela de pagos (Happy Path)
-Dado que el usuario ha confirmado sus datos y procede al pago
-Cuando el sistema inicia la redirección hacia la pasarela
-Entonces se dispara el evento de GA4 "begin_checkout"
-Y se incluyen las variables de valor y moneda correspondientes al servicio
-
-Escenario: Marcación de compra exitosa (Happy Path)
-Dado que el usuario retorna de la pasarela con una transaccion aprobada
-Cuando visualiza la pantalla de confirmacion de compra
-Entonces se dispara el evento de GA4 "purchase" con el ID de transacción y monto total
-Y se envía el evento de Meta "Purchase" para el seguimiento de conversiones
-
-Escenario: Persistencia de variables según el servicio (Edge Case)
-Dado que el usuario cambia entre diferentes asistencias (ej. de Salud a Hogar)
-Cuando interactúa con los eventos de compra
-Entonces las variables de los eventos (item_name, item_category, value) deben actualizarse dinámicamente según el servicio activo
-Y no deben persistir valores de la asistencia consultada anteriormente 
-
-NOTA:
-
-A continuación, les comparto el mapa de etiquetado de los eventos que deben implementarse en el flujo de compra de las asistencias y servicios pagos.  Mapa de etiquetado - Asistencias Club Plateado.vsdx
-
- Como lo revisamos durante la reunión, la idea es utilizar los mismos eventos ya definidos; únicamente cambiará la información contenida en las variables según corresponda a cada asistencia o servicio.
-
- Adicionalmente, en el archivo eventos_meta_ga4 encontrarán un ejemplo basado en Sigma Asistencia Salud y Bienestar, con el fin de que les sirva como guía sobre cómo deben configurarse y visualizarse los eventos.
-
-Es importante que estos eventos comiencen a enviarse para todas las asistencias y servicios que actualmente se encuentran activos, así como para aquellos que serán lanzados próximamente.
-
-
-
-Scenario: [INFRA][HP] Validacion tecnica - BCD-3648
-  Given que se ha completado la implementacion de las marcaciones GA4 y Meta para BCD-3648
-  When se verifica la activacion de eventos en el flujo de compra de asistencias
-  Then se valida el disparo del evento de visualizacion de asistencia con sus variables correspondientes
-  And se valida el disparo del evento al hacer clic en el boton "Adquirir"
-  And se valida el disparo del evento al redireccionar a la pasarela de pagos
-  And se valida el disparo del evento de finalizacion de compra exitosa
-  And se confirma que las variables de los eventos (nombre de asistencia, ID, etc.) cambian dinamicamente segun el servicio
+Scenario: [BE][AP] Manejo de errores por falla en la comunicación con la fuente
+  Given que el servicio de validación de estado de cliente no se encuentra disponible
+  When el aliado realiza una consulta de identificación
+  Then el sistema debe mostrar un mensaje de error controlado indicando la novedad
+  And debe registrar el evento en el log de errores para seguimiento técnico
