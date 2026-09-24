@@ -1,20 +1,516 @@
+Skip to:
+Top Bar
+Sidebar
+Main Content
+Navegación del espacio
+
+
+Jira
+
+Search
+
+Crear
+
+Preguntar a Rovo
+
+1
+
+
+
+Recientes
+
+Recientes
+
+Espacio
+BP Club Plateado
+BCD board
+
+
+
+
+
+More
+9+
+Mientras escribes para buscar o aplicas filtros, el tablero se actualiza con las actividades que coincidan.
+Buscar tablero
+Filtrar por persona asignada
+
+
+
+
+
+
+
+
+
+
+
+
+
++2
+
+Versión
+
+Epic
+
+Tipo
+
+Más
+
+Completar sprint
+
+
+Grupo
+
+
+
+BCD-3809
+BCD-3811
+BCD-3415
+BCD-3660
+BCD-3491
+BCD-3749
+BCD-3710
+BCD-3760
+BCD-3668
+BCD-3547
+BCD-3636
+BCD-3748
+BCD-2273
+BCD-3648
+BCD-3775
+BCD-3450
+BCD-3717
+BCD-3650
+BCD-3801
+BCD-3802
+BCD-3803
+BCD-3804
+BCD-3805
+BCD-3824
+BCD-3825
+BCD-3826
+BCD-3868
+
+BCD-964
+
+BCD-3748
+
+
+2
+
+
+
+
+
+Consulta usuarios Banco popular en portal de Aliados
+
+
+
+Detalles clave
+Field Tab
+Cycle Time
+Descripción
+• Cambios sin guardar
+
+Yo como equipo técnico del Club Plateado,
+Quiero habilitar en el Portal de Aliados la consulta del estado de cliente Banco Popular de un usuario
+Para que los aliados puedan validar si una persona es cliente del Banco Popular y utilizar esta información en los procesos operativos, comerciales o de beneficios definidos por el negocio.
+
+Criterios de aceptación
+
+1. Disponibilidad de la consulta de cliente Banco Popular
+DADO que un usuario aliado accede al Portal de Aliados,
+CUANDO ingrese a la funcionalidad de consulta de usuarios,
+ENTONCES como resultado deberá visualizar si una persona es cliente del Banco Popular y/o miembro del club plateado
+
+2. Consulta mediante identificación del usuario
+DADO que el aliado requiere validar el estado de un usuario,
+CUANDO ingrese el tipo y número de identificación válidos y ejecute la consulta,
+ENTONCES como resultado deberá visualizar si una persona es cliente del Banco Popular y/o miembro del club plateado
+
+3. Visualización de resultado positivo
+DADO que el usuario consultado es cliente del Banco Popular,
+CUANDO el sistema procese la consulta exitosamente,
+ENTONCES como resultado deberá visualizar si una persona es cliente del Banco Popular y/o miembro del club plateado
+
+El tipo de identificación CC y número 42828427 Está registrada como miembro del Club Plateado
+
+El tipo de identificación CC y número 42828427 Está registrada como cliente del Banco Popular
+
+ 
+
+4. Visualización de resultado negativo
+DADO que el usuario consultado no es cliente del Banco Popular,
+CUANDO el sistema procese la consulta exitosamente,
+ENTONCES como resultado deberá visualizar:
+
+El tipo de identificación CC y número 42828427 NO Está registrada como miembro del Club Plateado 
+
+El tipo de identificación CC y número 42828427 NO está registrada como Cliente del Banco Popular
+
+       
+
+El tipo de identificación CC y número 42828427 NO Está registrada como miembro del Club Plateado 
+
+El tipo de identificación CC y número 42828427 Está registrada como cliente del Banco Popular
+
+ 
+
+El tipo de identificación CC y número 42828427  Está registrada como miembro del Club Plateado 
+
+El tipo de identificación CC y número 42828427 NO Está registrada como cliente del Banco Popular
+
 5. Manejo de errores de integración
 DADO que exista una falla en la comunicación con la fuente de información que valida el estado de cliente,
 CUANDO el aliado realice una consulta,
-ENTONCES el sistema deberá mostrar un mensaje de error controlado y registrar la novedad para su seguimiento
+ENTONCES el sistema deberá mostrar un mensaje de error controlado y registrar la novedad para su seguimiento.
 
-Scenario: [BE][AP] Manejo de errores por falla en la comunicación con la fuente
-  Given que el servicio de validación de estado de cliente no se encuentra disponible
-  When el aliado realiza una consulta de identificación
-  Then el sistema debe mostrar un mensaje de error controlado indicando la novedad
-  And debe registrar el evento en el log de errores para seguimiento técnico
-
-. Trazabilidad de consultas realizadas
+6. Trazabilidad de consultas realizadas
 DADO que un aliado consulte el estado de cliente de un usuario,
 CUANDO la consulta se procese exitosamente,
 ENTONCES el sistema deberá registrar la fecha, hora, usuario aliado y criterio de búsqueda utilizado para fines de auditoría.
 
-Scenario: [BE][HP] Verificación de trazabilidad de la consulta
-  Given que un aliado realiza una consulta exitosa de un usuario
-  When el sistema retorna la información solicitada
-  Then se debe crear un registro de auditoría que incluya fecha, hora, ID del aliado y el criterio de búsqueda utilizado
+Criterios técnicos
+
+
+BCD-3748.md
+16 sept 2026, 06:34 pm
+
+ 
+
+
+Archivos adjuntos
+3
+
+
+image-20260924-171016.png
+image-20260924-171016.png
+24 sept 2026, 12:10 pm
+
+
+image-20260924-154155.png
+image-20260924-154155.png
+24 sept 2026, 12:10 pm
+
+
+BCD-3748.md
+BCD-3748.md
+16 sept 2026, 06:35 pm
+
+
+
+Subtareas
+
+
+
+83 % completado
+Actividad
+
+
+Actividades vinculadas
+
+tests
+Tipo de actividad: Test Execution
+BCD-3778
+
+Por Hacer
+
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3884
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3885
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3886
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3887
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3888
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3889
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3890
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3891
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3892
+
+Terminado
+Prioridad: Medium
+
+Tipo de actividad: Test
+BCD-3893
+
+Terminado
+Prioridad: Medium
+
+Response Templates
+
+Tempo
+
+Estamos teniendo problemas para establecer la conexión con Tempo. Prueba a contactar con el desarrollador para obtener asistencia.
+
+Tempo
+
+Agentes
+Utiliza la IA. Verifica los resultados.
+
+Comenzar actividad
+
+Actividad
+
+Todo
+
+Comentarios
+
+Historial
+
+Checklist history
+
+Aprobaciones
+
+
+Añadir un comentario…
+
+Sugerir una respuesta...
+
+Actualización del estado...
+
+Gracias...
+Consejo de expertos: pulsa 
+F
+ para comentar
+
+Cristian Camilo Arevalo Gutierrez
+
+hace 2 horas
+Adjunto evidencia Dev: 
+
+
+image-20260924-154155.png
+Adjunto evidencia stg:
+
+image-20260924-171016.png
+
+
+
+
+
+Listo para pruebas
+
+Agentes
+
+
+
+Mejorar el tipo de actividad Historia
+Detalles
+Persona asignada
+
+
+
+Cristian Camilo Arevalo Gutierrez
+Asignarme a mí
+Informador
+
+
+
+Yuliana Ramirez
+Etiquetas
+
+
+Enriquecida
+SB_ef92479a_2316_0_0_0
+SE_83
+Fecha de vencimiento
+
+
+Añadir fecha de vencimiento
+Automation Status
+
+
+
+Pending
+Fecha de inicio
+
+
+
+Añadir fecha
+Aprobacion_Terminado
+
+
+
+Añadir opción
+Story Points
+
+
+
+3
+Sprint
+
+
+
+Sprint 33 BCP
+Prioridad
+
+
+
+Medium
+Principal
+
+
+
+Icono de Epic
+BCD-964 Mejora continua
+Desarrollo
+
+Conectar herramientas de desarrollo
+
+Abrir en herramienta de codificación
+
+2
+ramas
+
+
+32
+confirmaciones
+hace 3 horas
+
+
+1
+solicitud de incorporación de cambios
+DRAFT
+Más campos
+Estimación original, Seguimiento de tiempo, Componentes, Team, Versiones corregidas
+Automatización
+Ejecuciones de regla
+Invision for Jira
+
+Abrir Invision for Jira
+Checklist
+
+Abrir Checklist
+Fluid Attacks
+
+Reattack
+Creado 9 de septiembre de 2026 a las 16:59
+Actualizado hace 40 minutos
+
+
+BCD-3748.md
+text · 37 KB
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+**Yo como** Equipo Club Plateado
+**Quiero** que al validar un cliente en el portal de aliados se indique, de forma independiente, si está registrado como miembro del Club Plateado y si está registrado como cliente del Banco Popular
+**Para** que los aliados conozcan ambas condiciones del cliente en una sola consulta y puedan ofrecer una atención acorde a su relación con el banco.
+
+**Criterios de aceptación**
+
+**1. Enriquecimiento con `isBankCustomer` cuando el cliente pertenece a la audiencia de Banco Popular**
+
+**DADO** que existe un cliente cuyo servicio de audiencias devuelve la audiencia con identificador `"1"`
+**CUANDO** invoque `POST /v1/alliances/customer/validate` con el cuerpo `{ "identificationType": "CC", "identification": "42828427" }` y el encabezado `Authorization` con un token válido del pool de aliados
+**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` y el cuerpo incluye en `data` el atributo `isBankCustomer` con valor `true`.
+
+**2. `isBankCustomer` en falso cuando el cliente no pertenece a la audiencia de Banco Popular**
+
+**DADO** que existe un cliente cuyo servicio de audiencias no devuelve la audiencia con identificador `"1"` (respuesta sin esa clave o `{}`)
+**CUANDO** invoque `POST /v1/alliances/customer/validate` con un `identificationType` e `identification` válidos y el token de aliados
+**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` y el cuerpo incluye en `data` el atributo `isBankCustomer` con valor `false`.
+
+**3. Coexistencia de `customerExist` e `isBankCustomer`**
+
+**DADO** que consulto un cliente cualquiera
+**CUANDO** invoque `POST /v1/alliances/customer/validate`
+**ENTONCES** el objeto `data` de la respuesta contiene ambos atributos booleanos `customerExist` e `isBankCustomer`, calculados de forma independiente (la membresía del Club Plateado no altera el valor de cliente de Banco Popular ni viceversa).
+
+**3.1 `isBankCustomer` registrado en el log transaccional (logtx)**
+
+**DADO** que consulto un cliente cualquiera de forma exitosa
+**CUANDO** invoque `POST /v1/alliances/customer/validate` y luego revise el evento de log transaccional generado para esa validación (evento de analítica con `eventCode` `18`) en su destino de almacenamiento
+**ENTONCES** los `details` del evento incluyen el atributo `isBankCustomer` con el mismo valor booleano devuelto en la respuesta, junto al `customerExist` ya existente.
+
+**3.2 Regresión: el perfil sigue devolviendo `audiences` tras centralizar la llamada en la librería**
+
+**DADO** que la lambda `customer-details` pasó a consumir `fetchAudiences` desde la librería `util-functions`
+**CUANDO** invoque `POST /v1/customer/data` con un cliente autenticado que pertenece a una o más audiencias
+**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` y el cuerpo incluye `audiences` con el mismo comportamiento previo (mapa de audiencias, u objeto vacío `{}` si el proveedor falla o no devuelve audiencias).
+
+**4. Fallo del servicio de audiencias hace fallar la validación con un error específico**
+
+**DADO** que la generación de token de audiencias está caída o responde con error (`!response.ok`)
+**CUANDO** invoque `POST /v1/alliances/customer/validate` con un `identificationType` e `identification` válidos
+
