@@ -1,604 +1,68 @@
-**Yo como** Equipo Club Plateado
-**Quiero** que al validar un cliente en el portal de aliados se indique, de forma independiente, si está registrado como miembro del Club Plateado y si está registrado como cliente del Banco Popular
-**Para** que los aliados conozcan ambas condiciones del cliente en una sola consulta y puedan ofrecer una atención acorde a su relación con el banco.
+Implementar componentes en la Librería de diseño para cargar la foto de perfil
 
-**Criterios de aceptación**
 
-**1. Enriquecimiento con `isBankCustomer` cuando el cliente pertenece a la audiencia de Banco Popular**
 
-**DADO** que existe un cliente cuyo servicio de audiencias devuelve la audiencia con identificador `"1"`
-**CUANDO** invoque `POST /v1/alliances/customer/validate` con el cuerpo `{ "identificationType": "CC", "identification": "42828427" }` y el encabezado `Authorization` con un token válido del pool de aliados
-**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` y el cuerpo incluye en `data` el atributo `isBankCustomer` con valor `true`.
+Detalles clave
+Field Tab
+Cycle Time
+Descripción
 
-**2. `isBankCustomer` en falso cuando el cliente no pertenece a la audiencia de Banco Popular**
+Como equipo técnico del Club Plateado
+Quiero implementar los componentes de carga y edición de foto de perfil en la librería de diseño
+Para permitir que los usuarios personalicen su perfil de manera consistente en todo el ecosistema.
 
-**DADO** que existe un cliente cuyo servicio de audiencias no devuelve la audiencia con identificador `"1"` (respuesta sin esa clave o `{}`)
-**CUANDO** invoque `POST /v1/alliances/customer/validate` con un `identificationType` e `identification` válidos y el token de aliados
-**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` y el cuerpo incluye en `data` el atributo `isBankCustomer` con valor `false`.
+Escenario: Implementación del componente de avatar para la carga de la foto (Happy Path)
+Dado que se requiere un componente para la carga inicial de la foto de perfil
+Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
+Entonces el componente debe permitir la selección de un archivo local o tomar la foto
 
-**3. Coexistencia de `customerExist` e `isBankCustomer`**
 
-**DADO** que consulto un cliente cualquiera
-**CUANDO** invoque `POST /v1/alliances/customer/validate`
-**ENTONCES** el objeto `data` de la respuesta contiene ambos atributos booleanos `customerExist` e `isBankCustomer`, calculados de forma independiente (la membresía del Club Plateado no altera el valor de cliente de Banco Popular ni viceversa).
+image-20260914-183349.png
+ 
 
-**3.1 `isBankCustomer` registrado en el log transaccional (logtx)**
+Escenario: Implementación del componente de carga de foto o tomar foto (Happy Path)
+Dado que se requiere un componente para la carga o toma inicial de la foto de perfil
+Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
+Entonces el componente debe permitir la selección de un archivo local o tomar la foto
 
-**DADO** que consulto un cliente cualquiera de forma exitosa
-**CUANDO** invoque `POST /v1/alliances/customer/validate` y luego revise el evento de log transaccional generado para esa validación (evento de analítica con `eventCode` `18`) en su destino de almacenamiento
-**ENTONCES** los `details` del evento incluyen el atributo `isBankCustomer` con el mismo valor booleano devuelto en la respuesta, junto al `customerExist` ya existente.
+image-20260914-183437.png
+ 
 
-**3.2 Regresión: el perfil sigue devolviendo `audiences` tras centralizar la llamada en la librería**
+Escenario: Implementación del componente para acercar, alejar y centrar la foto de perfil
+Dado que se requiere un componente para para acercar, alejar y centrar la imagen la foto de perfil
+Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
+Entonces el componente debe permitir acercar, alejar y centrar la foto de perfil que el usuario escogió.
 
-**DADO** que la lambda `customer-details` pasó a consumir `fetchAudiences` desde la librería `util-functions`
-**CUANDO** invoque `POST /v1/customer/data` con un cliente autenticado que pertenece a una o más audiencias
-**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` y el cuerpo incluye `audiences` con el mismo comportamiento previo (mapa de audiencias, u objeto vacío `{}` si el proveedor falla o no devuelve audiencias).
+image-20260914-184230.png
+ 
 
-**4. Fallo del servicio de audiencias hace fallar la validación con un error específico**
+Escenario: Implementación del componente para que la foto de perfil se cargue en sección de mi cuenta
+Dado que se requiere un componente para que la foto(avatar) se observe en la sección de mi cuenta
+Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
+Entonces el componente debe permitir observar la imagen que el usuario cargo en la sección mi cuenta.
 
-**DADO** que la generación de token de audiencias está caída o responde con error (`!response.ok`)
-**CUANDO** invoque `POST /v1/alliances/customer/validate` con un `identificationType` e `identification` válidos
-**ENTONCES** la respuesta HTTP es `500` con el `responseCode` específico de la causa raíz `AUDIENCES_AUTH_ERROR` (no el genérico `1100`), porque la función de librería `fetchAudiences` lanza ese error técnico y `handleError` conserva el `responseCode` del error ya construido.
+image-20260914-184443.png
+Escenario: Implementación del componente de la imagen cargada para modificarla
+Dado que se requiere un componente para permitir la modificación de la imagen cargada
+Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
+Entonces el componente debe permitir la modificación de la imagen cargada inicialmente
 
-**4.1 Fallo en la llamada al API de audiencias**
+ 
 
-**DADO** que la generación de token es exitosa pero la llamada al API de audiencias falla (`!response.ok` o error de red)
-**CUANDO** invoque `POST /v1/alliances/customer/validate` con un `identificationType` e `identification` válidos
-**ENTONCES** la respuesta HTTP es `500` con el `responseCode` específico de la causa raíz `AUDIENCES_CALL_ERROR` (no el genérico `1100`).
+Escenario: Comportamiento responsive y accesibilidad (Edge Case)
+Dado que el componente se visualiza en dispositivos móviles y escritorio
+Cuando se realiza la carga de la imagen
+Entonces el componente debe adaptar su tamaño según el contenedor definido en Figma
+Y debe cumplir con el estándar WCAG 2.1 AA, permitiendo la interacción mediante teclado
 
-**4.2 Audiencia vacía es un resultado válido, no un fallo**
+Contexto Técnico:
 
-**DADO** que el servicio de audiencias responde exitosamente con un objeto vacío `{}` (el cliente no pertenece a ninguna audiencia)
-**CUANDO** invoque `POST /v1/alliances/customer/validate` con un `identificationType` e `identification` válidos
-**ENTONCES** la respuesta HTTP es `200` con `responseCode` `1000` e `isBankCustomer` en `false` (una respuesta exitosa sin la clave `"1"` no se considera fallo).
+Framework: Stencil.js
 
-**5. Parámetro y secreto de credenciales de audiencias disponibles en Parameter Store**
+Repositorio: cdiamante-core-frontend-design-system
 
-**DADO** que se desplegó el repositorio `devops-cdiamante-core-params-pre`
-**CUANDO** ingrese a la consola de AWS, al servicio Systems Manager > Parameter Store del ambiente correspondiente
-**ENTONCES** existe el parámetro `/cdiamante-core-<env>/audiences/audiences-client-id` y el secreto `/cdiamante-core-<env>/audiences/audiences-client-secret` (tipo `SecureString`) con sus valores configurados.
+Tokens: Foundation (colores, tipografía, espaciados del Club Plateado)
 
-**6. Permiso de lectura de audiencias para el rol de la lambda `alliances`**
+Diseño Figma: Club Plateado Master | Snowflakes Club Plateado
 
-**DADO** que se desplegó el repositorio `devops-cdiamante-core-aws`
-**CUANDO** ingrese a la consola de AWS, al servicio IAM, y revise las políticas del rol de ejecución de la lambda `CDIAMANTE_STACK_ID-alliances`
-**ENTONCES** el rol tiene permiso `ssm:GetParameter` sobre `arn:aws:ssm:us-east-2:<account>:parameter/${PROFILE_ACTIVE}/audiences/*` y `kms:Decrypt` sobre la llave que cifra los `SecureString`.
-
-**6.1 Retiro del parámetro sin uso `alliances-alfa-ticket`**
-
-**DADO** que se desplegaron los repositorios `devops-cdiamante-core-aws` y `devops-cdiamante-core-params-pre`
-**CUANDO** ingrese a la consola de AWS, al servicio IAM (políticas del rol `CDIAMANTE_STACK_ID-alliances`) y a Systems Manager > Parameter Store del ambiente correspondiente
-**ENTONCES** ninguna política del rol referencia `.../alliances-alfa-ticket*` y no existe el parámetro `/cdiamante-core-<env>/alliances-alfa-ticket` en Parameter Store.
-
-**7. Portal de aliados: texto positivo de miembro y de cliente Banco Popular**
-
-**DADO** que ingreso al portal de aliados en la página de validación de clientes y consulto un cliente cuyo `data` responde `customerExist: true` e `isBankCustomer: true`
-**CUANDO** presione el botón `Consultar` con `CC` y número `42828427`
-**ENTONCES** se muestran dos textos independientes con ícono de verificación en verde: `El tipo de identificación CC y número 42828427 Está registrado como miembro del Club Plateado` y `El tipo de identificación CC y número 42828427 Está registrado como cliente del Banco Popular`.
-
-**8. Portal de aliados: cliente Banco Popular que no es miembro del Club Plateado**
-
-**DADO** que consulto un cliente cuyo `data` responde `customerExist: false` e `isBankCustomer: true`
-**CUANDO** presione el botón `Consultar` con `CC` y número `42828427`
-**ENTONCES** el primer texto se muestra en rojo con ícono de error: `El tipo de identificación CC y número 42828427 NO Está registrado como miembro del Club Plateado`, y el segundo texto se muestra en verde con ícono de verificación: `El tipo de identificación CC y número 42828427 Está registrado como cliente del Banco Popular`.
-
-**9. Portal de aliados: cliente que no es miembro ni cliente Banco Popular**
-
-**DADO** que consulto un cliente cuyo `data` responde `customerExist: false` e `isBankCustomer: false`
-**CUANDO** presione el botón `Consultar` con `CC` y número `42828427`
-**ENTONCES** ambos textos se muestran en rojo con ícono de error: `El tipo de identificación CC y número 42828427 NO Está registrado como miembro del Club Plateado` y `El tipo de identificación CC y número 42828427 NO está registrado como cliente del Banco Popular`.
-
-**Criterios Técnicos**
-
-## Flujo de validación de cliente con audiencias
-
-```
-Portal aliados (alliances-mf)
-    │  POST /v1/alliances/customer/validate { identificationType, identification }
-    ▼
-API Gateway ──► Lambda alliances
-    │
-    ├─ 1. CustomerService.getCustomerData(...)  ── @AddCustomerData()  ─► customerExist = customer !== null
-    │
-    ├─ 2. fetchAudiences({ identificationType, identification })  ── librería util-functions
-    │        │
-    │        ├─ la librería resuelve tokenUrl/apiUrl desde PROFILE_ACTIVE y lee las credenciales
-    │        │     de process.env['audiences-client-id'] / process.env['audiences-client-secret']
-    │        │     (cargadas en cold start por adl-commons-lib-node-pp-parameter-store)
-    │        ├─ POST {tokenUrl}  Basic auth + grant_type=client_credentials ─► access_token
-    │        ├─ POST {apiUrl} (Bearer)  { tipo_doc, num_doc }
-    │        │        └─ resp { audiencias: { "1": "Cliente banco Popular", ... } }  ó  {}
-    │        └─ !response.ok ó error de red ─► throw createTechnicalError (AUDIENCES_AUTH_ERROR / AUDIENCES_CALL_ERROR)
-    │
-    ├─ 3. isBankCustomer = audiencias tiene la clave "1"
-    │
-    ├─ 4a. happy path ─► respuesta = { customerExist, isBankCustomer }
-    │        │  createSuccess(Response.Success.OK(), respuesta)  (HTTP 200, responseCode 1000)
-    │        ▼
-    │  Portal aliados: pinta dos textos independientes (miembro Club Plateado / cliente
-    │  Banco Popular), cada uno en verde (✓) o rojo (✗) según su booleano.
-    │
-    └─ 4b. si fetchAudiences lanza ─► el error técnico específico propaga hasta el catch-all
-             │  handleError conserva el responseCode del error ya construido
-             │  (AUDIENCES_AUTH_ERROR / AUDIENCES_CALL_ERROR)  (HTTP 500)
-             ▼
-     Portal aliados: el interceptor HTTP muestra el toast del responseCode de error.
-```
-
-El servicio de audiencias es crítico para esta validación: si el proveedor externo falla (token, red, `!response.ok`), la función de librería `fetchAudiences` lanza un error técnico **específico de la causa raíz** (`AUDIENCES_AUTH_ERROR` para el token, `AUDIENCES_CALL_ERROR` para el API) que propaga naturalmente hasta el catch-all del handler. Como `handleError` recibe un error técnico ya construido, conserva su `responseCode` específico y no lo reemplaza por el genérico `UNEXPECTED_INTERNAL_ERROR` (`1100`); la lambda responde con HTTP `500` y el `responseCode` de la causa raíz. No se aplica ninguna política de "audiencias vacías por defecto": una respuesta exitosa del proveedor sin la clave `"1"` (incluido `{}`) es un resultado válido que se traduce en `isBankCustomer: false`, mientras que un fallo del proveedor hace fallar la validación.
-
----
-
-## 1. Infraestructura
-
-### 1.1 Parámetro `audiences-client-id` — `devops-cdiamante-core-params-pre` / `params/<env>/parameters.yml` (editar)
-
-Reutilizar el mismo parámetro definido para el consumo de audiencias en la HU `BCD-3481`. Si aún no existe, agregar la clave del `client_id` de audiencias en cada ambiente (`dev`, `stg`, `pro`). El `path` del archivo ya es `/cdiamante-core-<env>/`, por lo que el nombre completo del parámetro resultante es `/cdiamante-core-<env>/audiences/audiences-client-id`.
-
-```yaml
-params:
-  # ...parámetros existentes...
-  audiences/audiences-client-id: '<CLIENT_ID_POR_DEFINIR>'
-```
-
-### 1.2 Secreto `audiences-client-secret` — `devops-cdiamante-core-params-pre` / `secrets/<env>/secrets.yml` (editar)
-
-Reutilizar el mismo secreto definido en `BCD-3481`. Si aún no existe, agregar el `client_secret` de audiencias en cada ambiente (`dev`, `stg`, `pro`). El archivo está cifrado con `git-crypt`. Nombre completo del secreto resultante: `/cdiamante-core-<env>/audiences/audiences-client-secret`.
-
-```yaml
-params:
-  # ...secretos existentes...
-  audiences/audiences-client-secret: '<CLIENT_SECRET_POR_DEFINIR>'
-```
-
-### 1.3 Permiso IAM de lectura de audiencias para la lambda `alliances` — `devops-cdiamante-core-aws` / `iam.tf` (editar)
-
-La librería `@avaldigitallabs/adl-commons-lib-node-pp-parameter-store` lee los parámetros con `WithDecryption: true`, por lo que el rol de ejecución de la lambda `alliances` requiere `ssm:GetParameter` sobre `arn:aws:ssm:us-east-2:<account>:parameter/${PROFILE_ACTIVE}/audiences/*` y `kms:Decrypt` sobre la llave del `default_base_layer`.
-
-En el módulo `iam_parameter_store_permissions`, el rol `module.lambda_alliances.lambda_iam_role_name` ya tiene un ítem de lectura (`permissions = ["r"]`) cuyo único recurso es `alliances-alfa-ticket*`. Ese parámetro ya no se usa en ningún lambda (ver 1.4), por lo que se reemplaza el recurso `alliances-alfa-ticket*` por `audiences/*` en ese mismo ítem (se reutiliza el ítem existente en lugar de crear uno nuevo, para respetar la cuota de 10 políticas por rol). El rol `lambda_alliances` ya está incluido en el ítem `permissions = ["w"]` sobre `module.default_base_layer.kms_key_arn`, por lo que la parte de KMS no requiere cambios.
-
-```hcl
-{
-  permissions = ["r"]
-  roles_names = [
-    module.lambda_alliances.lambda_iam_role_name
-  ]
-  resources_arn = [
-    "arn:aws:ssm:${local.aws_region}:${local.this_account_id}:parameter/${var.stack_id}/audiences/*"
-  ]
-},
-```
-
-Ejecutar `terraform fmt -recursive` tras el cambio.
-
-### 1.4 Eliminación del parámetro sin uso `alliances-alfa-ticket` — `devops-cdiamante-core-aws` / `iam.tf` y `devops-cdiamante-core-params-pre` (editar)
-
-El parámetro `alliances-alfa-ticket` ya no se consume desde ningún lambda (no hay ninguna lectura en el código de `cdiamante-core-backend-general-lambdas`; su única referencia era el permiso IAM de 1.3). Para no dejar recursos sin uso:
-
-- **`devops-cdiamante-core-aws` / `iam.tf`**: eliminar la referencia al recurso `.../alliances-alfa-ticket*` del módulo `iam_parameter_store_permissions` (ya cubierto por el reemplazo descrito en 1.3).
-- **`devops-cdiamante-core-params-pre`**: si existe una entrada `alliances-alfa-ticket` en `params/<env>/parameters.yml` o en `secrets/<env>/secrets.yml` (archivo cifrado con `git-crypt`), eliminarla en cada ambiente (`dev`, `stg`, `pro`) para que el parámetro se retire de Parameter Store en el próximo despliegue. Si no existe ninguna entrada, no se requiere acción en este repositorio.
-
----
-
-## 2. Backend
-
-La llamada al servicio externo de audiencias hoy está duplicada (la lambda `customer-details` de `cdiamante-core-backend-profile-lambdas` ya la implementa en `persistence/audiences-client.ts`) y se necesitará desde más lugares. Para evitar duplicar el código, la lógica de token + llamada + manejo de fallos se centraliza en una función de la librería interna `@avaldigitallabs/cdiamante-core-util-functions`, y tanto `alliances` como `customer-details` la consumen.
-
-### 2.1 Función de librería compartida `fetchAudiences` — `cdiamante-core-lib-utils` / `util-functions/src/implementation/fetch-audiences.ts` (crear)
-
-Recibe únicamente el documento del cliente (`identificationType`, `identification`) y devuelve el mapa de audiencias (`{ "1": "Cliente banco Popular", ... }`). La propia librería resuelve `tokenUrl` y `apiUrl` a partir de la variable de entorno `PROFILE_ACTIVE` (que existe en todos los lambdas, se asume siempre presente) y lee las credenciales de `process.env['audiences-client-id']` y `process.env['audiences-client-secret']`, asumiendo que el lambda consumidor implementa `@avaldigitallabs/adl-commons-lib-node-pp-parameter-store` y ya cargó los parámetros a variables de entorno en el cold start. Centraliza la lógica de fallo: genera el token OAuth2 (`Authorization: Basic base64(clientId:clientSecret)`, body `grant_type=client_credentials`), invoca el API con `Bearer`, y ante `!response.ok` o error de red lanza el error técnico específico de la causa (`AUDIENCES_AUTH_ERROR` para el token, `AUDIENCES_CALL_ERROR` para el API). No absorbe el error: lo lanza para que cada consumidor decida si propagarlo (`alliances`) o traducirlo a `{}` (`customer-details`). `getToken` se invoca fuera del `try` de la llamada al API para que un fallo de autenticación conserve su código técnico. Usa `fetch` nativo de Node.js, siguiendo el patrón de las funciones existentes de la librería (por ejemplo `get-s3-json.ts`).
-
-```typescript
-import { ErrorFactory, FactoryProvider } from '@avaldigitallabs/cdiamante-core-response-messages-handler-lib';
-import { Response } from '@avaldigitallabs/cdiamante-core-response-codes-lib';
-import { AudiencesRequest } from '../util/audiences-request';
-import { resolveAudiencesConfig } from '../util/audiences-config';
-import { AUDIENCES_GRANT_TYPE, FORM_URLENCODED_CONTENT_TYPE, JSON_CONTENT_TYPE_HEADER } from '../util/constants';
-
-const errorFactory: ErrorFactory = FactoryProvider.errorFactoryMessage();
-
-async function getToken(tokenUrl: string, clientId: string, clientSecret: string): Promise<string> {
-    const basic = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
-
-    try {
-        const response = await fetch(tokenUrl, {
-            method: 'POST',
-            headers: { Authorization: `Basic ${basic}`, 'Content-Type': FORM_URLENCODED_CONTENT_TYPE },
-            body: new URLSearchParams({ grant_type: AUDIENCES_GRANT_TYPE }).toString(),
-        });
-
-        if (!response.ok) {
-            throw new Error(`audiences token request failed with status ${response.status}`);
-        }
-
-        const data: any = await response.json();
-        return data.access_token;
-    } catch (error) {
-        throw errorFactory.createTechnicalError(Response.Technical.AUDIENCES_AUTH_ERROR(), {}, error);
-    }
-}
-
-export async function fetchAudiences(request: AudiencesRequest): Promise<Record<string, string>> {
-    const { tokenUrl, apiUrl, clientId, clientSecret } = resolveAudiencesConfig();
-    const token = await getToken(tokenUrl, clientId, clientSecret);
-
-    try {
-        const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${token}`, ...JSON_CONTENT_TYPE_HEADER },
-            body: JSON.stringify({ tipo_doc: request.identificationType, num_doc: request.identification }),
-        });
-
-        if (!response.ok) {
-            throw new Error(`audiences request failed with status ${response.status}`);
-        }
-
-        const data: any = await response.json();
-        return data?.audiencias ?? {};
-    } catch (error) {
-        throw errorFactory.createTechnicalError(Response.Technical.AUDIENCES_CALL_ERROR(), {}, error);
-    }
-}
-```
-
-### 2.2 Interfaz de request y export de la librería — `util-functions/src/util/audiences-request.ts` (crear) y `util-functions/src/index.ts` (editar)
-
-La petición solo transporta el documento del cliente; las URLs y credenciales las resuelve la librería.
-
-```typescript
-// util-functions/src/util/audiences-request.ts
-export interface AudiencesRequest {
-    identificationType: string;
-    identification: string;
-}
-```
-
-Agregar la función y la interfaz al barrel de exports de la librería, junto a las funciones existentes.
-
-```typescript
-// util-functions/src/index.ts (agregar)
-import { fetchAudiences } from './implementation/fetch-audiences';
-import { AudiencesRequest } from './util/audiences-request';
-
-export {
-    // ...exports existentes...
-    fetchAudiences,
-    AudiencesRequest,
-};
-```
-
-### 2.3 Resolución de configuración y constantes de audiencias en la librería — `util-functions/src/util/audiences-config.ts` (crear) y `util-functions/src/util/constants.ts` (editar)
-
-`resolveAudiencesConfig` deriva el ambiente del último segmento de `PROFILE_ACTIVE` (`cdiamante-core-dev` ─► `dev`) y construye `tokenUrl` y `apiUrl` para ese ambiente, y lee las credenciales del `process.env` ya cargado por la librería de Parameter Store (sin valores por defecto). El host de token para `pro` no lleva sufijo de ambiente (`adl-habutility` sin `-pro`), y el segmento `augusta-silver-<env>-services` sigue el mismo esquema por ambiente que `chatbot-proxy`; confirmar con el proveedor los valores de `stg` y `pro` del `apiUrl`.
-
-```typescript
-// util-functions/src/util/audiences-config.ts
-const AUDIENCES_API_URL_BY_ENV: Record<string, string> = {
-    dev: 'https://jpxgqgi2y0.execute-api.us-east-2.amazonaws.com/V1/services/user-audiences',
-    stg: '<AUDIENCES_API_URL_STG_POR_DEFINIR>',
-    pro: '<AUDIENCES_API_URL_PRO_POR_DEFINIR>',
-};
-
-export interface AudiencesConfig {
-    tokenUrl: string;
-    apiUrl: string;
-    clientId: string;
-    clientSecret: string;
-}
-
-export function resolveAudiencesConfig(): AudiencesConfig {
-    const env = (process.env.PROFILE_ACTIVE as string).split('-').pop() as string;
-    const oauthHostSuffix = env === 'pro' ? '' : `-${env}`;
-
-    return {
-        tokenUrl: `https://oauth.adl-habutility${oauthHostSuffix}.avaldigitallabs.com/api/v1/augusta-silver-${env}-services/us-east-2/oauth2/token`,
-        apiUrl: AUDIENCES_API_URL_BY_ENV[env],
-        clientId: process.env['audiences-client-id'] as string,
-        clientSecret: process.env['audiences-client-secret'] as string,
-    };
-}
-```
-
-Literales HTTP en `util-functions/src/util/constants.ts`:
-
-```typescript
-export const AUDIENCES_GRANT_TYPE = 'client_credentials';
-export const FORM_URLENCODED_CONTENT_TYPE = 'application/x-www-form-urlencoded';
-export const JSON_CONTENT_TYPE_HEADER = { 'Content-Type': 'application/json' };
-```
-
-### 2.4 Códigos de respuesta `AUDIENCES_*` — `cdiamante-core-lib-response-handlers` (editar, si no existen)
-
-`fetchAudiences` lanza `Response.Technical.AUDIENCES_AUTH_ERROR()` y `Response.Technical.AUDIENCES_CALL_ERROR()`. Si estos códigos técnicos no existen aún en la clase `Technical` (creados por la HU `BCD-3481`), agregarlos con el siguiente `responseCode` disponible. El desarrollador que tome la HU debe validar y asignar el siguiente número técnico libre al implementar (se dejan como placeholder porque pueden agregarse códigos entre la redacción y la implementación).
-
-```typescript
-AUDIENCES_AUTH_ERROR(): ResponseObject {
-    return this.build(<SIGUIENTE_CODIGO_TECNICO_DISPONIBLE>, 'Audiences authentication failed: token request error');
-}
-
-AUDIENCES_CALL_ERROR(): ResponseObject {
-    return this.build(<SIGUIENTE_CODIGO_TECNICO_DISPONIBLE>, 'Audiences API call failed due to network or server error');
-}
-```
-
-### 2.5 Publicación de la librería y versión en los monorepos — root `package.json` (editar)
-
-Publicar una nueva versión menor de `@avaldigitallabs/cdiamante-core-util-functions` que incluya `fetchAudiences`. Ambos monorepos ya declaran la librería en su `package.json` raíz (`cdiamante-core-backend-general-lambdas` en `^1.10.0` y `cdiamante-core-backend-profile-lambdas` en `^1.12.0`); actualizar ambos al rango que incluya la nueva versión con `fetchAudiences`. La dependencia se mantiene únicamente en el `package.json` raíz de cada monorepo (norma de librerías internas `@avaldigitallabs/cdiamante-core-*`).
-
-### 2.6 Refactor de la lambda `customer-details` para usar la librería — `cdiamante-core-backend-profile-lambdas` / `customer-details` (editar/eliminar)
-
-Eliminar la duplicación reemplazando el cliente propio por la función de librería. Como la librería ahora resuelve URLs y credenciales por sí misma, el consumidor solo pasa el documento:
-
-- **Eliminar** `customer-details/src/persistence/audiences-client.ts` (su lógica ahora vive en `fetchAudiences`).
-- **Editar** `customer-details/src/services/audiences-service.ts`: `AudiencesServiceImpl` invoca `fetchAudiences({ identificationType, identification })` de la librería y conserva su política de "nunca fallar" (traduce cualquier error a `{}`), que es propia del enriquecimiento de perfil.
-- **Editar** `customer-details/src/utils/constants.ts`: eliminar las constantes `AUDIENCES_GRANT_TYPE`, `FORM_URLENCODED_CONTENT_TYPE` y `JSON_CONTENT_TYPE_HEADER` que quedan sin uso (ahora viven en la librería).
-- **Editar** `customer-details/src/config/environment.ts`: eliminar los campos `audiencesTokenUrl`, `audiencesApiUrl`, `audiencesClientId` y `audiencesClientSecret`, que quedan sin uso (la librería resuelve las URLs desde `PROFILE_ACTIVE` y lee las credenciales de `process.env` directamente).
-- **Editar** `cdiamante-core-backend-profile-lambdas` / `Jenkinsfile.yml`: eliminar las variables de entorno `AUDIENCES_TOKEN_URL` y `AUDIENCES_API_URL` de la lambda `customer-details` (ya no se usan). Mantener el bloque `adl_parameter_store_*` (que carga `audiences-client-id`/`audiences-client-secret`) y `PROFILE_ACTIVE` por stack.
-
-```typescript
-// customer-details/src/services/audiences-service.ts
-import { fetchAudiences } from '@avaldigitallabs/cdiamante-core-util-functions';
-import { AudiencesService } from '../models/audiences-service-interface';
-
-export class AudiencesServiceImpl implements AudiencesService {
-    async getAudiences(identificationType: string, identification: string): Promise<Record<string, string>> {
-        try {
-            return await fetchAudiences({ identificationType, identification });
-        } catch (error) {
-            console.error({ message: 'audiences enrichment failed, defaulting to empty', error });
-            return {};
-        }
-    }
-}
-```
-
-### 2.7 Variables de entorno y credenciales de audiencias — `cdiamante-core-backend-general-lambdas` / `Jenkinsfile.yml` (editar)
-
-Las credenciales se cargan con la librería `@avaldigitallabs/adl-commons-lib-node-pp-parameter-store` (estándar del proyecto, HU `BCD-2810`), que resuelve los parámetros/secretos de Parameter Store a `process.env` durante el cold start, con el mismo esquema que ya usa la lambda `chatbot-proxy` en este mismo repositorio. Agregar al bloque `environment` global de la lambda `alliances` la configuración `adl_parameter_store_*` (igual para todos los stacks). Cada parámetro se expone bajo una variable de entorno cuyo nombre es el último segmento de su ruta (por ejemplo `/cdiamante-core-dev/audiences/audiences-client-id` ─► `process.env['audiences-client-id']`). No se agregan variables de URL: `fetchAudiences` resuelve `tokenUrl`/`apiUrl` desde `PROFILE_ACTIVE` (ya declarada por stack).
-
-```yaml
-- name: 'alliances'
-  subPackage: 'alliances'
-  handler: 'src/index.handler'
-  runtime: 'nodejs24.x'
-  environment:
-    - AWS_MAIN_REGION: "us-east-2"
-    - AWS_LAMBDA_LOG_FORMAT: "JSON"
-    # ---- carga de credenciales de audiencias desde Parameter Store ----
-    - adl_parameter_store_enabled: "true"
-    - adl_parameter_store_prefix: "/${PROFILE_ACTIVE}"
-    - adl_parameter_store_parameters: "/audiences/audiences-client-id,/audiences/audiences-client-secret"
-  stacks:
-    - stack: 'dev'
-      memory: 512
-      timeout: 30
-      environment:
-        - PROFILE_ACTIVE: "cdiamante-core-dev"
-        - AWS_LAMBDA_LOG_LEVEL: "debug"
-    - stack: 'stg'
-      memory: 1024
-      timeout: 30
-      environment:
-        - PROFILE_ACTIVE: "cdiamante-core-stg"
-        - AWS_LAMBDA_LOG_LEVEL: "info"
-    - stack: 'pro'
-      memory: 1024
-      timeout: 30
-      environment:
-        - PROFILE_ACTIVE: "cdiamante-core-pro"
-        - AWS_LAMBDA_LOG_LEVEL: "info"
-```
-
-### 2.8 Import de la librería de Parameter Store — `cdiamante-core-backend-general-lambdas` / `alliances/src/index.ts` (editar)
-
-Importar la librería como **primera sentencia** del `index.ts`, antes de cualquier otro import, para que los parámetros estén en `process.env` cuando se evalúen los módulos que leen la configuración de entorno (mismo patrón que `chatbot-proxy/src/index.ts`).
-
-```typescript
-import '@avaldigitallabs/adl-commons-lib-node-pp-parameter-store';
-import { LambdaHandler } from './models/lambda-handler';
-import { MainHandler } from './handlers/main-handler';
-import { LogTxCustomerValidateState } from './utils/analytics-global-state';
-import { GlobalResponseState } from '@avaldigitallabs/cdiamante-core-response-messages-handler-lib';
-
-const controller: LambdaHandler = new MainHandler();
-
-export async function handler(event: any, context: any) {
-    try {
-        const result = await controller.handle(event, context);
-        await LogTxCustomerValidateState.getInstance().sendEvent();
-        return result;
-    } catch (error) {
-        const lastErrorResponse = GlobalResponseState.getInstance().getLastResponse();
-        LogTxCustomerValidateState.getInstance().setError(lastErrorResponse.responseCode, lastErrorResponse.message);
-        await LogTxCustomerValidateState.getInstance().sendEvent();
-        return error;
-    }
-}
-```
-
-### 2.9 Constante del identificador de audiencia — `cdiamante-core-backend-general-lambdas` / `alliances/src/utils/constants.ts` (editar)
-
-Agregar únicamente la constante `BANCO_POPULAR_AUDIENCE_ID`. La lambda ya no necesita leer variables de entorno de audiencias (URLs ni credenciales): la librería `fetchAudiences` las resuelve internamente, por lo que no se declara ningún objeto `ENV` de audiencias en la lambda.
-
-```typescript
-import { z } from '@avaldigitallabs/cdiamante-core-ts-decorators';
-
-export const DOCUMENT_TYPES = ['CC', 'TI', 'CE', 'PA', 'RC', 'NIT'] as const;
-
-export const LOG_TX_CUSTOMER_VALIDATE_CODE = 18;
-
-export const BANCO_POPULAR_AUDIENCE_ID = '1';
-
-export const allianceValidateRequestStructure = z.object({
-    identificationType: z.enum(DOCUMENT_TYPES),
-    identification: z.string(),
-});
-```
-
-### 2.10 Atributo `isBankCustomer` en la respuesta — `cdiamante-core-backend-general-lambdas` / `alliances/src/models/alliance-customer-response.ts` (editar)
-
-```typescript
-export interface AllianceCustomerResponse {
-    customerExist: boolean;
-    isBankCustomer: boolean;
-}
-```
-
-### 2.11 Integración en el servicio de validación de cliente — `cdiamante-core-backend-general-lambdas` / `alliances/src/services/customer-service.ts` (editar)
-
-Invocar la función de librería `fetchAudiences({ identificationType, identification })` (la librería resuelve URLs y credenciales) y calcular `isBankCustomer` a partir de la presencia de la clave `"1"` en el mapa de audiencias, de forma independiente a `customerExist`. No se envuelve la llamada en `try/catch`: si `fetchAudiences` lanza, el error propaga hasta el catch-all del handler y la validación responde con error técnico (HTTP 500). Además, `isBankCustomer` se agrega a los detalles del log transaccional (logtx) junto a `customerExist`, extendiendo el método existente `addResponseAnalyticsData`.
-
-```typescript
-import { AddCustomerData } from '@avaldigitallabs/cdiamante-core-ts-decorators';
-import { fetchAudiences } from '@avaldigitallabs/cdiamante-core-util-functions';
-import { APIGatewayProxyEvent } from 'aws-lambda';
-import { CustomerValidator } from '../models/customer-validator';
-import { AllianceCustomerRequest } from '../models/alliance-customer-request';
-import { AllianceCustomerResponse } from '../models/alliance-customer-response';
-import { LogTxCustomerValidateState } from '../utils/analytics-global-state';
-import { BANCO_POPULAR_AUDIENCE_ID } from '../utils/constants';
-
-export class CustomerService implements CustomerValidator {
-    async validateCustomer(request: AllianceCustomerRequest): Promise<AllianceCustomerResponse> {
-        const customer = await this.getCustomerData({
-            identificationType: request.identificationType,
-            identification: request.identification,
-        });
-        const customerExist = customer !== null;
-
-        const audiences = await fetchAudiences({
-            identificationType: request.identificationType,
-            identification: request.identification,
-        });
-        const isBankCustomer = Object.prototype.hasOwnProperty.call(audiences, BANCO_POPULAR_AUDIENCE_ID);
-
-        this.addResponseAnalyticsData(request, customerExist, isBankCustomer);
-        return { customerExist, isBankCustomer };
-    }
-
-    private addResponseAnalyticsData(
-        request: AllianceCustomerRequest,
-        customerExist: boolean,
-        isBankCustomer: boolean,
-    ): void {
-        const logTxState = LogTxCustomerValidateState.getInstance();
-        logTxState.addDetails({ customerExist, isBankCustomer });
-        if (customerExist) {
-            logTxState.set('identificationType', request.identificationType);
-            logTxState.set('identification', request.identification);
-        }
-    }
-
-    // ...addAnalyticsData y getCustomerData sin cambios...
-}
-```
-
-`isBankCustomer` se registra siempre (tanto en `true` como en `false`) en los `details` del evento logtx; el envío del evento lo realiza `LogTxCustomerValidateState.getInstance().sendEvent()` desde `index.ts` tras resolver el handler.
-
-### 2.12 Dependencias — `cdiamante-core-backend-general-lambdas` / `alliances/package.json` (editar)
-
-Agregar la librería de Parameter Store a las `dependencies` del subproyecto (misma versión que usa `chatbot-proxy`). Las librerías internas `@avaldigitallabs/cdiamante-core-*` —incluida `@avaldigitallabs/cdiamante-core-util-functions`, que expone `fetchAudiences`— ya están disponibles desde el `package.json` raíz del monorepo (ver 2.5), por lo que no se declaran en el subproyecto.
-
-```json
-"dependencies": {
-    "@avaldigitallabs/adl-commons-lib-node-pp-parameter-store": "^1.1.24"
-}
-```
-
-Propagación del error a HTTP 500 con código específico: `fetchAudiences` lanza un error técnico ya construido (`AUDIENCES_AUTH_ERROR` / `AUDIENCES_CALL_ERROR`); el `handleError` del handler lo recibe y devuelve ese mismo error conservando su `responseCode` específico (HTTP 500), **sin** degradarlo a `UNEXPECTED_INTERNAL_ERROR` (`1100`), que es solo el fallback para errores no reconocidos.
-
-### 2.13 Contrato del API — `cdiamante-core-backend-general-lambdas` / `api-docs.json` (sin cambios)
-
-El esquema `AllianceResponse` ya declara `data` como objeto genérico, por lo que el nuevo atributo `isBankCustomer` dentro de `data` no requiere cambios en el contrato OpenAPI.
-
----
-
-## 3. Frontend
-
-### 3.1 Atributo `isBankCustomer` en el resultado del servicio — `cdiamante-core-frontend-alliances-mf` / `src/services/customerService.ts` (editar)
-
-Extender la interfaz `CustomerValidationResult` con el nuevo booleano que devuelve el backend.
-
-```typescript
-export interface CustomerValidationResult {
-  customerExist: boolean;
-  isBankCustomer: boolean;
-}
-```
-
-### 3.2 Textos de resultado — `cdiamante-core-frontend-alliances-mf` / `src/utils/constants.ts` (editar)
-
-Extraer los cuatro textos de resultado como constantes que reciben `identificationType` e `identification`, siguiendo el patrón de constantes del archivo. Se mantiene el español en la copia visible al usuario.
-
-```typescript
-export const VALIDATION_MESSAGES = {
-  clubMember: (type: string, id: string) =>
-    `El tipo de identificación ${type} y número ${id} Está registrado como miembro del Club Plateado`,
-  notClubMember: (type: string, id: string) =>
-    `El tipo de identificación ${type} y número ${id} NO Está registrado como miembro del Club Plateado`,
-  bankCustomer: (type: string, id: string) =>
-    `El tipo de identificación ${type} y número ${id} Está registrado como cliente del Banco Popular`,
-  notBankCustomer: (type: string, id: string) =>
-    `El tipo de identificación ${type} y número ${id} NO está registrado como cliente del Banco Popular`
-};
-```
-
-### 3.3 Dos textos independientes en la página de validación — `cdiamante-core-frontend-alliances-mf` / `src/pages/Alliances/Validate.tsx` (editar)
-
-Extender el estado `outcome` para transportar ambos booleanos y renderizar dos líneas de resultado independientes: una gobernada por la membresía del Club Plateado (`isClubMember`) y otra por la condición de cliente de Banco Popular (`isBankCustomer`). Cada línea elige `CheckCircleIcon` + `text-success-*` cuando su booleano es `true`, o `CloseLineIcon` + `text-error-*` cuando es `false`, usando los textos de `VALIDATION_MESSAGES`.
-
-```tsx
-import { CheckCircleIcon, CloseLineIcon } from '../../icons';
-import { FUNCTIONALITIES, IDENTIFICATION_TYPES, PERMISSION_ACTIONS, VALIDATION_MESSAGES } from '../../utils/constants';
-
-interface ValidationOutcome {
-  isClubMember: boolean;
-  isBankCustomer: boolean;
-  identificationType: string;
-  identification: string;
-}
-
-// dentro de handleConsultClick, tras validateCustomer(...):
-setOutcome({
-  isClubMember: result.customerExist,
-  isBankCustomer: result.isBankCustomer,
-  identificationType,
-  identification: trimmed
-});
-
-// helper de clase por resultado:
-const resultClass = (value: boolean) =>
-  value
-    ? 'flex items-center gap-2 text-sm font-medium text-success-600 dark:text-success-500'
-    : 'flex items-center gap-2 text-sm font-medium text-error-500';
-
-// render de las dos líneas:
-{outcome && (
-  <div className="space-y-2">
-    <p className={resultClass(outcome.isClubMember)}>
-      {outcome.isClubMember ? (
-        <CheckCircleIcon className="size-5 shrink-0 text-success-500" />
-      ) : (
-        <CloseLineIcon className="size-5 shrink-0 text-error-500" />
-      )}
-      <span>
-        {outcome.isClubMember
-          ? VALIDATION_MESSAGES.clubMember(outcome.identificationType, outcome.identification)
-          : VALIDATION_MESSAGES.notClubMember(outcome.identificationType, outcome.identification)}
-      </span>
-    </p>
-    <p className={resultClass(outcome.isBankCustomer)}>
-      {outcome.isBankCustomer ? (
-        <CheckCircleIcon className="size-5 shrink-0 text-success-500" />
-      ) : (
-        <CloseLineIcon className="size-5 shrink-0 text-error-500" />
-      )}
-      <span>
-        {outcome.isBankCustomer
-          ? VALIDATION_MESSAGES.bankCustomer(outcome.identificationType, outcome.identification)
-          : VALIDATION_MESSAGES.notBankCustomer(outcome.identificationType, outcome.identification)}
-      </span>
-    </p>
-  </div>
-)}
-```
+https://www.figma.com/design/8thZfe714qxp2JuCNtzMs5/Club-Plateado-Master?node-id=25622-295544&t=SaN…
