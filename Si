@@ -8,3 +8,13 @@ Scenario: [BE][AP] Manejo de errores por falla en la comunicación con la fuente
   When el aliado realiza una consulta de identificación
   Then el sistema debe mostrar un mensaje de error controlado indicando la novedad
   And debe registrar el evento en el log de errores para seguimiento técnico
+
+. Trazabilidad de consultas realizadas
+DADO que un aliado consulte el estado de cliente de un usuario,
+CUANDO la consulta se procese exitosamente,
+ENTONCES el sistema deberá registrar la fecha, hora, usuario aliado y criterio de búsqueda utilizado para fines de auditoría.
+
+Scenario: [BE][HP] Verificación de trazabilidad de la consulta
+  Given que un aliado realiza una consulta exitosa de un usuario
+  When el sistema retorna la información solicitada
+  Then se debe crear un registro de auditoría que incluya fecha, hora, ID del aliado y el criterio de búsqueda utilizado
