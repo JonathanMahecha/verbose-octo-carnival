@@ -1,4 +1,4 @@
-Implementar componentes en la Librería de diseño para cargar la foto de perfil
+Mejoras Chat bot mijo en campo texto e inicio sesión
 
 
 
@@ -7,62 +7,172 @@ Field Tab
 Cycle Time
 Descripción
 
-Como equipo técnico del Club Plateado
-Quiero implementar los componentes de carga y edición de foto de perfil en la librería de diseño
-Para permitir que los usuarios personalicen su perfil de manera consistente en todo el ecosistema.
+Yo como Equipo Club Plateado
+Quiero que el asistente virtual del portal mantenga siempre habilitado el campo de escritura y que inicie una conversación nueva cuando el cliente inicia sesión
+Para brindar una experiencia fluida en la que el cliente nunca quede bloqueado para escribir y sus conversaciones no se mezclen entre el momento en que navega sin identificarse y cuando ya ha iniciado sesión
 
-Escenario: Implementación del componente de avatar para la carga de la foto (Happy Path)
-Dado que se requiere un componente para la carga inicial de la foto de perfil
-Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
-Entonces el componente debe permitir la selección de un archivo local o tomar la foto
+Criterios de aceptación
+
+1. Campo de escritura siempre habilitado durante la encuesta
+
+DADO que el asistente virtual está abierto y, tras el tiempo de inactividad, se muestra la encuesta con botones de respuesta
+CUANDO se visualiza la pregunta de la encuesta
+ENTONCES el campo de escritura permanece habilitado y el cliente puede escribir texto en cualquier momento, sin quedar obligado a usar únicamente los botones
+
+2. Iniciar una conversación nueva después de mostrar la encuesta
+
+DADO que se muestra la encuesta en el asistente virtual
+CUANDO el cliente escribe un mensaje en el campo de texto y lo envía
+ENTONCES el mensaje se envía correctamente y el asistente responde, permitiendo continuar con una nueva conversación
+
+3. Reinicio de la conversación al iniciar sesión
+
+DADO que el cliente usa el asistente virtual sin haber iniciado sesión y ya intercambió mensajes (el valor de cp-chatbot:conversation-counter en Local Storage es mayor que 0)
+CUANDO el cliente inicia sesión
+ENTONCES el historial de mensajes del asistente se limpia, se elimina el contador cp-chatbot:conversation-counter de Local Storage y la siguiente interacción parte de conversationId en 1 con un chatId nuevo
+
+4. Sin ciclo de reinicio mientras la sesión permanece iniciada
+
+DADO que el cliente acaba de iniciar sesión y la conversación se reinició
+CUANDO el cliente permanece con la sesión iniciada e intercambia nuevos mensajes
+ENTONCES la conversación no se vuelve a reiniciar de forma repetida y el conversationId aumenta de forma normal con cada mensaje, sin regresar a 1 ni entrar en un ciclo
+
+Criterios Técnicos
+
+Flujo de mejoras del asistente virtual
+Ambas mejoras se realizan en el componente chatbot-widget de la librería de componentes de frontend. La primera elimina el bloqueo del campo de escritura; la segunda reinicia la conversación y sus contadores en la transición de anónimo a autenticado, con una guarda que evita reinicios repetidos.
 
 
-image-20260914-183349.png
- 
 
-Escenario: Implementación del componente de carga de foto o tomar foto (Happy Path)
-Dado que se requiere un componente para la carga o toma inicial de la foto de perfil
-Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
-Entonces el componente debe permitir la selección de un archivo local o tomar la foto
+[Encuesta mostrada tras inactividad]
+        |
+        v
+[Campo de escritura SIEMPRE habilitado]  ── inputDisabled = false
+        |
+        ├── El cliente puede pulsar un botón de la encuesta, o
+        └── El cliente puede escribir y enviar un mensaje nuevo → sendMessage()
+[Cliente sin sesión → inicia sesión]
+        |
+        v
+[useEffect keyed en isLoggedIn + prevLoggedInRef]
+        |
+        ├── prevLoggedInRef === isLoggedIn ? → no hace nada (evita ciclo)
+        └── transición a isLoggedIn = true:
+                ├── removeChatbotConversationCounter()   (reinicia contador)
+                ├── clientRef.current = null             (reconstruye el cliente)
+                └── setMessages([])                      (limpia el historial)
+1. Frontend
+1.1 Mantener el campo de escritura siempre habilitado — cdiamante-core-lib-frontend-components / chatbot-widget/src/ChatbotWidget.tsx (editar)
+El prop inputDisabled que se pasa a CpChatbot debe ser siempre false. Se elimina la variable isSurveyInputDisabled y su cálculo basado en survey.status y survey.inputDisabled. Los quickReplies de la encuesta se mantienen, de modo que el cliente puede elegir entre pulsar un botón o escribir libremente.
 
-image-20260914-183437.png
- 
 
-Escenario: Implementación del componente para acercar, alejar y centrar la foto de perfil
-Dado que se requiere un componente para para acercar, alejar y centrar la imagen la foto de perfil
-Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
-Entonces el componente debe permitir acercar, alejar y centrar la foto de perfil que el usuario escogió.
 
-image-20260914-184230.png
- 
+<CpChatbot
+  messages={serializedMessages}
+  htmlMessages={true}
+  inputDisabled={false}
+  inactivityTimeout={inactivityTimeout}
+  isLoggedIn={auth.isLoggedIn}
+  userName={auth.userName || ""}
+  headerTitle={parsedAssistant.headerTitle || ""}
+  quickReplies={activeSurveyReplies}
+  quickRepliesDirection={activeSurveyDirection}
+  onMessageSent={handleMessageSent}
+  onChatClose={handlePanelClose}
+  onChatBack={handleChatBack}
+  onOptionSelected={handleOptionSelected}
+  onInactivityTriggered={handleInactivityTriggered}
+/>
+1.2 Eliminar la lógica de deshabilitado del flujo de encuesta — cdiamante-core-lib-frontend-components / chatbot-widget/src/hooks/useSurveyFlow.ts (editar)
+Al dejar de usarse, se elimina el campo inputDisabled de la interfaz UseSurveyFlowReturn, el useMemo que lo calcula y la función isInputDisabledForStep, para no dejar código muerto.
 
-Escenario: Implementación del componente para que la foto de perfil se cargue en sección de mi cuenta
-Dado que se requiere un componente para que la foto(avatar) se observe en la sección de mi cuenta
-Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
-Entonces el componente debe permitir observar la imagen que el usuario cargo en la sección mi cuenta.
 
-image-20260914-184443.png
-Escenario: Implementación del componente de la imagen cargada para modificarla
-Dado que se requiere un componente para permitir la modificación de la imagen cargada
-Cuando se implementa el componente en Stencil.js siguiendo los tokens de diseño
-Entonces el componente debe permitir la modificación de la imagen cargada inicialmente
 
- 
+export interface UseSurveyFlowReturn {
+  status: SurveyFlowStatus;
+  currentStepIndex: number;
+  currentStep: SurveyStepConfig | null;
+  quickReplies: string | null;
+  quickRepliesDirection: "row" | "column";
+  startSurvey: () => void;
+  handleBotResponse: () => void;
+  handleUserResponse: (value: string) => void;
+}
+1.3 Reiniciar conversación y contadores al iniciar sesión — cdiamante-core-lib-frontend-components / chatbot-widget/src/hooks/useChatbot.ts (editar)
+Se agrega un useEffect que observa isLoggedIn y usa un prevLoggedInRef para detectar únicamente la transición real de estado. Cuando el cliente pasa a estar autenticado, se elimina el contador persistido con removeChatbotConversationCounter(), se fuerza la reconstrucción del cliente poniendo clientRef.current = null (para que la siguiente llamada a getClient() cree un ChatbotClient nuevo con el endpoint privado, el Authorization y un chatId/conversationId frescos) y se limpia el historial con setMessages([]).
 
-Escenario: Comportamiento responsive y accesibilidad (Edge Case)
-Dado que el componente se visualiza en dispositivos móviles y escritorio
-Cuando se realiza la carga de la imagen
-Entonces el componente debe adaptar su tamaño según el contenedor definido en Figma
-Y debe cumplir con el estándar WCAG 2.1 AA, permitiendo la interacción mediante teclado
+La guarda prevLoggedInRef evita el ciclo: el bloque solo se ejecuta cuando el valor de isLoggedIn cambia respecto al render anterior, y la actualización del cliente se hace sobre una ref (no genera re-render), por lo que no se dispara un reinicio repetido.
 
-Contexto Técnico:
 
-Framework: Stencil.js
 
-Repositorio: cdiamante-core-frontend-design-system
+import { useRef, useState, useCallback, useEffect } from "react";
+import { removeChatbotConversationCounter } from "@avaldigitallabs/cdiamante-core-session-manager";
+const prevLoggedInRef = useRef(isLoggedIn);
+useEffect(() => {
+  if (prevLoggedInRef.current === isLoggedIn) return;
+  prevLoggedInRef.current = isLoggedIn;
+  if (isLoggedIn) {
+    removeChatbotConversationCounter();
+    clientRef.current = null;
+    setMessages([]);
+  }
+}, [isLoggedIn]);
 
-Tokens: Foundation (colores, tipografía, espaciados del Club Plateado)
 
-Diseño Figma: Club Plateado Master | Snowflakes Club Plateado
 
-https://www.figma.com/design/8thZfe714qxp2JuCNtzMs5/Club-Plateado-Master?node-id=25622-295544&t=SaN…
+testCases:
+
+1. [FE][HP] Habilitación permanente del campo de texto durante encuesta
+labels: happy-path, FE
+
+
+
+Scenario: [FE][HP] Habilitación permanente del campo de texto durante encuesta
+  Given que el asistente virtual está abierto
+  And se muestra la encuesta de satisfacción por inactividad con botones de respuesta
+  When el usuario visualiza la pregunta de la encuesta
+  Then el campo de escritura debe permanecer habilitado
+  And el usuario debe poder escribir texto sin estar obligado a usar los botones
+2. [E2E][HP] Continuidad de conversación desde campo de texto en encuesta
+labels: happy-path, E2E
+
+
+
+Scenario: [E2E][HP] Continuidad de conversación desde campo de texto en encuesta
+  Given que se visualiza la encuesta en el asistente virtual
+  When el cliente escribe un mensaje manual en el campo de texto y lo envía
+  Then el mensaje debe enviarse correctamente
+  And el asistente debe responder al mensaje permitiendo iniciar una nueva conversación
+3. [FE][HP] Reinicio de sesión y limpieza de historial (Transición Anónimo a Autenticado)
+labels: happy-path, FE, BE
+
+
+
+Scenario: [FE][HP] Reinicio de sesión y limpieza de historial (Transición Anónimo a Autenticado)
+  Given que el cliente usa el asistente virtual sin haber iniciado sesión
+  And ha intercambiado mensajes previamente (cp-chatbot:conversation-counter > 0 en Local Storage)
+  When el cliente realiza el inicio de sesión exitosamente
+  Then el historial de mensajes del asistente debe mostrarse vacío
+  And el valor "cp-chatbot:conversation-counter" debe ser eliminado del Local Storage
+  And la siguiente interacción debe iniciar con "conversationId" en 1 y un "chatId" nuevo
+4. [FE][HP] Verificación de incremento normal de conversación post-login
+labels: happy-path, FE
+
+
+
+Scenario: [FE][HP] Verificación de incremento normal de conversación post-login
+  Given que el cliente acaba de iniciar sesión y la conversación se reinició
+  When el cliente intercambia múltiples mensajes nuevos con el asistente
+  Then la conversación no debe reiniciarse de forma repetida
+  And el "conversationId" debe aumentar de forma secuencial con cada mensaje
+  And el contador no debe regresar a 1 mientras la sesión permanezca activa
+5. [FE][AP] Persistencia de limpieza de historial ante recarga post-login
+labels: negative, FE
+
+
+
+Scenario: [FE][AP] Persistencia de limpieza de historial ante recarga post-login
+  Given que el cliente inició sesión y el historial se limpió
+  When el cliente refresca la página del portal
+  Then el asistente debe mantener el nuevo estado de conversación autenticada
+  And no debe recuperar mensajes de la sesión anónima previa
