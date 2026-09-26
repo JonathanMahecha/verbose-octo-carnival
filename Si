@@ -1,4 +1,17 @@
-Incluir ciudad de residencia en el formulario de registro
+Scenario: [INFRA][HP] Validacion tecnica - BCD-3822
+  Given que se ha completado la implementacion de la historia BCD-3822 y el despliegue en el ambiente de pruebas
+  When se verifica la configuracion y el comportamiento tecnico del sitio
+  Then el encabezado en /comunidad debe mostrar "Iniciar Sesion" de forma estable tras la expiracion de sesion
+  And la consola del navegador en /cursos-talleres no debe registrar errores TypeError al detectar persist:profile expirado
+  And el pipeline de Jenkins debe completar el paso npm ci exitosamente sin errores de integridad
+  And la Lambda cdiamante-core-dev-ssr-training debe tener la variable BASE_URL configurada correctamente
+  And la Lambda cdiamante-core-dev-ssr-community debe tener la variable NEXT_PUBLIC_APPSYNC_ENDPOINT apuntando al API de comentarios
+  And las rutas /comunidad y /cursos-talleres deben cargar el contenido esperado sin errores de enrutamiento
+  And el codigo fuente HTML debe contener etiquetas og:url y og:image con URLs absolutas del dominio del ambiente
+  And la configuracion de la Lambda debe reflejar todas las variables definidas en el stack dev del archivo Jenkinsfile.yml
+
+
+Actualizar librerías sesión en frontend y api de comentarios
 
 
 
@@ -7,215 +20,38 @@ Field Tab
 Cycle Time
 Descripción
 
-Yo como equipo técnico del Club Plateado,
-Quiero incluir el campo de ciudad de residencia en el formulario de registro,
-Para capturar información geográfica de los usuarios que permita mejorar la segmentación, personalización de contenidos, análisis de la base de usuarios y futuras estrategias de comunicación del ecosistema.
+Yo como Equipo Club Plateado Quiero que el portal de Club Plateado conserve de forma consistente el estado de sesión de los clientes y que los valores propios de cada ambiente se administren de forma centralizada Para que los clientes puedan navegar el sitio sin ver errores de carga ni estados de sesión incorrectos
 
 Criterios de aceptación
 
-1. Visualización del campo ciudad de residencia
-DADO que un usuario accede al formulario de registro,
-CUANDO esté en la segunda pantalla del proceso,
-ENTONCES deberá visualizar el campo "Ciudad de residencia" dentro del formulario.
+Encabezado consistente después del cierre automático de sesión
 
-2. Obligatoriedad del campo ciudad de residencia
-DADO que el usuario diligencia el formulario de registro,
-CUANDO intente continuar o finalizar el proceso sin completar el campo "Ciudad de residencia",
-ENTONCES el sistema deberá mostrar un mensaje de validación indicando que el dato es obligatorio.
+DADO que un cliente inició sesión en https://stage.clubplateado.com  y su sesión se cerró automáticamente por expiración CUANDO ingrese a https://stage.clubplateado.com/comunidad  ENTONCES el botón del encabezado se mostrará con la opción de iniciar sesión y permanecerá estable, sin alternar al estado de cliente autenticado
 
-3. Selección de ciudad de residencia
-DADO que el usuario se encuentra diligenciando el formulario de registro,
-CUANDO interactúe con el campo "Ciudad de residencia",
-ENTONCES deberá poder seleccionar una ciudad de las opciones del archivo de ciudades que ya existe (https://<environment>.clubplateado.com/assets/json/cities.json)
+Página disponible después del cierre automático de sesión
 
-4. Almacenamiento de la ciudad de residencia
-DADO que el usuario complete exitosamente el registro,
-CUANDO el sistema almacene la información del perfil,
-ENTONCES la ciudad de residencia seleccionada deberá quedar guardada asociada al usuario.
+DADO que un cliente inició sesión, su sesión se cerró automáticamente y el navegador conserva información de perfil en localStorage bajo la llave persist:profile CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y abra la consola del navegador ENTONCES la página cargará su contenido, no se mostrará el mensaje de error de carga y la consola no registrará el error TypeError: Cannot convert undefined or null to object
 
-5. Edición de la ciudad de residencia
-DADO que un usuario ya se encuentra registrado en el ecosistema,
-CUANDO actualice la información de su perfil y modifique la ciudad de residencia,
-ENTONCES el sistema deberá guardar el nuevo valor seleccionado.
+Instalación de dependencias exitosa en el pipeline
 
-6. Validación de valores permitidos
-DADO que el usuario diligencia el campo "Ciudad de residencia",
-CUANDO intente registrar un valor no contemplado dentro de las opciones definidas,
-ENTONCES el sistema deberá impedir el registro y mostrar un mensaje de validación correspondiente.
+DADO que existe el pipeline de cada sitio en Jenkins CUANDO ejecute el pipeline y revise el paso de instalación de dependencias (npm ci) ENTONCES el paso finalizará exitosamente, sin el error EINTEGRITY ni el error EUSAGE
 
-7. Compatibilidad en dispositivos soportados
-DADO que el usuario accede al formulario de registro desde un dispositivo móvil, tableta o escritorio,
-CUANDO visualice e interactúe con el campo "Ciudad de residencia",
-ENTONCES el componente deberá funcionar correctamente manteniendo la experiencia de usuario definida.
+Variable BASE_URL disponible por ambiente
 
-8. Persistencia del dato en el proceso de registro
-DADO que el usuario seleccionó una ciudad de residencia durante el registro,
-CUANDO avance entre los pasos del formulario o se almacene información parcial del registro,
-ENTONCES la ciudad seleccionada deberá conservarse hasta la finalización exitosa del proceso.
+DADO que existe la función Lambda cdiamante-core-dev-ssr-training CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable BASE_URL con el valor https://<ambiente>.clubplateado.com 
 
- 
+Endpoint de comentarios disponible por ambiente
 
-9. Visualizar el selector de ciudad en el registro
+DADO que existe la función Lambda cdiamante-core-dev-ssr-community CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable NEXT_PUBLIC_APPSYNC_ENDPOINT con el valor https://comments.api.<ambiente>.clubplateado.com/graphql
 
-DADO que una persona ingresa al formulario de registro del portal
-CUANDO llega al paso de datos de contacto
-ENTONCES visualiza un campo desplegable "Ciudad de residencia" que permite buscar y seleccionar una ciudad de Colombia.
+Ruta base de cada sitio
 
-10. Buscar y seleccionar una ciudad
+DADO que los sitios están desplegados en el ambiente de pruebas CUANDO ingrese a https://<ambiente>.clubplateado.com/comunidad  y a https://<ambiente>.clubplateado.com/cursos-talleres  ENTONCES cada página cargará correctamente bajo su ruta base /comunidad y /cursos-talleres respectivamente
 
-DADO que el selector de "Ciudad de residencia" está visible
-CUANDO escribe parte del nombre de una ciudad (por ejemplo "Mede") y selecciona una opción de la lista
-ENTONCES el campo muestra la ciudad seleccionada y la lista se filtra según el texto ingresado.
+Metadatos con la URL absoluta del ambiente
 
-11. Ciudad de residencia obligatoria
+DADO que la función Lambda del sitio tiene configurada la variable BASE_URL CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y consulte el código fuente HTML de la página ENTONCES las etiquetas og:url y og:image mostrarán URLs absolutas con el dominio https://<ambiente>.clubplateado.com 
 
-DADO que la persona no ha seleccionado ninguna ciudad
-CUANDO intenta avanzar al siguiente paso del registro
-ENTONCES no se permite continuar y se muestra el mensaje de campo requerido en "Ciudad de residencia".
+Sincronización de variables en el despliegue local
 
-12. Registro persiste la ciudad y sus datos DANE
-
-DADO que se envía la petición POST /v1/customer/auth/signup con el atributo cityDaneCode válido (por ejemplo "05001")
-CUANDO el registro finaliza correctamente (HTTP 200, responseCode 1000)
-ENTONCES al consultar el registro del cliente en la tabla DynamoDB customer-details desde la consola de AWS, el ítem contiene los atributos cityDaneCode, cityName, departmentDaneCode y departmentName con los valores correspondientes a esa ciudad ("05001", "Medellín", "05", "Antioquia").
-
-13. El evento de transacción (logTx) del backend contiene la información de ciudad
-
-DADO que se completó un registro exitoso con un cityDaneCode válido
-CUANDO se consulta en el bucket S3 cdiamante-analytics-<env>-core-bkt el evento logTx de la lambda customer-sign-up (eventCode 10)
-ENTONCES el evento incluye cityDaneCode, cityName, departmentDaneCode y departmentName con los valores de la ciudad registrada.
-
-14. El evento logTx del frontend incluye el cityDaneCode con datos planos
-
-DADO que una persona completa el registro seleccionando su ciudad de residencia y llega al paso de código OTP con una campaña de registro activa
-CUANDO se consulta en el bucket S3 cdiamante-analytics-<env>-core-bkt el evento logTx del frontend (eventCode 15)
-ENTONCES el cuerpo del evento incluye el atributo cityDaneCode con el código de la ciudad seleccionada, y todos los atributos del evento son pares clave/valor planos (sin objetos anidados).
-
-15. Formato inválido de cityDaneCode es rechazado
-
-DADO que se envía la petición POST /v1/customer/auth/signup con un cityDaneCode que no cumple el formato (por ejemplo contiene letras como "05A01", tiene menos de 5 dígitos como "5001", tiene más de 5 dígitos como "050011", o viene vacío)
-CUANDO la lambda customer-sign-up valida la estructura de la petición
-ENTONCES responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y el cliente no queda registrado.
-
-16. Código de ciudad inexistente retorna error técnico
-
-DADO que se envía la petición POST /v1/customer/auth/signup con un cityDaneCode con formato válido (exactamente 5 dígitos) pero que no existe en el catálogo de ciudades (por ejemplo "99999")
-CUANDO la lambda customer-sign-up procesa la petición
-ENTONCES responde con HTTP 500 y el responseCode correspondiente a ATTRIBUTE_NOT_FOUND, y el cliente no queda registrado.
-
-17. customer-details retorna los datos de ciudad
-
-DADO que un cliente registrado tiene ciudad de residencia
-CUANDO se invoca POST /v1/customer/data con su identificationType e identification
-ENTONCES la respuesta (HTTP 200, responseCode 1000) incluye en el cuerpo los atributos cityDaneCode, cityName, departmentDaneCode y departmentName.
-
-18. El rol de la lambda de registro puede leer el catálogo de ciudades
-
-DADO que la infraestructura fue desplegada
-CUANDO se revisa en la consola de AWS el rol IAM de la lambda customer-sign-up
-ENTONCES el rol tiene permiso de lectura sobre el bucket S3 de assets del frontend donde reside assets/json/cities.json.
-
-
-
-
-Casos de prueba:
-
-1. [FE][HP] Visualización y funcionalidad del selector de ciudad en registro
-
-Gherkin:
-
-
-
-Scenario: [FE][HP] Visualización y funcionalidad del selector de ciudad en registro
-  Given que el usuario se encuentra en el segundo paso del formulario de registro (Datos de contacto)
-  When visualiza el formulario en un dispositivo soportado
-  Then debe ver el campo desplegable "Ciudad de residencia"
-  And el campo debe permitir buscar escribiendo parte del nombre (ej: "Mede")
-  And debe mostrar las opciones cargadas desde el archivo cities.json
-Labels: happy-path, FE, CA1, CA9, CA7
-
-2. [FE][AP] Validación de obligatoriedad del campo ciudad
-
-Gherkin:
-
-
-
-Scenario: [FE][AP] Validación de obligatoriedad del campo ciudad
-  Given que el usuario está en el paso de datos de contacto
-  And no ha seleccionado ninguna ciudad en el campo "Ciudad de residencia"
-  When intenta avanzar al siguiente paso del registro
-  Then el sistema debe impedir el avance
-  And debe mostrar el mensaje de validación "Campo requerido" o similar
-Labels: negative, FE, CA2, CA11
-
-3. [E2E][HP] Persistencia de datos DANE en DynamoDB tras registro exitoso
-
-Gherkin:
-
-
-
-Scenario: [E2E][HP] Persistencia de datos DANE en DynamoDB tras registro exitoso
-  Given que se realiza una petición POST /v1/customer/auth/signup
-  And el atributo "cityDaneCode" es "05001" (Medellín)
-  When el registro finaliza con éxito (HTTP 200, responseCode 1000)
-  Then al consultar la tabla DynamoDB "customer-details" para el usuario
-  And el ítem debe contener cityDaneCode: "05001", cityName: "Medellín", departmentDaneCode: "05" y departmentName: "Antioquia"
-Labels: happy-path, E2E, CA4, CA12
-
-4. [FE][BE][HP] Edición de ciudad de residencia desde el perfil
-
-Gherkin:
-
-
-
-Scenario: [FE][BE][HP] Edición de ciudad de residencia desde el perfil
-  Given que un usuario autenticado accede a la edición de su perfil
-  When modifica su "Ciudad de residencia" por una nueva opción válida
-  And guarda los cambios exitosamente
-  Then al invocar el servicio POST /v1/customer/data
-  And la respuesta debe incluir los nuevos datos de ciudad y departamento actualizados
-Labels: happy-path, FE, BE, CA5, CA17
-
-5. [BE][FE][HP] Verificación de eventos logTx en S3 para analítica
-
-Gherkin:
-
-
-
-Scenario: [BE][FE][HP] Verificación de eventos logTx en S3 para analítica
-  Given que un usuario completa un registro exitoso con una ciudad seleccionada
-  When se consultan los eventos logTx en el bucket S3 de analytics
-  Then el evento de Backend (eventCode 10) debe incluir los 4 atributos DANE de la ciudad
-  And el evento de Frontend (eventCode 15) debe incluir el "cityDaneCode" como un par clave/valor plano
-Labels: analytics, BE, FE, CA13, CA14
-
-6. [BE][AP] Validación de errores técnicos en cityDaneCode
-
-Gherkin:
-
-
-
-Scenario Outline: [BE][AP] Validación de errores técnicos en cityDaneCode
-  Given que se envía una petición de registro con un "cityDaneCode" de valor "<valor>"
-  When la lambda customer-sign-up procesa la petición
-  Then el sistema debe responder con HTTP 500
-  And el responseCode debe ser "<codigoError>"
-  And el cliente no debe quedar registrado en el sistema
-  Examples:
-    | valor   | codigoError            | descripcion           |
-    | 05A01   | 1112                   | Formato alfanumérico  |
-    | 5001    | 1112                   | Menos de 5 dígitos    |
-    | 99999   | ATTRIBUTE_NOT_FOUND    | Código inexistente    |
-Labels: negative, BE, CA15, CA16
-
-7. [INFRA][HP] Verificación de permisos IAM para lectura de catálogo
-
-Gherkin:
-
-
-
-Scenario: [INFRA][HP] Verificación de permisos IAM para lectura de catálogo
-  Given que la infraestructura del componente de registro está desplegada
-  When se verifica el rol IAM de la lambda "customer-sign-up" en la consola de AWS
-  Then el rol debe tener políticas que permitan la acción "s3:GetObject" sobre el bucket de assets del frontend
-Labels: infra, CA18
+DADO que un integrante del equipo ejecuta npm run deploy desde el subproyecto ssr-community CUANDO finalice el despliegue e ingrese a la consola de AWS, al servicio Lambda, en Configuration > Environment variables de cdiamante-core-dev-ssr-community ENTONCES se visualizarán todas las variables declaradas en el stack dev del archivo Jenkinsfile.yml, incluyendo APP_ENV, BASE_URL, APP_BASE_PATH y NEXT_PUBLIC_APPSYNC_ENDPOINT
