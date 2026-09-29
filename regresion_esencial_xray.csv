@@ -1,0 +1,35 @@
+﻿TCID,Test Type,Summary,Description,Priority,Component,Labels,Action,Data,Expected Result
+1,Manual,Registrarse en el Club,Una persona nueva se registra correctamente y el sistema le avisa si algún dato está mal.,High,Acceso y cuenta,regresion club_plateado,Entrar a la página de registro,,Se muestra el formulario de registro
+1,,,,,,,Dejar campos obligatorios vacíos o escribir datos inválidos y continuar,"Celular con 5 dígitos, correo sin @",El sistema indica qué campos corregir y no deja continuar
+1,,,,,,,"Llenar todos los datos correctamente, aceptar el tratamiento de datos y continuar",Datos de una persona nueva,La persona queda registrada y puede entrar a su cuenta
+2,Manual,Iniciar sesión,Un usuario registrado entra a su cuenta con su celular o correo y el código que recibe.,High,Acceso y cuenta,regresion club_plateado,Entrar a 'Ingresa',,Se muestra la pantalla para iniciar sesión
+2,,,,,,,Escribir el celular o correo registrado y continuar,Usuario registrado,Llega un código de verificación
+2,,,,,,,Escribir el código recibido,Código válido,El usuario entra y ve su nombre en la parte superior
+2,,,,,,,Repetir con un celular no registrado o un código incorrecto,,El sistema muestra un mensaje claro y no deja entrar
+3,Manual,Cerrar sesión,"Al salir, la cuenta queda cerrada y no se puede volver al perfil sin iniciar sesión.",High,Acceso y cuenta,regresion club_plateado,"Con la sesión iniciada, pulsar 'Cerrar sesión'",,El usuario sale y ve las opciones 'Ingresa' y 'Regístrate'
+3,,,,,,,Intentar volver a la página del perfil,,El sistema pide iniciar sesión de nuevo
+4,Manual,Proteger los datos de la cuenta,Los datos personales se muestran parcialmente ocultos y las páginas privadas no se ven sin sesión.,High,Acceso y cuenta,regresion club_plateado,Iniciar sesión y abrir la configuración del perfil,,"Correo, celular y documento se muestran parcialmente ocultos"
+4,,,,,,,"Sin sesión, intentar abrir la página del perfil",,El sistema pide iniciar sesión
+5,Manual,Navegar por el menú principal,"Todas las opciones del menú llevan a la sección correcta, en computador y en celular.",High,Navegación,regresion club_plateado,Pulsar cada opción del menú en computador,,Cada opción abre su sección
+5,,,,,,,Repetir desde el menú del celular,,"El menú se abre, cada opción funciona y se puede cerrar"
+6,Manual,Botones y enlaces de la página de inicio,Todos los botones llevan a una página real del mismo ambiente.,High,Navegación,regresion club_plateado,Pulsar cada botón y enlace de la página de inicio,,Cada uno abre una página con contenido
+6,,,,,,,Revisar hacia dónde lleva cada uno,,"Ninguno se queda sin hacer nada, abre una página vacía o lleva a otro ambiente"
+7,Manual,Página no encontrada,"Si alguien escribe una dirección que no existe, ve un mensaje claro.",Medium,Navegación,regresion club_plateado,Escribir en el navegador una dirección del sitio que no existe,/pagina-que-no-existe,Se muestra un mensaje de 'página no encontrada' con opción de volver al inicio
+8,Manual,Usar un beneficio,Un usuario con sesión abre sus beneficios y llega al proveedor correcto.,High,Beneficios y contenido,regresion club_plateado,Iniciar sesión e ir a 'Mis beneficios',,Se ven los beneficios disponibles
+8,,,,,,,Abrir cada beneficio,"Chef virtual, Descuentos, Gimnasio en casa, Telenutrición",Cada uno abre la página del proveedor correcto
+9,Manual,Ver planes y aliados,Cada plan o aliado muestra su información y descuentos.,High,Beneficios y contenido,regresion club_plateado,"Entrar a las secciones de planes, salud y aliados",,Se ven las tarjetas de planes y aliados
+9,,,,,,,Abrir cada tarjeta,,Se muestra la información y el descuento del plan o aliado
+10,Manual,Consultar e inscribirse a eventos,Solo se muestran eventos vigentes y la inscripción queda registrada.,High,Beneficios y contenido,regresion club_plateado,Revisar los eventos de la página de inicio y de la sección de eventos,,"Ambas muestran los mismos eventos, todos vigentes"
+10,,,,,,,Pulsar 'Quiero asistir' en un evento,,El usuario queda inscrito y recibe la información para asistir
+11,Manual,Ver y actualizar mis datos,El usuario consulta y modifica su información y los cambios se guardan.,High,Perfil,regresion club_plateado,Iniciar sesión y abrir la configuración del perfil,,Se ven los datos del usuario
+11,,,,,,,Cambiar un dato y guardar,,El cambio se guarda y se ve actualizado
+12,Manual,Invitar amigos,El usuario comparte su enlace y quien se registra con él queda asociado.,Medium,Perfil,regresion club_plateado,Iniciar sesión y abrir la sección 'Referidos',,Se muestra el enlace de invitación
+12,,,,,,,Copiar o compartir el enlace por WhatsApp,,El enlace se copia o se abre WhatsApp con el mensaje
+12,,,,,,,Registrar a una persona nueva con ese enlace,,El contador de invitados del usuario aumenta
+13,Manual,Comentar en la comunidad,El usuario publica un comentario y este aparece; no se permiten comentarios vacíos.,Medium,Comunidad y contacto,regresion club_plateado,Iniciar sesión y abrir el tema de la semana,,Se ve el tema y el espacio para comentar
+13,,,,,,,Intentar publicar un comentario vacío,,No deja publicar
+13,,,,,,,Escribir un comentario y publicarlo,,El comentario aparece con el nombre del usuario
+14,Manual,Contactar al Club,Los canales de contacto llevan al lugar correcto.,High,Comunidad y contacto,regresion club_plateado,Abrir el asistente y elegir WhatsApp,,Se abre WhatsApp con el Club
+14,,,,,,,Elegir la opción de llamada,,Se llama al mismo número que aparece en pantalla
+14,,,,,,,Elegir 'Asistente digital',,Se abre el chat del asistente
+15,Manual,Funciona en cualquier dispositivo,"El sitio se ve y funciona bien en celular, tablet y computador.",Medium,General,regresion club_plateado,"Recorrer inicio, registro, inicio de sesión y perfil en celular, tablet y computador","Chrome, Edge, Firefox, Safari","Todo se ve completo, sin textos cortados, y los botones funcionan"
