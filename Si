@@ -1,57 +1,487 @@
-Scenario: [INFRA][HP] Validacion tecnica - BCD-3822
-  Given que se ha completado la implementacion de la historia BCD-3822 y el despliegue en el ambiente de pruebas
-  When se verifica la configuracion y el comportamiento tecnico del sitio
-  Then el encabezado en /comunidad debe mostrar "Iniciar Sesion" de forma estable tras la expiracion de sesion
-  And la consola del navegador en /cursos-talleres no debe registrar errores TypeError al detectar persist:profile expirado
-  And el pipeline de Jenkins debe completar el paso npm ci exitosamente sin errores de integridad
-  And la Lambda cdiamante-core-dev-ssr-training debe tener la variable BASE_URL configurada correctamente
-  And la Lambda cdiamante-core-dev-ssr-community debe tener la variable NEXT_PUBLIC_APPSYNC_ENDPOINT apuntando al API de comentarios
-  And las rutas /comunidad y /cursos-talleres deben cargar el contenido esperado sin errores de enrutamiento
-  And el codigo fuente HTML debe contener etiquetas og:url y og:image con URLs absolutas del dominio del ambiente
-  And la configuracion de la Lambda debe reflejar todas las variables definidas en el stack dev del archivo Jenkinsfile.yml
-
-
-Actualizar librerías sesión en frontend y api de comentarios
-
-
-
-Detalles clave
-Field Tab
-Cycle Time
-Descripción
-
-Yo como Equipo Club Plateado Quiero que el portal de Club Plateado conserve de forma consistente el estado de sesión de los clientes y que los valores propios de cada ambiente se administren de forma centralizada Para que los clientes puedan navegar el sitio sin ver errores de carga ni estados de sesión incorrectos
-
-Criterios de aceptación
-
-Encabezado consistente después del cierre automático de sesión
-
-DADO que un cliente inició sesión en https://stage.clubplateado.com  y su sesión se cerró automáticamente por expiración CUANDO ingrese a https://stage.clubplateado.com/comunidad  ENTONCES el botón del encabezado se mostrará con la opción de iniciar sesión y permanecerá estable, sin alternar al estado de cliente autenticado
-
-Página disponible después del cierre automático de sesión
-
-DADO que un cliente inició sesión, su sesión se cerró automáticamente y el navegador conserva información de perfil en localStorage bajo la llave persist:profile CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y abra la consola del navegador ENTONCES la página cargará su contenido, no se mostrará el mensaje de error de carga y la consola no registrará el error TypeError: Cannot convert undefined or null to object
-
-Instalación de dependencias exitosa en el pipeline
-
-DADO que existe el pipeline de cada sitio en Jenkins CUANDO ejecute el pipeline y revise el paso de instalación de dependencias (npm ci) ENTONCES el paso finalizará exitosamente, sin el error EINTEGRITY ni el error EUSAGE
-
-Variable BASE_URL disponible por ambiente
-
-DADO que existe la función Lambda cdiamante-core-dev-ssr-training CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable BASE_URL con el valor https://<ambiente>.clubplateado.com 
-
-Endpoint de comentarios disponible por ambiente
-
-DADO que existe la función Lambda cdiamante-core-dev-ssr-community CUANDO ingrese a la consola de AWS, al servicio Lambda, y consulte Configuration > Environment variables ENTONCES se visualizará la variable NEXT_PUBLIC_APPSYNC_ENDPOINT con el valor https://comments.api.<ambiente>.clubplateado.com/graphql
-
-Ruta base de cada sitio
-
-DADO que los sitios están desplegados en el ambiente de pruebas CUANDO ingrese a https://<ambiente>.clubplateado.com/comunidad  y a https://<ambiente>.clubplateado.com/cursos-talleres  ENTONCES cada página cargará correctamente bajo su ruta base /comunidad y /cursos-talleres respectivamente
-
-Metadatos con la URL absoluta del ambiente
-
-DADO que la función Lambda del sitio tiene configurada la variable BASE_URL CUANDO ingrese a https://<ambiente>.clubplateado.com/cursos-talleres  y consulte el código fuente HTML de la página ENTONCES las etiquetas og:url y og:image mostrarán URLs absolutas con el dominio https://<ambiente>.clubplateado.com 
-
-Sincronización de variables en el despliegue local
-
-DADO que un integrante del equipo ejecuta npm run deploy desde el subproyecto ssr-community CUANDO finalice el despliegue e ingrese a la consola de AWS, al servicio Lambda, en Configuration > Environment variables de cdiamante-core-dev-ssr-community ENTONCES se visualizarán todas las variables declaradas en el stack dev del archivo Jenkinsfile.yml, incluyendo APP_ENV, BASE_URL, APP_BASE_PATH y NEXT_PUBLIC_APPSYNC_ENDPOINT
+[
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Registrarse en el Club",
+      "description": "Una persona nueva se registra correctamente y el sistema le avisa si algún dato está mal.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "acceso_y_cuenta"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Entrar a la página de registro",
+        "data": "",
+        "result": "Se muestra el formulario de registro"
+      },
+      {
+        "action": "Dejar campos obligatorios vacíos o escribir datos inválidos y continuar",
+        "data": "Celular con 5 dígitos, correo sin @",
+        "result": "El sistema indica qué campos corregir y no deja continuar"
+      },
+      {
+        "action": "Llenar todos los datos correctamente, aceptar el tratamiento de datos y continuar",
+        "data": "Datos de una persona nueva",
+        "result": "La persona queda registrada y puede entrar a su cuenta"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Iniciar sesión",
+      "description": "Un usuario registrado entra a su cuenta con su celular o correo y el código que recibe.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "acceso_y_cuenta"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Entrar a 'Ingresa'",
+        "data": "",
+        "result": "Se muestra la pantalla para iniciar sesión"
+      },
+      {
+        "action": "Escribir el celular o correo registrado y continuar",
+        "data": "Usuario registrado",
+        "result": "Llega un código de verificación"
+      },
+      {
+        "action": "Escribir el código recibido",
+        "data": "Código válido",
+        "result": "El usuario entra y ve su nombre en la parte superior"
+      },
+      {
+        "action": "Repetir con un celular no registrado o un código incorrecto",
+        "data": "",
+        "result": "El sistema muestra un mensaje claro y no deja entrar"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Cerrar sesión",
+      "description": "Al salir, la cuenta queda cerrada y no se puede volver al perfil sin iniciar sesión.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "acceso_y_cuenta"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Con la sesión iniciada, pulsar 'Cerrar sesión'",
+        "data": "",
+        "result": "El usuario sale y ve las opciones 'Ingresa' y 'Regístrate'"
+      },
+      {
+        "action": "Intentar volver a la página del perfil",
+        "data": "",
+        "result": "El sistema pide iniciar sesión de nuevo"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Proteger los datos de la cuenta",
+      "description": "Los datos personales se muestran parcialmente ocultos y las páginas privadas no se ven sin sesión.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "acceso_y_cuenta"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Iniciar sesión y abrir la configuración del perfil",
+        "data": "",
+        "result": "Correo, celular y documento se muestran parcialmente ocultos"
+      },
+      {
+        "action": "Sin sesión, intentar abrir la página del perfil",
+        "data": "",
+        "result": "El sistema pide iniciar sesión"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Navegar por el menú principal",
+      "description": "Todas las opciones del menú llevan a la sección correcta, en computador y en celular.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "navegacion"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Pulsar cada opción del menú en computador",
+        "data": "",
+        "result": "Cada opción abre su sección"
+      },
+      {
+        "action": "Repetir desde el menú del celular",
+        "data": "",
+        "result": "El menú se abre, cada opción funciona y se puede cerrar"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Botones y enlaces de la página de inicio",
+      "description": "Todos los botones llevan a una página real del mismo ambiente.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "navegacion"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Pulsar cada botón y enlace de la página de inicio",
+        "data": "",
+        "result": "Cada uno abre una página con contenido"
+      },
+      {
+        "action": "Revisar hacia dónde lleva cada uno",
+        "data": "",
+        "result": "Ninguno se queda sin hacer nada, abre una página vacía o lleva a otro ambiente"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Página no encontrada",
+      "description": "Si alguien escribe una dirección que no existe, ve un mensaje claro.",
+      "priority": {
+        "name": "Medium"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "navegacion"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Escribir en el navegador una dirección del sitio que no existe",
+        "data": "/pagina-que-no-existe",
+        "result": "Se muestra un mensaje de 'página no encontrada' con opción de volver al inicio"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Usar un beneficio",
+      "description": "Un usuario con sesión abre sus beneficios y llega al proveedor correcto.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "beneficios_y_contenido"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Iniciar sesión e ir a 'Mis beneficios'",
+        "data": "",
+        "result": "Se ven los beneficios disponibles"
+      },
+      {
+        "action": "Abrir cada beneficio",
+        "data": "Chef virtual, Descuentos, Gimnasio en casa, Telenutrición",
+        "result": "Cada uno abre la página del proveedor correcto"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Ver planes y aliados",
+      "description": "Cada plan o aliado muestra su información y descuentos.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "beneficios_y_contenido"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Entrar a las secciones de planes, salud y aliados",
+        "data": "",
+        "result": "Se ven las tarjetas de planes y aliados"
+      },
+      {
+        "action": "Abrir cada tarjeta",
+        "data": "",
+        "result": "Se muestra la información y el descuento del plan o aliado"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Consultar e inscribirse a eventos",
+      "description": "Solo se muestran eventos vigentes y la inscripción queda registrada.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "beneficios_y_contenido"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Revisar los eventos de la página de inicio y de la sección de eventos",
+        "data": "",
+        "result": "Ambas muestran los mismos eventos, todos vigentes"
+      },
+      {
+        "action": "Pulsar 'Quiero asistir' en un evento",
+        "data": "",
+        "result": "El usuario queda inscrito y recibe la información para asistir"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Ver y actualizar mis datos",
+      "description": "El usuario consulta y modifica su información y los cambios se guardan.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "perfil"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Iniciar sesión y abrir la configuración del perfil",
+        "data": "",
+        "result": "Se ven los datos del usuario"
+      },
+      {
+        "action": "Cambiar un dato y guardar",
+        "data": "",
+        "result": "El cambio se guarda y se ve actualizado"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Invitar amigos",
+      "description": "El usuario comparte su enlace y quien se registra con él queda asociado.",
+      "priority": {
+        "name": "Medium"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "perfil"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Iniciar sesión y abrir la sección 'Referidos'",
+        "data": "",
+        "result": "Se muestra el enlace de invitación"
+      },
+      {
+        "action": "Copiar o compartir el enlace por WhatsApp",
+        "data": "",
+        "result": "El enlace se copia o se abre WhatsApp con el mensaje"
+      },
+      {
+        "action": "Registrar a una persona nueva con ese enlace",
+        "data": "",
+        "result": "El contador de invitados del usuario aumenta"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Comentar en la comunidad",
+      "description": "El usuario publica un comentario y este aparece; no se permiten comentarios vacíos.",
+      "priority": {
+        "name": "Medium"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "comunidad_y_contacto"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Iniciar sesión y abrir el tema de la semana",
+        "data": "",
+        "result": "Se ve el tema y el espacio para comentar"
+      },
+      {
+        "action": "Intentar publicar un comentario vacío",
+        "data": "",
+        "result": "No deja publicar"
+      },
+      {
+        "action": "Escribir un comentario y publicarlo",
+        "data": "",
+        "result": "El comentario aparece con el nombre del usuario"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Contactar al Club",
+      "description": "Los canales de contacto llevan al lugar correcto.",
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "comunidad_y_contacto"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Abrir el asistente y elegir WhatsApp",
+        "data": "",
+        "result": "Se abre WhatsApp con el Club"
+      },
+      {
+        "action": "Elegir la opción de llamada",
+        "data": "",
+        "result": "Se llama al mismo número que aparece en pantalla"
+      },
+      {
+        "action": "Elegir 'Asistente digital'",
+        "data": "",
+        "result": "Se abre el chat del asistente"
+      }
+    ]
+  },
+  {
+    "testtype": "Manual",
+    "xray_test_repository_folder": "Regresion",
+    "fields": {
+      "project": {
+        "key": "PROJ"
+      },
+      "summary": "Funciona en cualquier dispositivo",
+      "description": "El sitio se ve y funciona bien en celular, tablet y computador.",
+      "priority": {
+        "name": "Medium"
+      },
+      "labels": [
+        "regresion",
+        "club_plateado",
+        "general"
+      ]
+    },
+    "steps": [
+      {
+        "action": "Recorrer inicio, registro, inicio de sesión y perfil en celular, tablet y computador",
+        "data": "Chrome, Edge, Firefox, Safari",
+        "result": "Todo se ve completo, sin textos cortados, y los botones funcionan"
+      }
+    ]
+  }
+]
