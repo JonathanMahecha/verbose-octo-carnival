@@ -1,53 +1,113 @@
-Salud Hogar y Cursos Talleres con URL para direccionar desde el CTA
+Implementar la funcionalidad de Eliminar comentarios
 
-
-
-Detalles clave
-Field Tab
-Cycle Time
-Descripción
-• Cambios sin guardar
-
-Yo como equipo técnico del Club Plateado,
-Quiero ajustar la estructura JSON de configuración para permitir la modificación parametrizable de la URL de redireccionamiento en el call to action
-Para facilitar la administración de los destinos de contacto sin requerir cambios de código y garantizar que los usuarios sean dirigidos a una URL diferente de la pasarela de pagos, o a algún canal de WhatsApp diferente al del club plateado.
+Yo como Equipo Club Plateado
+Quiero que los usuarios con rol de administrador vean en el portal la
+opción de eliminar comentarios de cualquier autor, y que al eliminar un
+comentario se conserve el texto original y quede registrado quién lo eliminó
+Para poder retirar contenido inapropiado de forma ágil desde la interfaz y
+mantener trazabilidad de las moderaciones sin perder el contenido original.
 
 Criterios de aceptación
 
-1. Parametrización de la URL para direccionar a el usuario
-DADO que existe una configuración JSON utilizada para gestionar los enlaces para direccionar a URL diferente de la pasarela de pagos, o a otro canal de whatsapp.
-CUANDO un administrador o sistema autorizado modifique la URL configurada,
-ENTONCES el sistema deberá utilizar la nueva URL sin requerir cambios adicionales en el código fuente.
+1. Administrador ve la opción de eliminar en comentarios ajenos
 
-2. Lectura de la URL desde el JSON
-DADO que el sistema necesita redireccionar a un usuario una URL diferente de la pasarela de pagos, o a otro canal de whatsapp
-CUANDO se ejecute la acción de redireccionamiento,
-ENTONCES la URL deberá obtenerse desde la configuración JSON vigente.
+DADO un usuario cuyo idToken incluye el valor ADMIN en el claim
+cognito:groups y que el archivo clubplateado-roles-permissions.json concede
+al rol ADMIN la acción delete sobre la funcionalidad cp.comments
+CUANDO abre una sección de comentarios de la comunidad con comentarios
+creados por otros autores
+ENTONCES en cada comentario (propio o de otro autor) se muestra la opción
+de eliminar.
 
-3. Aplicación inmediata de la nueva configuración
-DADO que la URL de redirección ha sido actualizada en el JSON,
-CUANDO un usuario utilice la funcionalidad asociada al redireccionamiento,
-ENTONCES deberá ser dirigido a la nueva URL configurada.
+2. Usuario sin rol solo ve la opción de eliminar en sus propios comentarios
 
-4. Validación de formato de URL
-DADO que se registra o actualiza una URL de redirección en el JSON,
-CUANDO el sistema procese la configuración,
-ENTONCES deberá validar que la URL tenga un formato válido antes de utilizarla.
+DADO un usuario autenticado cuyo idToken no incluye ningún valor en el
+claim cognito:groups
+CUANDO abre una sección de comentarios con comentarios propios y de otros
+autores
+ENTONCES la opción de eliminar solo aparece en sus propios comentarios y no
+en los de otros autores (comportamiento por defecto actual).
 
-5. Manejo de URL inválida
-DADO que la configuración JSON contiene una URL inválida o mal formada,
-CUANDO el sistema intente realizar el redireccionamiento,
-ENTONCES direcciona a la URL 
-Club Plateado 
+3. El componente lee el archivo de permisos
 
- 
+DADO un usuario cuyo idToken incluye ADMIN en cognito:groups
+CUANDO se carga la sección de comentarios y reviso la pestaña Network del
+navegador
+ENTONCES el componente realiza una petición GET al archivo
+assets/dynamic/json/parameters/clubplateado-roles-permissions.json y, según su
+contenido, habilita la opción de eliminar comentarios ajenos.
 
-Notas:
+4. Si el archivo de permisos no está disponible se mantiene el comportamiento
+por defecto
 
-Tal como se hace en Finanzas personales debe hacerse en:
+DADO un usuario con rol ADMIN y un archivo
+clubplateado-roles-permissions.json inexistente o no accesible (respuesta no
+2xx)
+CUANDO abre la sección de comentarios
+ENTONCES el componente no habilita la eliminación de comentarios ajenos y la
+opción de eliminar solo aparece en los comentarios propios (fail-safe).
 
-Salud y Hogar
+5. Administrador elimina un comentario de otro autor desde el portal
 
-Cursos y Talleres
+DADO un usuario con rol ADMIN y un comentario creado por un autor distinto
+CUANDO usa la opción de eliminar sobre ese comentario
+ENTONCES la mutation deleteComment responde de forma exitosa y el
+comentario deja de mostrarse en la lista.
 
-Adjunto diagrama
+6. Al eliminar se conserva el contenido original
+
+DADO un comentario con un texto content determinado
+CUANDO se elimina (por su autor o por un administrador) y reviso el registro
+en la tabla comments de la consola de DynamoDB
+ENTONCES el atributo content conserva el texto original del comentario (no
+se reemplaza por [Comentario eliminado]) y el atributo deletedAt queda con
+valor.
+
+7. Al eliminar se registra quién eliminó el comentario
+
+DADO un comentario que es eliminado por un usuario con sub conocido (su
+autor o un administrador)
+CUANDO reviso el registro del comentario en la tabla comments de la
+consola de DynamoDB
+ENTONCES el atributo deletedBy contiene el sub del usuario que ejecutó
+la eliminación.
+
+8. Usuario sin rol no puede eliminar un comentario ajeno
+
+DADO un usuario sin rol ADMIN y un comentario creado por otro autor
+CUANDO se invoca la mutation deleteComment sobre ese comentario
+ENTONCES la respuesta es un error de propiedad (OWNERSHIP_VIOLATION) y el
+comentario no se modifica.
+
+9. La sección de comentarios funciona de extremo a extremo
+
+DADO un usuario autenticado en una página de comunidad con sección de
+comentarios
+CUANDO abre la sección y publica un comentario, reacciona a un comentario,
+busca e inserta un GIF y elimina un comentario propio
+ENTONCES los comentarios cargan, el comentario publicado y la reacción se
+reflejan, el buscador de GIF muestra resultados y el comentario propio se puede
+eliminar, todo con su nombre mostrado correctamente.
+
+10. Los comentarios eliminados no se retornan en el listado
+
+DADO un comentario con deletedAt con valor en un tema
+CUANDO se invoca la query listComments de ese tema (raíz o un nivel de
+respuestas)
+ENTONCES el comentario eliminado no aparece en los items de la respuesta.
+
+11. Los comentarios hijos de un comentario eliminado tampoco se retornan
+
+DADO un comentario eliminado que tiene respuestas (comentarios hijos)
+CUANDO se invoca la query listComments con parentId igual al commentId
+del comentario eliminado
+ENTONCES la respuesta retorna items vacío; ningún hijo del comentario
+eliminado se devuelve.
+
+12. Usuario no autenticado ve el modal de inicio de sesión
+
+DADO un usuario no autenticado
+CUANDO abre una página de comunidad con sección de comentarios
+ENTONCES se muestra el modal de inicio de sesión y, al pulsar el botón de
+ingresar, es redirigido a la página de login; tras autenticarse regresa a la
+página de comentarios.
