@@ -1,1 +1,68 @@
-https://docs.google.com/spreadsheets/d/1jBhzgzClqxstWiN2GHxudjMKq3vBtHsm/edit?usp=sharing&ouid=102626866310640723004&rtpof=true&sd=true
+Agregar permisos a bucket analítica en portal Admin
+Yo como Equipo Club Plateado
+Quiero cargar desde el portal de administración los archivos del repositorio de analítica
+Para reprocesar los eventos de analítica sin requerir la intervención del equipo técnico
+
+Criterios de aceptación
+
+En los criterios se usan los valores del ambiente dev; para stg y pro aplican los equivalentes reemplazando el ambiente en los nombres de los recursos.
+
+1. Permisos de la lambda sobre el repositorio de analítica
+
+DADO que se desplegó el repositorio de infraestructura en el ambiente dev
+CUANDO ingrese a la consola de AWS, al servicio IAM, y revise las políticas asociadas al rol cdiamante-core-dev-internal-utils-generator-iam-role
+ENTONCES encontrará una política que permite las acciones de lectura, escritura y eliminación sobre los recursos arn:aws:s3:::cdiamante-analytics-dev-core-bkt y arn:aws:s3:::cdiamante-analytics-dev-core-bkt/*
+
+2. Configuración CORS del repositorio de analítica
+
+DADO que se desplegó el repositorio de infraestructura en el ambiente dev
+CUANDO ingrese a la consola de AWS, al servicio S3, al bucket cdiamante-analytics-dev-core-bkt, pestaña Permissions, sección Cross-origin resource sharing (CORS)
+ENTONCES visualizará una regla con los métodos GET, PUT y HEAD, el encabezado permitido *, el encabezado expuesto ETag, MaxAgeSeconds en 3000 y los orígenes <https://develop.clubplateado.com,> <https://admin.develop.clubplateado.com> y <https://aliados.develop.clubplateado.com>
+
+3. Configuración del nombre del repositorio de analítica en la lambda
+
+DADO que se desplegó la lambda internal-utils-generator en el ambiente dev
+CUANDO ingrese a la consola de AWS, al servicio Lambda, a la función cdiamante-core-dev-internal-utils-generator, sección Configuration / Environment variables
+ENTONCES la variable ANALYTICS_BUCKET_NAME tendrá el valor cdiamante-analytics-dev-core-bkt
+
+4. Opción del repositorio de analítica en la pantalla de carga
+
+DADO que un usuario con permiso de carga de archivos ingresó al portal de administración
+CUANDO navegue a INTERNO > Archivos > Cargar y despliegue la lista Bucket
+ENTONCES encontrará la opción analytics junto a las opciones ya existentes
+
+5. Carga de un archivo sin extensión en el repositorio de analítica
+
+DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
+CUANDO indique la ruta 2026/10/05/14/cdiamante-analytics-dev-core-kns-firehose-1-2026-10-05-14-08-03-d98f1561-3f99-42ca-8f99-83d3079aff52, seleccione ese mismo archivo sin extensión y presione Cargar Archivo
+ENTONCES verá el mensaje El archivo se cargó correctamente. y al consultar el bucket cdiamante-analytics-dev-core-bkt en la consola de AWS el archivo estará almacenado en esa misma ruta
+
+6. Selección de archivos sin extensión en el explorador
+
+DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
+CUANDO presione el campo Archivo y se abra el explorador de archivos del sistema operativo
+ENTONCES podrá seleccionar un archivo sin extensión, sin que el explorador lo oculte o lo filtre
+
+7. La extensión sigue siendo obligatoria en los demás repositorios
+
+DADO que está en INTERNO > Archivos > Cargar con la opción frontend-dynamic-files seleccionada
+CUANDO indique la ruta json/dynamic/home/mi-archivo, sin extensión, y presione Cargar Archivo
+ENTONCES el campo de ruta mostrará el mensaje El archivo debe estar en minúsculas con guiones y tener extensión (ej: mi-archivo.json) y no se realizará la carga
+
+8. Validación del nombre del archivo en el repositorio de analítica
+
+DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
+CUANDO indique la ruta 2026/10/05/Archivo-Invalido y presione Cargar Archivo
+ENTONCES el campo de ruta mostrará el mensaje El archivo debe estar en minúsculas con guiones, con o sin extensión (ej: mi-archivo o mi-archivo.json) y no se realizará la carga
+
+9. El archivo debe quedar dentro de una carpeta
+
+DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
+CUANDO indique la ruta mi-archivo, sin carpeta, y presione Cargar Archivo
+ENTONCES el campo de ruta mostrará el mensaje El archivo debe estar dentro de una carpeta, no en la raíz del bucket y no se realizará la carga
+
+10. Eliminación de un archivo del repositorio de analítica
+
+DADO que existe un archivo cargado en el bucket cdiamante-analytics-dev-core-bkt y el usuario tiene permiso de eliminación de archivos
+CUANDO navegue a INTERNO > Archivos > Eliminar, seleccione la opción analytics, indique la ruta del archivo y presione Eliminar
+ENTONCES verá el mensaje El archivo se eliminó correctamente. y al consultar el bucket en la consola de AWS el archivo ya no estará
