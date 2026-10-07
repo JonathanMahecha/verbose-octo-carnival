@@ -1,68 +1,111 @@
-Agregar permisos a bucket analítica en portal Admin
-Yo como Equipo Club Plateado
-Quiero cargar desde el portal de administración los archivos del repositorio de analítica
-Para reprocesar los eventos de analítica sin requerir la intervención del equipo técnico
+como equipo técnico del club plateado
+
+deseo ajustar el menú hamburguesa del ecosistema
+
+para que la navegación sea de manera más intuitiva, encontrar rápidamente las funcionalidades que se necesitan y mejorar la experiencia de interacción dentro del ecosistema.
 
 Criterios de aceptación
 
-En los criterios se usan los valores del ambiente dev; para stg y pro aplican los equivalentes reemplazando el ambiente en los nombres de los recursos.
+1. Visualización clara de las opciones del menú
 
-1. Permisos de la lambda sobre el repositorio de analítica
+DADO que el usuario accede al menú hamburguesa desde cualquier sección habilitada del ecosistema Club Plateado,
+CUANDO seleccione el ícono del menú hamburguesa,
+ENTONCES deberá visualizar todas las opciones disponibles de manera ordenada, legible y sin elementos superpuestos o cortados.
 
-DADO que se desplegó el repositorio de infraestructura en el ambiente dev
-CUANDO ingrese a la consola de AWS, al servicio IAM, y revise las políticas asociadas al rol cdiamante-core-dev-internal-utils-generator-iam-role
-ENTONCES encontrará una política que permite las acciones de lectura, escritura y eliminación sobre los recursos arn:aws:s3:::cdiamante-analytics-dev-core-bkt y arn:aws:s3:::cdiamante-analytics-dev-core-bkt/*
+2. Organización jerárquica de las opciones
 
-2. Configuración CORS del repositorio de analítica
+DADO que existen múltiples opciones dentro del menú hamburguesa,
+CUANDO el usuario despliegue el menú,
+ENTONCES las opciones deberán estar agrupadas y organizadas de acuerdo con su funcionalidad o categoría para facilitar su identificación.
 
-DADO que se desplegó el repositorio de infraestructura en el ambiente dev
-CUANDO ingrese a la consola de AWS, al servicio S3, al bucket cdiamante-analytics-dev-core-bkt, pestaña Permissions, sección Cross-origin resource sharing (CORS)
-ENTONCES visualizará una regla con los métodos GET, PUT y HEAD, el encabezado permitido *, el encabezado expuesto ETag, MaxAgeSeconds en 3000 y los orígenes <https://develop.clubplateado.com,> <https://admin.develop.clubplateado.com> y <https://aliados.develop.clubplateado.com>
+3. Navegación intuitiva dentro del menú
 
-3. Configuración del nombre del repositorio de analítica en la lambda
+DADO que el usuario se encuentra explorando las opciones del menú hamburguesa,
+CUANDO seleccione una opción disponible,
+ENTONCES deberá ser direccionado correctamente a la funcionalidad o sección correspondiente.
 
-DADO que se desplegó la lambda internal-utils-generator en el ambiente dev
-CUANDO ingrese a la consola de AWS, al servicio Lambda, a la función cdiamante-core-dev-internal-utils-generator, sección Configuration / Environment variables
-ENTONCES la variable ANALYTICS_BUCKET_NAME tendrá el valor cdiamante-analytics-dev-core-bkt
+4. Adaptación visual en diferentes dispositivos
 
-4. Opción del repositorio de analítica en la pantalla de carga
+DADO que el usuario accede al ecosistema desde un dispositivo móvil, tablet o computador,
+CUANDO visualice el menú hamburguesa,
+ENTONCES el contenido deberá ajustarse adecuadamente al tamaño de pantalla manteniendo la legibilidad y usabilidad.
 
-DADO que un usuario con permiso de carga de archivos ingresó al portal de administración
-CUANDO navegue a INTERNO > Archivos > Cargar y despliegue la lista Bucket
-ENTONCES encontrará la opción analytics junto a las opciones ya existentes
+5. Experiencia de apertura y cierre del menú
 
-5. Carga de un archivo sin extensión en el repositorio de analítica
+DADO que el usuario desea acceder o salir del menú hamburguesa,
+CUANDO interactúe con el ícono del menú o con el mecanismo de cierre definido,
+ENTONCES el menú deberá abrirse y cerrarse de forma fluida y consistente sin afectar la navegación del usuario.
 
-DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
-CUANDO indique la ruta 2026/10/05/14/cdiamante-analytics-dev-core-kns-firehose-1-2026-10-05-14-08-03-d98f1561-3f99-42ca-8f99-83d3079aff52, seleccione ese mismo archivo sin extensión y presione Cargar Archivo
-ENTONCES verá el mensaje El archivo se cargó correctamente. y al consultar el bucket cdiamante-analytics-dev-core-bkt en la consola de AWS el archivo estará almacenado en esa misma ruta
+6. Identificación visual de las opciones
 
-6. Selección de archivos sin extensión en el explorador
+DADO que el usuario visualiza el menú hamburguesa,
+CUANDO revise las opciones disponibles,
+ENTONCES cada opción deberá contar con una identificación visual clara mediante etiquetas, íconos o elementos gráficos definidos por diseño para facilitar su reconocimiento.
 
-DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
-CUANDO presione el campo Archivo y se abra el explorador de archivos del sistema operativo
-ENTONCES podrá seleccionar un archivo sin extensión, sin que el explorador lo oculte o lo filtre
+7. Accesibilidad y facilidad de interacción
 
-7. La extensión sigue siendo obligatoria en los demás repositorios
+DADO que el usuario interactúa con el menú hamburguesa,
+CUANDO seleccione cualquiera de las opciones disponibles,
+ENTONCES los elementos del menú deberán contar con áreas de interacción adecuadas y visibles que faciliten su uso y eviten errores de selección.
 
-DADO que está en INTERNO > Archivos > Cargar con la opción frontend-dynamic-files seleccionada
-CUANDO indique la ruta json/dynamic/home/mi-archivo, sin extensión, y presione Cargar Archivo
-ENTONCES el campo de ruta mostrará el mensaje El archivo debe estar en minúsculas con guiones y tener extensión (ej: mi-archivo.json) y no se realizará la carga
+8. Consistencia visual con el ecosistema Club Plateado
 
-8. Validación del nombre del archivo en el repositorio de analítica
+DADO que se realiza el ajuste del menú hamburguesa,
+CUANDO el usuario visualice el componente,
+ENTONCES este deberá mantener la identidad visual, estilos, colores y lineamientos de experiencia definidos para el ecosistema Club Plateado.
 
-DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
-CUANDO indique la ruta 2026/10/05/Archivo-Invalido y presione Cargar Archivo
-ENTONCES el campo de ruta mostrará el mensaje El archivo debe estar en minúsculas con guiones, con o sin extensión (ej: mi-archivo o mi-archivo.json) y no se realizará la carga
+Tomar como referencia el siguiente figma
 
-9. El archivo debe quedar dentro de una carpeta
+https://www.figma.com/design/Vv3NeZntA6f2HN63tHrcXm/Snowflakes-Club-Plateado?node-id=15232-41865&t=F018sL1BivA1ele3-4 
 
-DADO que está en INTERNO > Archivos > Cargar con la opción analytics seleccionada
-CUANDO indique la ruta mi-archivo, sin carpeta, y presione Cargar Archivo
-ENTONCES el campo de ruta mostrará el mensaje El archivo debe estar dentro de una carpeta, no en la raíz del bucket y no se realizará la carga
 
-10. Eliminación de un archivo del repositorio de analítica
+@CA1 @CA6 @CA8 @happy-path
+Scenario: [FE][HP] Visualización y consistencia visual del menú hamburguesa
+  Given que el usuario se encuentra en cualquier sección habilitada del ecosistema Club Plateado
+  When selecciona el ícono del menú hamburguesa
+  Then debe visualizar las opciones de manera ordenada y legible
+  And no deben presentarse elementos superpuestos o cortados
+  And cada opción debe mostrar su etiqueta e ícono correspondiente según diseño
+  And el componente debe mantener los colores y estilos de la identidad Club Plateado
 
-DADO que existe un archivo cargado en el bucket cdiamante-analytics-dev-core-bkt y el usuario tiene permiso de eliminación de archivos
-CUANDO navegue a INTERNO > Archivos > Eliminar, seleccione la opción analytics, indique la ruta del archivo y presione Eliminar
-ENTONCES verá el mensaje El archivo se eliminó correctamente. y al consultar el bucket en la consola de AWS el archivo ya no estará
+@CA2 @happy-path
+Scenario: [FE][HP] Verificación de la organización jerárquica del menú
+  Given que el usuario ha desplegado el menú hamburguesa
+  When revisa el listado de opciones disponibles
+  Then las opciones deben estar agrupadas por categorías funcionales
+  And la jerarquía visual debe permitir identificar fácilmente las secciones principales
+
+@CA3 @happy-path
+Scenario: [E2E][HP] Navegación funcional desde el menú hamburguesa
+  Given que el usuario tiene el menú hamburguesa abierto
+  When selecciona una opción específica del menú
+  Then el sistema debe redireccionarlo correctamente a la sección o funcionalidad correspondiente
+  And la sección cargada debe coincidir con la etiqueta seleccionada
+
+@CA4 @happy-path
+Scenario Outline: [FE][HP] Adaptación del menú en diferentes dispositivos (Responsiveness)
+  Given que el usuario accede al ecosistema desde un dispositivo "<tipoDispositivo>"
+  When interactúa con el menú hamburguesa
+  Then el contenido debe ajustarse al tamaño de pantalla "<resolucion>"
+  And la legibilidad y usabilidad deben mantenerse óptimas
+
+  Examples:
+    | tipoDispositivo | resolucion |
+    | Móvil           | 360x800    |
+    | Tablet          | 768x1024   |
+    | Desktop         | 1920x1080  |
+
+@CA5 @happy-path
+Scenario: [FE][HP] Fluidez en la apertura y cierre del menú
+  Given que el usuario se encuentra en la interfaz principal
+  When hace clic en el ícono de hamburguesa para abrir
+  And hace clic en el mecanismo de cierre (X o fuera del menú)
+  Then la transición de apertura y cierre debe ser fluida y sin retrasos visuales
+  And el estado de la navegación previa no debe verse afectado
+
+@CA7 @happy-path @accessibility
+Scenario: [FE][HP] Accesibilidad y áreas de interacción
+  Given que el usuario interactúa con el menú hamburguesa
+  When intenta seleccionar una opción
+  Then las áreas de clic/tap deben ser lo suficientemente amplias para evitar errores de selección
+  And los elementos deben ser claramente visibles y diferenciables entre sí
