@@ -1,394 +1,44 @@
-Limitar longitud, tipo, formato de datos capturados en CP
-
-Yo como Equipo Club Plateado
-Quiero que todos los datos que las personas escriben en el portal tengan reglas claras de longitud máxima, caracteres permitidos y formato, y que esas mismas reglas se apliquen también en los servicios del Club
-Para proteger la información de los clientes, evitar que se guarde información manipulada o inválida, y cerrar los caminos por donde hoy es posible registrar datos que el Club no debería aceptar.
-
-Criterios de aceptación
-
-Los criterios nombran componentes del Design System (CpInput, CpEmailInput, CpDropDown y los demás). Para identificar en pantalla a qué componente corresponde cada nombre, se pueden ver todos renderizados en el sitio de Storybook: <https://storybook.develop.clubplateado.com/.> Enlace directo de cada componente mencionado en esta historia:
-
-Componente
-
-Enlace en Storybook
-
-CpInput 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-cpinput--default 
-
-CpEmailInput 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-cpemailinput--por-defecto 
-
-CpDropDown 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-drop-down--default 
-
-CpMessage 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-cp-message--default 
-
-CpSearchInput 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-cpsearchinput--por-defecto 
-
-CpChatInput 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-cpchatinput--default 
-
-CpCheckbox 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-checkbox--default 
-
-CpRadio 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-radio--default 
-
-CpLegalConsent 
-
-https://storybook.develop.clubplateado.com/?path=/story/atoms-legal-consent--default 
-
-CpDateOfBirthFn 
-
-https://storybook.develop.clubplateado.com/?path=/story/molecules-cpdateofbirthfn--default 
-
-CpModalForm 
-
-https://storybook.develop.clubplateado.com/?path=/story/molecules-cpmodalform--con-ciudades-desde-api 
-
-CpContactForm 
-
-https://storybook.develop.clubplateado.com/?path=/story/molecules-cpcontactform--por-defecto 
-
-CpRedemptionInvite 
-
-https://storybook.develop.clubplateado.com/?path=/story/molecules-cp-redemption-invite--default 
-
-CpReferralInvite 
-
-https://storybook.develop.clubplateado.com/?path=/story/molecules-cp-referral-invite--default 
-
-CpProfileUpdateForm 
-
-https://storybook.develop.clubplateado.com/?path=/story/organisms-cpprofileupdateform--por-defecto 
-
-Los campos que no corresponden a un componente del Design System se identifican en los criterios por la etiqueta que muestra la pantalla, por ejemplo "Número de documento" o "Número de Celular". Los controles OtpInput, CustomSelect y SearchableSelect que aparecen en los criterios técnicos son propios del portal y no están publicados en Storybook.
-
-1. Los nombres y apellidos tienen longitud máxima de 50
-
-DADO que una persona está en el paso de datos personales del registro del portal
-CUANDO escribe o pega más de 50 caracteres en el campo CpInput "Primer nombre"
-ENTONCES el campo no acepta más de 50 caracteres, y el mismo tope aplica a "Segundo nombre", "Primer apellido" y "Segundo apellido".
-
-2. Los nombres y apellidos tienen longitud mínima de 3
-
-DADO que una persona está en el paso de datos personales del registro del portal
-CUANDO escribe An en el campo CpInput "Primer nombre" e intenta avanzar al siguiente paso
-ENTONCES no se permite continuar y se muestra el mensaje El primer nombre es muy corto. ¿Podrías completarlo?, mientras que con el valor Ana el campo se acepta sin error.
-
-3. La longitud mínima de los apellidos y los nombres opcionales
-
-DADO que una persona está en el paso de datos personales del registro del portal
-CUANDO escribe Pe en "Primer apellido", o Te en "Segundo nombre", e intenta avanzar al siguiente paso
-ENTONCES no se permite continuar y se muestra el mensaje de campo muy corto correspondiente, mientras que al dejar "Segundo nombre" y "Segundo apellido" completamente vacíos sí se permite avanzar, porque son opcionales.
-
-4. Los nombres y apellidos no aceptan números
-
-DADO que la persona está en el campo CpInput "Primer nombre" del registro
-CUANDO intenta escribir Ana2, 2Ana o An4a
-ENTONCES el campo no muestra los dígitos, y lo mismo ocurre en "Segundo nombre", "Primer apellido" y "Segundo apellido".
-
-5. Los nombres y apellidos con números pegados son rechazados
-
-DADO que la persona está en el campo CpInput "Primer nombre" del registro
-CUANDO pega el valor Ana2 o Ana* e intenta avanzar al siguiente paso
-ENTONCES no se permite continuar y se muestra el mensaje Revisa que el primer nombre no tenga números ni símbolos.
-
-6. Los nombres compuestos con apóstrofo y guion son aceptados
-
-DADO que la persona está en el campo CpInput "Primer apellido"
-CUANDO escribe O'Connor o García-López
-ENTONCES el campo se acepta sin mensaje de error y se permite avanzar al siguiente paso.
-
-7. Los nombres y apellidos rechazan separadores al inicio, al final y repetidos
-
-DADO que la persona está en el campo CpInput "Primer nombre"
-CUANDO escribe Ana  María (dos espacios), -Ana o Ana-
-ENTONCES se muestra el mensaje Revisa que el primer nombre no tenga números ni símbolos. y no se permite avanzar.
-
-8. El correo electrónico rechaza un dominio incompleto
-
-DADO que la persona está en el campo CpEmailInput "Correo electrónico" del registro
-CUANDO escribe persona@dominio. y sale del campo
-ENTONCES se muestra el mensaje Revisa tu correo. Debe tener un @ y un dominio como .com o .co al final. y no se permite avanzar.
-
-9. El correo electrónico se normaliza y tiene longitud máxima
-
-DADO que la persona está en el campo CpEmailInput "Correo electrónico"
-CUANDO escribe Persona@Dominio.COM con espacios al inicio, al final y en mayúsculas
-ENTONCES el campo muestra persona@dominio.com, y al pegar una cadena de 300 caracteres el campo no acepta más de 254.
-
-10. El número de celular queda en un único formato
-
-DADO que la persona está en el campo "Número de Celular" del registro
-CUANDO pega +57 300 123 4567
-ENTONCES el campo muestra 3001234567, y al completar el registro el ítem del cliente en la tabla DynamoDB customer-details tiene el atributo phoneNumber con el valor +573001234567, con un solo prefijo.
-
-11. El número de documento de los tipos numéricos solo acepta dígitos y un máximo de 10
-
-DADO que la persona seleccionó en el CpDropDown "Tipo de documento" un tipo del grupo numérico (CC)
-CUANDO escribe AB123456 o pega 12345678901 en el campo "Número de documento"
-ENTONCES el campo descarta las letras, no acepta más de 10 caracteres, y al intentar avanzar con un valor no válido se muestra el mensaje Revisa que el número tenga máximo 10 dígitos y sea mayor a 99999.
-
-12. El número de documento de los tipos numéricos debe ser mayor a 99999
-
-DADO que la persona seleccionó en el CpDropDown "Tipo de documento" un tipo del grupo numérico (CC)
-CUANDO escribe 99999, 12345 o 000123 en el campo "Número de documento" e intenta avanzar
-ENTONCES no se permite continuar y se muestra el mensaje Revisa que el número tenga máximo 10 dígitos y sea mayor a 99999., mientras que con el valor 100000 o 1075301901 el campo se acepta sin error.
-
-13. El número de documento de los demás tipos acepta letras y hasta 20 caracteres
-
-DADO que la persona seleccionó "Cédula de extranjería" o "Pasaporte" en el CpDropDown "Tipo de documento"
-CUANDO escribe ab1234567 en el campo "Número de documento"
-ENTONCES el campo muestra AB1234567 en mayúsculas, se acepta sin mensaje de error, el registro puede completarse con ese documento, y el campo no acepta más de 20 caracteres.
-
-14. El campo de documento no captura caracteres más allá del tope
-
-DADO que la persona ya escribió el máximo de caracteres permitido en el campo "Número de documento" del registro, es decir 10 caracteres cuando el tipo es CC, o 20 caracteres para cualquier otro tipo
-CUANDO intenta escribir un carácter adicional
-ENTONCES el campo no captura el nuevo carácter, el valor mostrado permanece igual y el contenido no se desplaza ni se recorta por la izquierda.
-
-15. Un documento válido permite continuar con el proceso
-
-DADO que la persona diligenció el paso de datos personales del registro con todos los campos correctos
-CUANDO ingresa en "Número de documento" un valor que cumple la regla de su tipo, por ejemplo 1075301901 con "Cédula de ciudadanía" o AB1234567 con "Pasaporte"
-ENTONCES el campo no muestra mensaje de error y el botón de continuar permite avanzar al siguiente paso del registro.
-
-16. La regla del número de documento es la misma en todos los formularios del portal
-
-DADO que el campo de número de documento aparece en el formulario de registro y en el formulario de preferencias de contacto del portal
-CUANDO la persona escribe o pega en cualquiera de ellos un valor que excede el tope de su tipo de documento, o que incumple la regla de caracteres permitidos
-ENTONCES los dos formularios aplican el mismo tope, el mismo conjunto de caracteres permitidos y el mismo comportamiento de rechazo, sin diferencias entre pantallas.
-
-17. La validación del documento funciona en los dispositivos y navegadores soportados
-
-DADO que la persona accede al formulario de registro desde un teléfono móvil, una tableta y un computador de escritorio, en los navegadores soportados
-CUANDO diligencia el campo "Número de documento" escribiendo y pegando valores que exceden el tope de su tipo de documento
-ENTONCES el tope se aplica igual en todos los dispositivos y navegadores, incluido el teclado numérico de los dispositivos móviles, y en ningún caso el campo acepta más caracteres de los permitidos.
-
-18. La edición de información aplica la misma validación del documento
-
-DADO que un cliente registrado edita su información en el portal
-CUANDO abre el formulario CpProfileUpdateForm de datos personales, y cuando diligencia el campo de número de documento del formulario de preferencias de contacto
-ENTONCES en el formulario de datos personales el campo "El número de tu documento de identidad es" se muestra deshabilitado y no permite modificar el valor, y en el formulario de preferencias se aplica el mismo tope y las mismas reglas de caracteres que en el registro antes de permitir guardar los cambios.
-
-19. El código de verificación tiene 4 dígitos
-
-DADO que la persona llegó al paso del código de verificación del registro o del inicio de sesión
-CUANDO revisa el código que recibió por el canal elegido e intenta escribir 12ab34 en el campo del código
-ENTONCES el código recibido tiene 4 dígitos, el campo muestra únicamente 1234, y el botón de continuar solo se habilita con 4 dígitos.
-
-20. El código de verificación puede empezar por cero
-
-DADO que se solicitan varios códigos de verificación en el entorno de pruebas
-CUANDO se revisan los códigos emitidos en la tabla DynamoDB otp-challenge desde la consola de AWS
-ENTONCES se observan códigos en todo el rango de 0000 a 9999, incluidos códigos que empiezan por cero, y la aplicación acepta sin error un código que empieza por cero.
-
-21. La fecha de nacimiento bloquea el avance cuando es inválida
-
-DADO que la persona está en el CpDateOfBirthFn "¿Cuál es tu fecha de nacimiento?" del registro
-CUANDO deja el año vacío, o selecciona una fecha que corresponde a menos de 18 años, e intenta avanzar
-ENTONCES no se permite continuar y se muestra el mensaje Parece que faltó algún dato. Intenta de nuevo, por favor. o Para registrarte en el Club debes tener entre 18 y 100 años. según el caso.
-
-22. El nombre del evento tiene longitud mínima y caracteres permitidos
-
-DADO que la persona seleccionó la opción de evento en el paso de datos de contacto del registro
-CUANDO escribe ab o <script> en el campo "Nombre del evento o actividad" e intenta avanzar
-ENTONCES no se permite continuar, se muestra el mensaje de longitud mínima o de caracteres no permitidos según el caso, y el campo no acepta más de 100 caracteres.
-
-23. El formulario de datos personales del perfil aplica las mismas reglas del registro
-
-DADO que un cliente autenticado abre el formulario CpProfileUpdateForm de actualización de datos personales en el portal privado
-CUANDO escribe más de 50 caracteres, o números o símbolos, en los campos "Primer nombre", "Segundo nombre", "Primer apellido" o "Segundo apellido" e intenta guardar
-ENTONCES el campo aplica el mismo tope de 50 caracteres y el mismo mensaje de error que en el registro, y el botón de guardar no ejecuta la actualización.
-
-24. La confirmación de correo y celular compara los valores normalizados
-
-DADO que un cliente abre el modal CpModalForm "Actualizar correo electrónico" en el portal privado
-CUANDO escribe persona@dominio.com en "Nuevo correo electrónico" y Persona@Dominio.com en "Confirmar correo electrónico"
-ENTONCES los valores se consideran iguales, no se muestra el mensaje Los correos no coinciden, verifica que sean iguales, y el campo de correo no acepta más de 254 caracteres.
-
-25. Los servicios rechazan los datos que incumplen las reglas
-
-DADO que se envía la petición POST /v1/customer/auth/signup desde un cliente de API
-CUANDO el cuerpo incluye firstName con 60 caracteres, o firstName con el valor An, o firstName con el valor Ana2, o phoneNumber con el valor +574001234567, o identification con el valor 123, o email con el valor persona@dominio.
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y el cliente no queda registrado en la tabla DynamoDB customer-details.
-
-26. Los servicios rechazan los valores fuera de la lista permitida
-
-DADO que se envía la petición POST /v1/customer/auth/signup desde un cliente de API
-CUANDO el cuerpo incluye assistanceType con un valor que no está en la lista permitida, o identificationType con el valor XX
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y el cliente no queda registrado.
-
-27. La actualización de datos rechaza una identidad distinta a la del token
-
-DADO que un cliente autenticado envía la petición POST /v1/customer/data/update desde un cliente de API
-CUANDO incluye en el cuerpo un identification y un identificationType distintos a los del token con el que se autenticó
-ENTONCES el servicio responde con HTTP 406 y el responseCode de JWT_AND_CUSTOMER_NOT_CORRESPOND, al consultar la tabla DynamoDB customer-details desde la consola de AWS ningún ítem queda modificado y no se crea ningún ítem nuevo.
-
-28. La actualización de datos no escribe los campos de identidad
-
-DADO que un cliente autenticado envía la petición POST /v1/customer/data/update desde un cliente de API con su propia identidad en el cuerpo
-CUANDO la petición se procesa correctamente (HTTP 200, responseCode 1000) con un cambio en cualquier atributo editable
-ENTONCES al consultar su ítem en la tabla DynamoDB customer-details desde la consola de AWS, los atributos identification e identificationType permanecen con el mismo valor que tenían antes de la petición.
-
-29. La consulta de inicio de sesión no revela si la persona está registrada
-
-DADO que se envía la petición POST /v1/customer/auth/signin desde un cliente de API
-CUANDO se envía primero un correo que sí está registrado y luego un correo con el mismo formato que no está registrado
-ENTONCES ambas peticiones responden con el mismo HTTP status y el mismo responseCode en el cuerpo, sin que la respuesta permita distinguir si la persona existe.
-
-30. Las respuestas de la encuesta se validan contra la lista permitida
-
-DADO que se envía la petición POST /v1/customer/data/profiling desde un cliente de API
-CUANDO el cuerpo incluye en enjoys, relevantBenefits o currentlyStageOfLife un elemento cuyo id o text excede su tope de longitud, dos elementos con el mismo id, o uno de esos arreglos vacío, o genderOther con más de 30 caracteres
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y las respuestas no se guardan.
-
-31. La versión de la política de datos tiene formato válido
-
-DADO que se envía la petición POST /v1/customer/auth/signup desde un cliente de API
-CUANDO el cuerpo incluye dataPolicyVersion vacío, o con un valor que no cumple el formato X.Y como 1, v1.1, 1.1.0 o uno.uno
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y el cliente no queda registrado en la tabla DynamoDB customer-details.
-
-32. Todos los endpoints expuestos rechazan un documento inválido
-
-DADO que se tiene un cliente de API con un token válido
-CUANDO se envía identificationType CC con identification con el valor 12345, AB123456 o 12345678901 a cada uno de los endpoints POST /v1/customer/data, POST /v1/customer/data/profiling, POST /v1/customer/data/membership, POST /v1/customer/referral/history, POST /v1/customer/data/update, POST /v1/customer/payment, POST /v1/customer/payment/status, POST /v1/customer/payment/history, POST /v1/alliances/customer/validate, POST /v1/customer/chatbot, POST /v1/customer/community/event/enroll y POST /v1/customer/community/event/history
-ENTONCES cada endpoint responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y ninguno ejecuta la operación solicitada.
-
-33. Los endpoints expuestos rechazan atributos no declarados
-
-DADO que se tiene un cliente de API con un token válido
-CUANDO se envía a cualquiera de los endpoints expuestos un cuerpo válido más un atributo adicional que el endpoint no declara, por ejemplo "unexpectedAttribute": "x"
-ENTONCES el endpoint responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y no ejecuta la operación.
-
-34. El endpoint de aliados aplica la regla por grupo de documento
-
-DADO que se tiene un cliente de API con un token válido
-CUANDO se envía POST /v1/alliances/customer/validate con identificationType CC e identification 12345, y luego con identificationType NIT e identification AB1234567890
-ENTONCES la primera petición responde con HTTP 500 y el responseCode 1112 porque CC pertenece al grupo numérico y el valor no supera 99999, y la segunda se procesa correctamente porque NIT pertenece al grupo alfanumérico.
-
-35. El código de verificación se valida en el servicio
-
-DADO que se tiene un ticket de sesión vigente
-CUANDO se envía POST /v1/customer/auth/signin/confirm con otp con el valor abcd, 123 o 12345
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y no se consume ningún intento del código.
-
-36. El mensaje del chatbot tiene longitud máxima
-
-DADO que se tiene un cliente de API con un token válido
-CUANDO se envía POST /v1/customer/chatbot con chatMessage con una longitud mayor a la máxima declarada, o con channel, typeRequest o integrator con un valor fuera de su lista permitida
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y no se reenvía nada al integrador.
-
-37. La inscripción a un evento valida los datos que recibe
-
-DADO que se tiene un cliente de API con un token válido
-CUANDO se envía POST /v1/customer/community/event/enroll con title, eventDescription o modality por encima del tope de longitud declarado, con un elemento de categories por encima de su tope, con categories vacío, o con un scheduleDateMillis que no corresponde a scheduleDate
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y la inscripción no queda registrada en la tabla DynamoDB community-events.
-
-38. El código de ciudad exige exactamente 5 dígitos en todos los endpoints
-
-DADO que se tiene un cliente de API con un token válido
-CUANDO se envía cityDaneCode con el valor 501 o 5001 a POST /v1/customer/payment, POST /v1/customer/data/profiling y POST /v1/customer/data/update
-ENTONCES los tres endpoints responden con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), y con el valor 05001 la petición se procesa correctamente.
-
-39. El texto libre de género tiene el mismo tope en el portal y en el servicio
-
-DADO que una persona escribe 30 caracteres en el campo "¿Puedes escribir cómo te identificas?" de la encuesta del portal
-CUANDO envía la encuesta
-ENTONCES la encuesta se guarda correctamente y el servicio no rechaza el valor, quedando el atributo genderOther con los 30 caracteres en el registro del cliente.
-
-40. El cierre de sesión valida la petición
-
-DADO que se tiene un cliente de API
-CUANDO se envía DELETE /v1/customer/auth/signout con un cuerpo o encabezado que no cumple la estructura esperada
-ENTONCES el servicio responde con HTTP 500 y el responseCode 1112 (REQUEST_STRUCTURE_ERROR), en lugar de procesar la petición sin validarla.
-
-41. Los campos de texto no guardan caracteres invisibles
-
-DADO que una persona completa el registro en el portal
-CUANDO pega en el campo CpInput "Primer nombre" un texto que contiene caracteres invisibles de ancho cero o de cambio de dirección de escritura
-ENTONCES el campo muestra el texto sin esos caracteres, y el ítem del cliente en la tabla DynamoDB customer-details guarda el nombre sin ellos.
-
-
-
-
-@CA1 @CA4 @happy-path
-Scenario: [FE][HP] Validar longitud maxima y restriccion de numeros en nombres
-  Given que el usuario se encuentra en el formulario de registro
-  When ingresa mas de 50 caracteres o intenta escribir numeros en el campo "Primer nombre"
-  Then el campo trunca la entrada a 50 caracteres
-  And el campo no permite la visualizacion ni ingreso de digitos numericos
-
-@CA2 @CA3 @negative
-Scenario Outline: [FE][AP] Validar longitud minima en campos de nombre y apellido
-  Given que el usuario esta en el paso de datos personales
-  When ingresa el valor "<valor>" en el campo "<campo>"
-  And intenta avanzar al siguiente paso
-  Then el sistema muestra el mensaje "<mensaje>"
-  And no permite continuar el flujo
-
-  Examples:
-    | campo           | valor | mensaje                                     |
-    | Primer nombre   | An    | El primer nombre es muy corto.              |
-    | Primer apellido | Pe    | El primer apellido es muy corto.            |
-
-@CA8 @CA9 @happy-path
-Scenario: [FE][HP] Normalizacion y validacion de formato de correo electronico
-  Given que el usuario ingresa al campo "Correo electronico"
-  When escribe " Persona@Dominio.COM " con espacios y mayusculas
-  Then el sistema normaliza el valor a "persona@dominio.com"
-  And si el dominio esta incompleto como "persona@dominio." muestra "Revisa tu correo. Debe tener un @ y un dominio como .com o .co"
-
-@CA11 @CA12 @negative
-Scenario Outline: [FE][AP] Validar restricciones de documento tipo CC (Numerico)
-  Given que el usuario selecciona "Cedula de ciudadania" como tipo de documento
-  When ingresa el valor "<valor>" en el numero de documento
-  Then el sistema debe "<resultado>"
-  And muestra el mensaje "Revisa que el numero tenga maximo 10 digitos y sea mayor a 99999" si aplica
-
-  Examples:
-    | valor       | resultado                               |
-    | AB123       | descartar las letras                    |
-    | 12345678901 | truncar a 10 digitos                    |
-    | 99999       | mostrar error por valor minimo          |
-
-@CA25 @CA26 @BE @negative
-Scenario Outline: [BE][AP] Validar rechazo de datos invalidos en servicio de registro
-  Given que se envia una peticion POST "/v1/customer/auth/signup"
-  When el cuerpo incluye el campo "<campo>" con el valor "<valor>"
-  Then el servicio responde con HTTP 500
-  And el responseCode es 1112 (REQUEST_STRUCTURE_ERROR)
-  And el cliente no queda registrado en DynamoDB
-
-  Examples:
-    | campo             | valor             | razon                  |
-    | firstName         | An                | Longitud minima        |
-    | phoneNumber       | +574001234567     | Formato invalido       |
-    | identification    | 123               | Valor minimo documento |
-    | identificationType| XX                | Tipo no permitido      |
-
-@CA33 @BE @security
-Scenario: [BE][AP] Rechazo de atributos no declarados en la peticion (Overposting)
-  Given que se tiene un token de API valido
-  When se envia una peticion a cualquier endpoint con un atributo adicional "unexpectedAttribute": "x"
-  Then el servicio responde con HTTP 500
-  And el responseCode es 1112 (REQUEST_STRUCTURE_ERROR)
-  And la operacion no es ejecutada
-
-@CA41 @happy-path
-Scenario: [FE][BE][HP] Limpieza de caracteres invisibles en campos de texto
-  Given que el usuario pega un nombre con caracteres invisibles (zero-width) en el portal
-  When completa el registro exitosamente
-  Then el portal muestra el texto limpio sin caracteres invisibles
-  And el registro en DynamoDB guarda el valor sin caracteres de control o invisibles
+Genera un reporte de ejecución de pruebas para la HU "Limitar longitud, tipo y formato de datos capturados en CP" (CA1 a CA41), listo para adjuntar en Jira como evidencia.
+
+REGLAS
+- Reporta solo lo que realmente ejecutaste en esta sesión. Si un CA no se ejecutó, márcalo "No ejecutado" y di por qué. No supongas resultados.
+- Para cada caso incluye el comando EXACTO que usaste, copiable y re-ejecutable (curl, npx playwright test ..., aws dynamodb ..., etc.).
+- Enmascara tokens, cookies, OTP y datos personales: Authorization: Bearer ***, correo p***@dominio.com, documento 10******01.
+- Usa los valores reales de request y response, no ejemplos.
+
+ESTRUCTURA
+
+1. Encabezado
+   - Ambiente y URL base, fecha y hora de ejecución (America/Bogota), versión o commit probado, navegador y versión, herramientas usadas.
+   - Resumen: total de casos, Pasó / Falló / Bloqueado / No ejecutado.
+
+2. Tabla resumen, una fila por CA:
+   | CA | Título corto | Tipo (FE/BE/BD) | Estado | Defecto asociado |
+
+3. Detalle por CA, con esta plantilla:
+   ### CA<n> — <título>
+   - Tipo: FE / BE / BD
+   - Precondiciones y datos de prueba
+   - Pasos
+   - Comando ejecutado:
+```bash
+     <comando exacto>
+```
+   - Request (método, endpoint, headers enmascarados, body)
+   - Response (HTTP status, responseCode, body relevante)
+   - Verificación en BD (si aplica): comando `aws dynamodb get-item` o `query` usado y el resultado antes/después
+   - Resultado esperado (texto del CA)
+   - Resultado obtenido
+   - Estado: Pasó / Falló / Bloqueado / No ejecutado
+   - Evidencia: ruta del screenshot, video o trace de Playwright (ej. test-results/ca06/trace.zip)
+
+4. Defectos encontrados, uno por bloque:
+   - Título, CA afectado, severidad, pasos para reproducir, esperado vs obtenido, evidencia.
+
+5. Pendientes y bloqueos: qué falta, por qué y qué se necesita para cerrarlo.
+
+SALIDAS
+- reporte-evidencias.md con todo lo anterior.
+- resumen.csv con columnas: CA, Titulo, Tipo, Estado, Defecto, Evidencia.
+- Carpeta evidencias/ con un subdirectorio por CA (evidencias/CA06/...) con screenshots, traces y los JSON de request y response.
+- Al final, el comando para regenerar el reporte de Playwright: npx playwright show-report
