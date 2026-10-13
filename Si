@@ -3,24 +3,23 @@ Sin responder aún
 Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-El QA Automation Engineer es el encargado de:
-
+En caso de que se presente indisponibilidad en los servicios legados, ¿Qué alternativa podemos implementar para minimizar el impacto en nuestros procesos de desarrollo y QA?
 Pregunta 1Seleccione una:
 
 a.
-Diseñar e implementar el framework de automatización de pruebas
+Implementar sistemas de virtualización como CastleMock, si y sólo si los ambientes legado no están disponibles en el ambiente de pruebas
 
 
 b.
-Automatizar las Pruebas de API e interfaz de Usuario E2E
+Apoyarnos en los roles de navegación para tener los ambientes trabajando lo más pronto posible
 
 
 c.
-Liderar los procesos de QA en el proyecto asignado, diseñando los frameworks de automatización y estrategias de aseguramiento de calidad, en los cuales hace partícipes a todos los integrantes de la célula de trabajo
+Indagar por algún mock de servicio para certificar la funcionalidad
 
 
 d.
-A y B son correctas
+Todas las anteriores
 
 
 Pregunta 2
@@ -28,9 +27,124 @@ Sin responder aún
 Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cómo se pueden ver beneficiados los procesos de QA ajustando el Definition of Ready?
+¿Qué rol se encarga del “Diseño y monitoreo del plan de pruebas”?
 
 Pregunta 2Seleccione una:
+
+a.
+Desarrollador Backend
+
+
+b.
+Desarrollador Frontend
+
+
+c.
+QA Automation Engineer
+
+
+d.
+QA Analyst
+
+
+e.
+Todos los anteriores
+
+
+f.
+Todos los miembros del equipo
+
+
+Pregunta 3
+Sin responder aún
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué rol se encarga de “Ejecución de pruebas de regresión"?
+
+Pregunta 3Seleccione una:
+
+a.
+Desarrollador Backend
+
+
+b.
+Desarrollador Frontend
+
+
+c.
+QA Automation Engineer
+
+
+d.
+QA Analyst
+
+
+e.
+Todos los anteriores
+
+
+f.
+Todos los miembros del equipo
+
+Pregunta 4
+Sin responder aún
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué rol se encarga de la automatización de pruebas de API?
+
+Pregunta 4Seleccione una:
+
+a.
+QA Automation Engineer
+
+
+b.
+Desarrollador Backend
+
+
+c.
+Desarrollador de interfaz de usuario
+
+
+d.
+A y B son correctas
+
+
+Pregunta 5
+Sin responder aún
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo garantizamos que no se genere deuda técnica en la cobertura de pruebas automatizadas en la capa de integración (Pruebas de Web Services)?
+
+Pregunta 5Seleccione una:
+
+a.
+Realizando monitoreo ocasional de los indicadores de automatización
+
+
+b.
+Solicitando apoyo al área de liderazgo
+
+
+c.
+Fijando como acuerdo de equipo que ninguna historia de usuario puede ser finalizada, sin que su escenario de prueba API haya sido automatizado cómo Definition of Done
+
+
+d.
+Exigiendo cumplimiento a los roles de QA, en caso de presentarse deuda técnica deben trabajar horas extra para disminuir la deuda
+
+
+Pregunta 6
+Sin responder aún
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo se pueden ver beneficiados los procesos de QA ajustando el Definition of Ready?
+
+Pregunta 6Seleccione una:
 
 a.
 Se definen acuerdos promulgando la calidad del producto, de igual forma se pueden implementar lineamientos como “Nivel de Importancia de la funcionalidad” facilitando la criticidad en la automatización de pruebas
@@ -48,38 +162,39 @@ d.
 Ninguna de las anteriores
 
 
-Pregunta 3
+Pregunta 7
 Sin responder aún
 Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Qué rol se encarga de la automatización de pruebas de API?
+El QA Automation Engineer es el encargado de:
 
-Pregunta 3Seleccione una:
+Pregunta 7Seleccione una:
 
 a.
-QA Automation Engineer
+Diseñar e implementar el framework de automatización de pruebas
 
 
 b.
-Desarrollador Backend
+Automatizar las Pruebas de API e interfaz de Usuario E2E
 
 
 c.
-Desarrollador de interfaz de usuario
+Liderar los procesos de QA en el proyecto asignado, diseñando los frameworks de automatización y estrategias de aseguramiento de calidad, en los cuales hace partícipes a todos los integrantes de la célula de trabajo
 
 
 d.
 A y B son correctas
 
-Pregunta 4
+
+Pregunta 8
 Sin responder aún
 Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
 ¿Qué rol se encarga de “Gestión de incidencias y monitoreo continuo de las métricas de calidad"?
 
-Pregunta 4Seleccione una:
+Pregunta 8Seleccione una:
 
 a.
 Desarrollador Backend
@@ -105,47 +220,14 @@ f.
 Todos los miembros del equipo
 
 
-Pregunta 5
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Qué rol se encarga del “Diseño y monitoreo del plan de pruebas”?
-
-Pregunta 5Seleccione una:
-
-a.
-Desarrollador Backend
-
-
-b.
-Desarrollador Frontend
-
-
-c.
-QA Automation Engineer
-
-
-d.
-QA Analyst
-
-
-e.
-Todos los anteriores
-
-
-f.
-Todos los miembros del equipo
-
-
-Pregunta 6
+Pregunta 9
 Sin responder aún
 Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
 En caso de necesitar acceso a algún insumo y/o documentación del área de QA puedo apoyarme en:
 
-Pregunta 6Seleccione una:
+Pregunta 9Seleccione una:
 
 a.
 Arquitecto
@@ -161,107 +243,26 @@ Roles de QA asignados al proyecto, Chapter de QA, Líder de QA
 d.
 Todos los anteriores
 
-Pregunta 7
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Qué rol se encarga de “Ejecución de pruebas de regresión"?
-
-Pregunta 7Seleccione una:
-
-a.
-Desarrollador Backend
-
-
-b.
-Desarrollador Frontend
-
-
-c.
-QA Automation Engineer
-
-
-d.
-QA Analyst
-
-
-e.
-Todos los anteriores
-
-
-f.
-Todos los miembros del equipo
-
-
-Pregunta 8
+Pregunta 10
 Sin responder aún
 Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
 ¿Cómo evitamos que se generen cuellos de botella en los procesos de aseguramiento de calidad?
 
-Pregunta 8Seleccione una:
-
-a.
-Involucrado más roles de QA a la operación, esto afecta el presupuesto del proyecto pero se tendría capacidad de respuesta para cuando se entreguen historias de usuario de forma tardía que requieran certificación urgente
-
-
-b.
-Pensando 100% agile y evaluar aspectos de mejora en una retrospectiva
-
-
-c.
-Pensando 100% agile y promulgando el trabajo en equipo, recordando siempre que los procesos de QA son compromiso de todo el equipo, buscando que todos los roles de la célula tengan claridad de cómo aportar a las actividades de aseguramiento de calidad
-
-
-d.
-Reduciendo el volumen de historias de usuario a desarrollar, de esa forma se garantiza que la capacidad de los roles de QA no se va a ver desbordada
-
-
-Pregunta 9
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-En caso de que se presente indisponibilidad en los servicios legados, ¿Qué alternativa podemos implementar para minimizar el impacto en nuestros procesos de desarrollo y QA?
-Pregunta 9Seleccione una:
-
-a.
-Implementar sistemas de virtualización como CastleMock, si y sólo si los ambientes legado no están disponibles en el ambiente de pruebas
-
-
-b.
-Apoyarnos en los roles de navegación para tener los ambientes trabajando lo más pronto posible
-
-
-c.
-Indagar por algún mock de servicio para certificar la funcionalidad
-
-
-d.
-Todas las anteriores
-
-Pregunta 10
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Cómo garantizamos que no se genere deuda técnica en la cobertura de pruebas automatizadas en la capa de integración (Pruebas de Web Services)?
-
 Pregunta 10Seleccione una:
 
 a.
-Exigiendo cumplimiento a los roles de QA, en caso de presentarse deuda técnica deben trabajar horas extra para disminuir la deuda
+Pensando 100% agile y evaluar aspectos de mejora en una retrospectiva
 
 
 b.
-Fijando como acuerdo de equipo que ninguna historia de usuario puede ser finalizada, sin que su escenario de prueba API haya sido automatizado cómo Definition of Done
+Reduciendo el volumen de historias de usuario a desarrollar, de esa forma se garantiza que la capacidad de los roles de QA no se va a ver desbordada
 
 
 c.
-Solicitando apoyo al área de liderazgo
+Involucrado más roles de QA a la operación, esto afecta el presupuesto del proyecto pero se tendría capacidad de respuesta para cuando se entreguen historias de usuario de forma tardía que requieran certificación urgente
 
 
 d.
-Realizando monitoreo ocasional de los indicadores de automatización
+Pensando 100% agile y promulgando el trabajo en equipo, recordando siempre que los procesos de QA son compromiso de todo el equipo, buscando que todos los roles de la célula tengan claridad de cómo aportar a las actividades de aseguramiento de calidad
