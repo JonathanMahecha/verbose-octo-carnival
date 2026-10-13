@@ -1,268 +1,154 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 1,00
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-En caso de que se presente indisponibilidad en los servicios legados, ¿Qué alternativa podemos implementar para minimizar el impacto en nuestros procesos de desarrollo y QA?
+¿Cuál afirmación es falsa acerca de los chapters en ADL?
+
 Pregunta 1Seleccione una:
 
 a.
-Implementar sistemas de virtualización como CastleMock, si y sólo si los ambientes legado no están disponibles en el ambiente de pruebas
+Son espacios opcionales a los que el desarrollador puede asistir.
 
 
 b.
-Apoyarnos en los roles de navegación para tener los ambientes trabajando lo más pronto posible
+Los capítulos se realizan por disciplina: hay uno para desarrolladores BE, otro para desarrolladores FE, y otro para QAs.
 
 
 c.
-Indagar por algún mock de servicio para certificar la funcionalidad
+Las ceremonias de los equipos deben acomodarse, para que todo el equipo pueda asistir a sus respectivos capítulos.
 
 
 d.
-Todas las anteriores
+Tienen una cadencia semanal, los días viernes.
 
 
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 1,00
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-¿Qué rol se encarga del “Diseño y monitoreo del plan de pruebas”?
+¿Cuál afirmación es falsa acerca de los guilds en ADL?
 
 Pregunta 2Seleccione una:
 
 a.
-Desarrollador Backend
+La expectativa es que cada colaborador de ADL emplee un 5% de su tiempo a la participación guilds.
 
 
 b.
-Desarrollador Frontend
+Cada persona se puede inscribir en al menos un guild, o incluso puede crear su propio guild si cuenta con el quórum mínimo para fundarlo.
 
 
 c.
-QA Automation Engineer
+Agrupan roles por disciplina con el fin de encontrar soluciones comunes a problemas comunes.
 
 
 d.
-QA Analyst
-
-
-e.
-Todos los anteriores
-
-
-f.
-Todos los miembros del equipo
+Es la apuesta del laboratorio para contar con espacios de investigación y desarrollo, con el objetivo de profundizar sobre tópicos de común interés a varios roles.
 
 
 Pregunta 3
 Sin responder aún
-Se puntúa como 0 sobre 1,00
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-¿Qué rol se encarga de “Ejecución de pruebas de regresión"?
+¿Cuál afirmación es falsa relacionado al programa de mentorías de ADL?
 
 Pregunta 3Seleccione una:
 
 a.
-Desarrollador Backend
+Se busca que el mentor tenga un seniority mayor al mentee.
 
 
 b.
-Desarrollador Frontend
+El propósito del mentor es el crecimiento personal de sus mentees.
 
 
 c.
-QA Automation Engineer
+Sólo los arquitectos pueden ser mentores de los desarrolladores.
 
 
 d.
-QA Analyst
+Los desarrolladores pueden ser mentores de otros desarrolladores.
 
 
 e.
-Todos los anteriores
+El máximo de mentees que un mentor debería tener es 3.
 
-
-f.
-Todos los miembros del equipo
 
 Pregunta 4
 Sin responder aún
-Se puntúa como 0 sobre 1,00
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-¿Qué rol se encarga de la automatización de pruebas de API?
+Son responsabilidades de los cargos dentro del área de ingeniería de ADL (selección múltiple).
 
-Pregunta 4Seleccione una:
+Pregunta 4Seleccione una o más de una:
 
 a.
-QA Automation Engineer
+Priorizar y organizar los ítems del backlog para que el equipo de desarrollo pueda refinar y estimar historias de usuario.
 
 
 b.
-Desarrollador Backend
+Diseñar y comunicar la arquitectura de la solución al Product Owner y a los demás desarrolladores.
 
 
 c.
-Desarrollador de interfaz de usuario
+Diseñar y desarrollar componentes de software de alta calidad y rendimiento dentro de los parámetros de buenas prácticas, lineamientos y principios de buen código.
 
 
 d.
-A y B son correctas
+Apoyar el desarrollo de la disciplina de ingeniería dentro de ADL, a través de la mentoría a colegas de menor seniority, la participación en procesos de selección, y la participación activa en guilds y comunidades de práctica.
 
+
+e.
+Hacer entrevista con los usuarios con el fin de entender cuáles son las necesidades de usabilidad que tienen para la aplicación.
 
 Pregunta 5
 Sin responder aún
-Se puntúa como 0 sobre 1,00
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-¿Cómo garantizamos que no se genere deuda técnica en la cobertura de pruebas automatizadas en la capa de integración (Pruebas de Web Services)?
+¿Cuál afirmación es falsa acerca de las comunidades de práctica?
 
 Pregunta 5Seleccione una:
 
 a.
-Realizando monitoreo ocasional de los indicadores de automatización
+Se pueden considerar hijas de los capítulos de ingeniería.
 
 
 b.
-Solicitando apoyo al área de liderazgo
-
+Tiene un enfoque más práctico, al enfocarse en arquetipos y pruebas de concepto que permitan iniciar y aplicar más fácilmente el lenguaje dentro de ADL.
 
 c.
-Fijando como acuerdo de equipo que ninguna historia de usuario puede ser finalizada, sin que su escenario de prueba API haya sido automatizado cómo Definition of Done
+Se pueden considerar hijas de los guilds de ingeniería.
 
 
 d.
-Exigiendo cumplimiento a los roles de QA, en caso de presentarse deuda técnica deben trabajar horas extra para disminuir la deuda
+El objetivo es profundizar sobre los lenguajes más importantes del laboratorio: Java, Node.JS (JS/TS), y Goland.
 
 
 Pregunta 6
 Sin responder aún
-Se puntúa como 0 sobre 1,00
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-¿Cómo se pueden ver beneficiados los procesos de QA ajustando el Definition of Ready?
+Son espacios claves dentro de ADL, claves para la sinergia y aprovechamiento de experiencias obtenidas en cada equipo.
 
 Pregunta 6Seleccione una:
 
 a.
-Se definen acuerdos promulgando la calidad del producto, de igual forma se pueden implementar lineamientos como “Nivel de Importancia de la funcionalidad” facilitando la criticidad en la automatización de pruebas
+Guilds, Comunidades de Práctica y Sunsets.
 
 
 b.
-Se establece el mínimo necesario de insumos de una historia para poder iniciar a desarrollarla
+Chapters, Guilds, y Comunidades de Práctica.
 
 
 c.
-Garantizando que los procesos de QA son compromisos de todo el equipo
+Chapters, daily meetings, y ceremonias de refinamiento.
 
 
 d.
-Ninguna de las anteriores
-
-
-Pregunta 7
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-El QA Automation Engineer es el encargado de:
-
-Pregunta 7Seleccione una:
-
-a.
-Diseñar e implementar el framework de automatización de pruebas
-
-
-b.
-Automatizar las Pruebas de API e interfaz de Usuario E2E
-
-
-c.
-Liderar los procesos de QA en el proyecto asignado, diseñando los frameworks de automatización y estrategias de aseguramiento de calidad, en los cuales hace partícipes a todos los integrantes de la célula de trabajo
-
-
-d.
-A y B son correctas
-
-
-Pregunta 8
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Qué rol se encarga de “Gestión de incidencias y monitoreo continuo de las métricas de calidad"?
-
-Pregunta 8Seleccione una:
-
-a.
-Desarrollador Backend
-
-
-b.
-Desarrollador Frontend
-
-
-c.
-QA Automation Engineer
-
-
-d.
-QA Analyst
-
-
-e.
-Todos los anteriores
-
-
-f.
-Todos los miembros del equipo
-
-
-Pregunta 9
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-En caso de necesitar acceso a algún insumo y/o documentación del área de QA puedo apoyarme en:
-
-Pregunta 9Seleccione una:
-
-a.
-Arquitecto
-
-
-b.
-Devops
-
-
-c.
-Roles de QA asignados al proyecto, Chapter de QA, Líder de QA
-
-d.
-Todos los anteriores
-
-Pregunta 10
-Sin responder aún
-Se puntúa como 0 sobre 1,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Cómo evitamos que se generen cuellos de botella en los procesos de aseguramiento de calidad?
-
-Pregunta 10Seleccione una:
-
-a.
-Pensando 100% agile y evaluar aspectos de mejora en una retrospectiva
-
-
-b.
-Reduciendo el volumen de historias de usuario a desarrollar, de esa forma se garantiza que la capacidad de los roles de QA no se va a ver desbordada
-
-
-c.
-Involucrado más roles de QA a la operación, esto afecta el presupuesto del proyecto pero se tendría capacidad de respuesta para cuando se entreguen historias de usuario de forma tardía que requieran certificación urgente
-
-
-d.
-Pensando 100% agile y promulgando el trabajo en equipo, recordando siempre que los procesos de QA son compromiso de todo el equipo, buscando que todos los roles de la célula tengan claridad de cómo aportar a las actividades de aseguramiento de calidad
+Chapters y Guilds.
