@@ -1,203 +1,239 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál es el tipo de clasificación que actualmente tiene ADL y Ecosistemas?
-Pregunta 1Respuesta
+Los proceso de aseguramiento de calidad son responsabilidad de:
+
+Pregunta 1Seleccione una:
 
 a.
-Confidencia, interior y exterior.
+QA Automation y QA Analyst
+
 
 b.
-Confidencial, interna, restringida y pública.
+Equipo de Desarrollo y Arquitecto
 
 c.
-Interna y externa.
+PO, Scrum Master y roles de Diseño
+
+
+d.
+Todos los roles que forman parte del equipo de trabajo
 
 
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-Si necesito enviar información urgente a un cliente y tengo inconvenientes con mi usuario,  ¿la envío protegida desde mi correo personal?
-Pregunta 2Respuesta
-Verdadero
-Falso
-Pregunta 3
-Sin responder aún
-Se puntúa como 0 sobre 0,83
-Marcar pregunta
-Enunciado de la pregunta
-Si necesito hacer una labor de trabajo pero quiero usar una herramienta que tengo en mi computador personal, ¿debo enviar la información de la compañía que necesito a mi correo personal  de manera cifrada?
-Pregunta 3Respuesta
-Verdadero
-Falso
-Pregunta 4
-Sin responder aún
-Se puntúa como 0 sobre 0,83
-Marcar pregunta
-Enunciado de la pregunta
-Si se requiere intercambiar información con un cliente  correspondiente a un servicio de una campaña publicitaria, se puede hacer por el siguiente medio:
+En el proceso de release note se considera:
 
-Pregunta 4Respuesta
+Pregunta 2Seleccione una:
 
 a.
-Correo electrónico.
+Como ítem obligatorio las pruebas de regresión las cuales deben ser en su mayoría pruebas automatizadas pero pueden soportarse en ejecuciones de pruebas manuales
+
 
 b.
-Sharepoint para compartir información con externos.
+Como ítem obligatorio las pruebas de regresión automatizadas
+
 
 c.
-One Drive personal.
+Como ítem opcional las pruebas de regresión las cuales deben ser en su mayoría pruebas automatizadas pero pueden soportarse en ejecuciones de pruebas manuales
+
 
 d.
-A y B son correctas.
+Como ítem opcional la ejecución de pruebas de regresión
+
+
+Pregunta 3
+Sin responder aún
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El rango de operación óptimo del indicador Efectividad de QA es:
+
+Pregunta 3Seleccione una:
+
+a.
+Las incidencias reportadas en ambientes pre productivos debe ser menor al 10%
+
+
+b.
+Las incidencias reportadas en ambientes productivos deben ser menor al 10% comparado con los otros ambientes
+
+
+c.
+Las incidencias reportadas en los ambientes de QA deben ser al menos del 80%
+
+
+d.
+Las incidencias reportadas en ambientes productivos deben ser menor o iguales al 10% comparado con los otros ambientes
+
+Pregunta 4
+Sin responder aún
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El uso de Gherkin es obligatorio en ADL, por lo tanto:
+
+Pregunta 4Seleccione una:
+
+a.
+Todos los scripts de Prueba manuales deben estar redactados en Gherkin
+
+
+b.
+Todos los scripts de Prueba Automatizados deben estar redactados en Gherkin
+
+
+c.
+Todas las historias de usuario deben estar redactadas en Gherkin
+
+
+d.
+Todas las historias de usuario, scripts de prueba sean manuales o automatizados deben estar escritos en Gherkin
+
 
 Pregunta 5
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál es el procedimiento correcto que debe seguirse, cuando un tercero solicita el envío de información por correo electrónico?
+Para las métricas de cobertura de automatización de pruebas:
 
-Pregunta 5Respuesta
+Pregunta 5Seleccione una:
 
 a.
-Enviar el correo por cualquier medio porque prima el negocio.
+Solo tienen relevancia los escenarios de pruebas E2E
+
 
 b.
-Validar si existe una relación contractual vigente, identificar el tipo de información y consultar los canales autorizados por la compañía.
+Es obligatorio alcanzar una cobertura de automatización del 90% para los escenarios de prueba E2E y API
+
 
 c.
-Comunicar a tu jefe directo.
+Se deben generar mediante GitHub y no por TestRail
 
 d.
-Ninguna de las anteriores.
+Solo tienen relevancia los escenarios de prueba API
+
 
 Pregunta 6
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cada cuánto se debe evaluar el riesgo de los activos?
+¿Cuál es la metodología de desarrollo que se usa en los equipos ágiles de ADL?
 
-Pregunta 6Respuesta
+Pregunta 6Seleccione una:
 
 a.
-Cada año.
+SCRUM
+
 
 b.
-Cada dos meses.
+TDD (Desarrollo guiado por pruebas)
 
 c.
-Al menos una vez al año o cuando se presente un cambio.
+BDD (Desarrollo guiado por comportamientos)
+
 
 d.
-Ninguna de las anteriores.
+Ninguna de las anteriores
 
 Pregunta 7
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Quién debe evaluar el riesgos de los activos?
+Antes de iniciar cualquier actividad de desarrollo en mi equipo es de suma importancia:
 
-Pregunta 7Respuesta
+Pregunta 7Seleccione una:
 
 a.
-Cada área responsable y debe contar con la aprobación del RES.
+Conocer la arquitectura de línea base de mi producto
+
 
 b.
-Los colaboradores.
+Conocer al detalle el plan de pruebas de mi Producto y si este no existe, garantizar que sea creado y compartido con todos los roles del equipo
+
 
 c.
-Los colaboradores y terceros.
+Conocer los estándares de desarrollo de mi producto
+
 
 d.
-Ninguna de las anteriores.
+Garantizar la existencia del Plan de Pruebas, el cual es implementado por los roles de QA del equipo
+
 
 Pregunta 8
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Qué logra una compañía cuando tiene definida y documentada sus normativas aplicables, tanto contractuales como del negocio de cara a sus clientes?
+De las siguientes, son métricas de QA definidas por el ADL:
 
-Pregunta 8Respuesta
+Pregunta 8Seleccione una:
 
 a.
-Logra cumplimiento legal.
+% Solución de incidencias
 
 b.
-Logra confianza y mejora la experiencia del cliente.
+% Incidencias reportadas
+
 
 c.
-Ofrece ventaja competitiva.
+Efectividad de QA
+
 
 d.
-Todas las anteriores.
+A y C son correctas 
+
 
 Pregunta 9
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Qué deben incluir los contratos realizados después de la entrada en vigor del Sistema de Gestión de Seguridad de la Información (SGSI)?
+¿Qué tipo de práctica de calidad es implementada en ADL?
 
-Pregunta 9Respuesta
+Pregunta 9Seleccione una:
 
 a.
-Deberes y derechos de las partes.
+Control de Calidad (QA)
 
 b.
-Clausulas legales.
+Aseguramiento de Calidad (QA)
 
 c.
-SLA y clausulas de Ciberseguridad.
+Inspección y Control de Calidad (IQC)
+
 
 d.
-Requerimientos contractuales.
+Aseguramiento y Control de Calidad (QA&QC)
 
 Pregunta 10
 Sin responder aún
-Se puntúa como 0 sobre 0,83
+Se puntúa como 0 sobre 1,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Después de la implementación del SGSI en ADL y los Ecosistemas, no es necesario que los contratos cuenten con SLAs definidos?
+Si por algún motivo y/o razón en mi equipo de trabajo hay ausencia del rol de QA Automation y/o QA Analyst, las actividades de QA de mi proyecto...
 
-Pregunta 10Respuesta
-Verdadero
-Falso
-Pregunta 11
-Sin responder aún
-Se puntúa como 0 sobre 0,83
-Marcar pregunta
-Enunciado de la pregunta
-¿Cada cuánto tiempo se realiza el curso de Reinducción de Datos Personales?
-
-Pregunta 11Respuesta
+Pregunta 10Seleccione una:
 
 a.
-No se realiza.
+No deberían verse afectadas puesto que los procedimientos de QA son responsabilidad del equipo
+
 
 b.
-Trimestral.
+Deberían continuar soportadas en los roles del equipo, teniendo en cuenta que los procesos de QA son un compromiso y responsabilidad de todos los integrantes del equipo, sin embargo es importante aclarar que la ausencia del rol afecta la velocidad del equipo de desarrollo
+
 
 c.
-Semestral.
+Deberían detenerse y posteriormente informar a las áreas de liderazgo
+
 
 d.
-Anual.
-
-Pregunta 12
-Sin responder aún
-Se puntúa como 0 sobre 0,83
-Marcar pregunta
-Enunciado de la pregunta
-¿Existe una política de tratamiento de datos tanto para ADL como para cada uno de los ecosistemas?
-
-Pregunta 12Respuesta
-Verdadero
-Falso
+Deben detenerse hasta que se involucre el rol de QA Analyst o QA Automation asignado para tal labor
