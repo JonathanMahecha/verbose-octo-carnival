@@ -1,84 +1,86 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 1,666
+Se puntúa como 0 sobre 1,25
 Marcar pregunta
 Enunciado de la pregunta
-APN significa AWS Partner Network. ¿Cuál learning path que debe ser completado a continuación de este curso de onboarding en APN, por parte de cada desarrollador?
+Cada pipeline maneja 4 estados: Fallo, Éxito, Indeterminado, y Waiting (en espera).
 
 Pregunta 1Seleccione una:
-
-a.
-AWS Fundamentals.
-
-b.
-AWS Cloud Practitioner Essentials.
-
-c.
-AWS Cloud Developer.
-
-d.
-AWS Cloud Professional.
-
+Verdadero
+Falso
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 1,666
+Se puntúa como 0 sobre 1,25
 Marcar pregunta
 Enunciado de la pregunta
-¿El stack ID es un identificador único para las entidades a nivel de los recursos de tecnología?
+El historial de ejecuciones de pipelines es de 15 días o hasta 20 ejecuciones.
 
 Pregunta 2Seleccione una:
 Verdadero
 Falso
 Pregunta 3
 Sin responder aún
-Se puntúa como 0 sobre 1,666
+Se puntúa como 0 sobre 1,25
 Marcar pregunta
 Enunciado de la pregunta
-¿El Layer ID es un identificador único para el tipo de producto, que se utiliza a nivel de los recursos de tecnología en ADL?
+Se tiene un Jenkins por cada stack (entidad), y son fácilmente identificables por su color.
 
 Pregunta 3Seleccione una:
 Verdadero
 Falso
 Pregunta 4
 Sin responder aún
-Se puntúa como 0 sobre 1,666
+Se puntúa como 0 sobre 1,25
 Marcar pregunta
 Enunciado de la pregunta
-La combinación Stack ID - Layer ID, permite identificar de manera única los recursos de una célula en ADL.
+Hay dos URLs distintas para acceder los pipelines de un stack: una para ambientes bajos (dev, stg) y otra para prod.
 
 Pregunta 4Seleccione una:
 Verdadero
 Falso
+Actividad previa
+Ir a...
+
 Pregunta 5
 Sin responder aún
-Se puntúa como 0 sobre 1,666
+Se puntúa como 0 sobre 1,25
 Marcar pregunta
 Enunciado de la pregunta
-¿Dentro de los recursos de cada equipo, se pueden identificar tres ambientes: dev, stg y prod, los cuáles se mapean a distintas cuentas de AWS?
+Los workers de Jenkins se ejecutan sobre máquinas virtuales de AWS, y utiliza una base de datos para persistir toda la configuración.
 
 Pregunta 5Seleccione una:
 Verdadero
 Falso
 Pregunta 6
 Sin responder aún
-Se puntúa como 0 sobre 1,666
+Se puntúa como 0 sobre 1,25
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál de las siguientes herramientas están estandarizadas dentro del stack de ADL?
+Las credenciales para acceder a Jenkins, son las mismas que para acceder a AWS.
 
 Pregunta 6Seleccione una:
+Verdadero
+Falso
+Pregunta 7
+Sin responder aún
+Se puntúa como 0 sobre 1,25
+Marcar pregunta
+Enunciado de la pregunta
+Los pipelines de Jenkins corren sobre Spot Instances, es decir, máquinas que se adquieren por medio de subastas.
 
-a.
-Bitbucket, CircleCI, GCP, Jira.
+Pregunta 7Seleccione una:
+Verdadero
+Falso
+Pregunta 8
+Sin responder aún
+Se puntúa como 0 sobre 1,25
+Marcar pregunta
+Enunciado de la pregunta
+Todas las ejecuciones de jenkins se notifican a un canal de slack, por equipo. El canal se llama #cicd-{stack-id}-{layer-id}
 
-b.
-Github, Jenkins, Azure, Monday.
-
-c.
-Github, Jenkins, AWS, Jira.
-
-d.
-GitLab, Bamboo, AWS, Jira.
-
+Pregunta 8Seleccione una:
+Verdadero
+Falso
 Actividad previa
-Ir a...
+
+
