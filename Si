@@ -1,121 +1,77 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 1,67
+Se puntúa como 0 sobre 1,43
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál es el bot encargado de encontrar problemas de seguridad en las dependencias?
+¿Cuál de los siguientes roles de Hefesto NO puede acceder la cuenta prod de AWS?
 
 Pregunta 1Seleccione una:
 
 a.
-Crawler.
+ROLE_ARCHITECT
 
 
 b.
-Deletebot.
+ROLE_SUPPORT
+
 
 c.
-Dependabot.
+ROLE_FULLSTACK
+
 
 d.
-Stale.
-
-
-e.
-Work in Progress.
+ROLE_TECH_LEADER
 
 
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 1,67
+Se puntúa como 0 sobre 1,43
 Marcar pregunta
 Enunciado de la pregunta
-El bot encargado de gestionar el ciclo de vida de los Pull Requests es:
+Para hacer cambios al repositorio de Hefesto se requiere revisión de código cruzada del equipo devops, solicitud que se debe gestionar a través del canal #devops-faqs de slack.
 
 Pregunta 2Seleccione una:
-
-a.
-Deletebot.
-
-b.
-Work in Progress.
-
-c.
-Stale.
-
-d.
-Crawler.
-
-
-e.
-Dependabot.
-
-
-Pregunta 3
-Sin responder aún
-Se puntúa como 0 sobre 1,67
-Marcar pregunta
-Enunciado de la pregunta
-Todos los bots son configurables.
-
-Pregunta 3Seleccione una:
 Verdadero
 Falso
-Pregunta 4
+Pregunta 3
 Sin responder aún
-Se puntúa como 0 sobre 1,67
+Se puntúa como 0 sobre 1,43
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál de los siguientes NO es un bots registrado en ADL para github?
+¿Cuál de las siguientes recursos NO se pueden gestionar a través de Hefesto?
+Pregunta 3Seleccione una:
+
+a.
+Crear bases de datos, Apigateways y otros recursos en AWS.
+
+b.
+Crear repositorios en github con sus respectivos pipelines de ejecución.
+
+
+c.
+Agregar o remover miembros al equipo, y gestionar el rol con el que acceden a las distintas herramientas.
+
+d.
+Acceso a las cuentas de AWS del producto.
+
+
+Pregunta 4
+Sin responder aún
+Se puntúa como 0 sobre 1,43
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es el estándar de nombrado de los repositorios de tipo utilitario que crea Hefesto?
 
 Pregunta 4Seleccione una:
 
 a.
-Stals.
-
-
-b.
-Dependabot.
-
-c.
-Work in Progress.
-
-d.
-Crawler.
-
-Pregunta 5
-Sin responder aún
-Se puntúa como 0 sobre 1,67
-Marcar pregunta
-Enunciado de la pregunta
-El bot encargado de bloquear la opción de merge es:
-
-Pregunta 5Seleccione una:
-
-a.
-Work in Progress.
+devops-{stack-ID}-{layer-ID}-{suffix}
 
 b.
-Deletebot.
+{layer-ID}-{stack-ID}-devops-{suffix}
 
 c.
-Crawler.
+devops-{layer-ID}-{stack-ID}-{suffix}
 
 d.
-Stale.
-
-
-e.
-Dependabot.
-
-Pregunta 6
-Sin responder aún
-Se puntúa como 0 sobre 1,67
-Marcar pregunta
-Enunciado de la pregunta
-El propósito de los bots es ayudar a gestionar los repositorios de github.
-
-
-Pregunta 6Seleccione una:
-Verdadero
-Falso
+{stack-ID}-{layer-ID}-devops-{suffix}
