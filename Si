@@ -1,44 +1,239 @@
-Genera un reporte de ejecución de pruebas para la HU "Limitar longitud, tipo y formato de datos capturados en CP" (CA1 a CA41), listo para adjuntar en Jira como evidencia.
+Pregunta 1
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál afirmación es falsa acerca del estándar de commits de ADL?
 
-REGLAS
-- Reporta solo lo que realmente ejecutaste en esta sesión. Si un CA no se ejecutó, márcalo "No ejecutado" y di por qué. No supongas resultados.
-- Para cada caso incluye el comando EXACTO que usaste, copiable y re-ejecutable (curl, npx playwright test ..., aws dynamodb ..., etc.).
-- Enmascara tokens, cookies, OTP y datos personales: Authorization: Bearer ***, correo p***@dominio.com, documento 10******01.
-- Usa los valores reales de request y response, no ejemplos.
+Pregunta 1Seleccione una:
 
-ESTRUCTURA
+a.
+Se soportan Smart Commits, los cuáles permiten hacer transiciones automáticas a los tickets de Jira.
 
-1. Encabezado
-   - Ambiente y URL base, fecha y hora de ejecución (America/Bogota), versión o commit probado, navegador y versión, herramientas usadas.
-   - Resumen: total de casos, Pasó / Falló / Bloqueado / No ejecutado.
+b.
+Los mensajes en los commits varían en función de los acuerdos de equipo de cada célula.
 
-2. Tabla resumen, una fila por CA:
-   | CA | Título corto | Tipo (FE/BE/BD) | Estado | Defecto asociado |
+c.
+Debe contener al menos <EMOJI> <JIRA KEY> : <DESCRIPCIÓN>.
 
-3. Detalle por CA, con esta plantilla:
-   ### CA<n> — <título>
-   - Tipo: FE / BE / BD
-   - Precondiciones y datos de prueba
-   - Pasos
-   - Comando ejecutado:
-```bash
-     <comando exacto>
-```
-   - Request (método, endpoint, headers enmascarados, body)
-   - Response (HTTP status, responseCode, body relevante)
-   - Verificación en BD (si aplica): comando `aws dynamodb get-item` o `query` usado y el resultado antes/después
-   - Resultado esperado (texto del CA)
-   - Resultado obtenido
-   - Estado: Pasó / Falló / Bloqueado / No ejecutado
-   - Evidencia: ruta del screenshot, video o trace de Playwright (ej. test-results/ca06/trace.zip)
+d.
+El uso de emojis facilita tipificar los commits por la naturaleza de los cambios, lo que facilita la legibilidad del historial.
 
-4. Defectos encontrados, uno por bloque:
-   - Título, CA afectado, severidad, pasos para reproducir, esperado vs obtenido, evidencia.
+e.
+Se compone de tres partes: una obligatoria y dos opcionales.
 
-5. Pendientes y bloqueos: qué falta, por qué y qué se necesita para cerrarlo.
+Pregunta 2
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Los revisores de cambios, se convierten en co-autores del código al momento de aprobar, por lo tanto comparten la responsabilidad con el autor, por el código que se mezcla?
 
-SALIDAS
-- reporte-evidencias.md con todo lo anterior.
-- resumen.csv con columnas: CA, Titulo, Tipo, Estado, Defecto, Evidencia.
-- Carpeta evidencias/ con un subdirectorio por CA (evidencias/CA06/...) con screenshots, traces y los JSON de request y response.
-- Al final, el comando para regenerar el reporte de Playwright: npx playwright show-report
+Pregunta 2Seleccione una:
+Verdadero
+Falso
+Pregunta 3
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes situaciones en el código NO constituye una violación a la política de desarrollo seguro de ADL ?
+
+Pregunta 3Seleccione una:
+
+a.
+El desarrollador escribe los valores de las credenciales para autenticarse contra un servidor externo en el mismo código fuente.
+
+b.
+El desarrollador no está generando javadocs para sus métodos.
+
+c.
+Los campos de entrada de un formulario no están siendo validados antes de procesarlos.
+
+d.
+El desarrollador está usando un algoritmo propio para cifrar data sensible.
+
+e.
+Se encuentra que el desarrollador está usando datos de clientes reales como insumos para sus pruebas unitarias.
+
+Pregunta 4
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Dentro del aspecto de código seguro, todos los desarrolladores de ADL debería leer y estar familiarizados con la política de desarrollo seguro?
+
+Pregunta 4Seleccione una:
+Verdadero
+Falso
+Pregunta 5
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+En temas de estilo, cualquier cuestión de estilos en la revisión de código que no se encuentre en la guía de estilos, se debe aceptar el estilo del autor.
+
+
+Pregunta 5Seleccione una:
+Verdadero
+Falso
+
+Pregunta 6
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+En general, si un Pull Request introduce nueva complejidad al código base, debe limpiarse antes de mezclarse, a no ser que sea una emergencia.
+
+Pregunta 6Seleccione una:
+Verdadero
+Falso
+Pregunta 7
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+El uso del prefijo Nit (del inglés nitpick - “encontrarle tres pies al gato”) en los comentarios, se puede utilizar para hacerle saber al autor, que el comentario puede ser ignorado si el autor de cambios así lo decide, ya que se trata de una preferencia personal del revisor ya que el cambio no infringe ninguna buena práctica de ingeniería.
+
+Pregunta 7Seleccione una:
+Verdadero
+Falso
+Pregunta 8
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de los siguientes no es un beneficio de los PRs de pequeño tamaño?
+
+Pregunta 8Seleccione una:
+
+a.
+Son más fáciles de revertir.
+
+
+b.
+Se revisan más a fondo.
+
+
+c.
+Son más fáciles de olvidar.
+
+
+d.
+Son más fáciles de mezcla.
+
+e.
+Se revisan más rápido.
+
+Pregunta 9
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuáles la secuencia de pasos correcta para resolver conflictos durante el proceso de revisión de código?
+
+Pregunta 9Seleccione una:
+
+a.
+1) Intentar alcanzar consenso con base en la guía de revisión de código; 2) Intentar comunicación cara a cara o por video llamada en vez de quedarse en comentarios del PR; 3) Abrir el espacio para discutirlo a nivel de equipo, incluyendo al arquitecto; 4) Escalar al arquitecto master si el PR no se ha podido resolver a nivel de equipo después de dos días.
+
+b.
+1) Abrir el espacio para discutirlo a nivel de equipo, incluyendo al arquitecto; 2) Intentar comunicación cara a cara o por video llamada en vez de quedarse en comentarios del PR; 3) Escalar al arquitecto master si el PR no se ha podido resolver a nivel de equipo después de dos días; 4) Intentar alcanzar consenso con base en la guía de estilos.
+
+
+c.
+1) Escalar a arquitecto; 2) Escalar al arquitecto master si el PR no se ha podido resolver a nivel de equipo después de dos días.
+
+d.
+1) Evitar discutir cara a cara por fuera del hilo del PR; 2) Abrir el espacio para discutirlo a nivel de equipo, incluyendo al arquitecto; 3) Abrir el espacio para discutirlo con desarrolladores de otros equipos; 4) Abrir el espacio para discutirlo con todos los desarrolladores de ADL.
+
+Pregunta 10
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Los revisores de cambios, no deberían favorecer la aprobación de cambios si el código no es perfecto, aunque la aprobación de dichos cambios pudieran dejar la salud global del código base en un mejor estado al estado actual?
+
+Pregunta 10Seleccione una:
+Verdadero
+Falso
+
+Pregunta 11
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de los siguientes aspectos no se debe contemplar durante una buena revisión de código?
+
+Pregunta 11Seleccione una:
+
+a.
+Que el código no abra la puerta a vulnerabilidades.
+
+
+b.
+Que el código esté bien diseñado.
+
+c.
+Que el código tenga las pruebas pertinentes y necesarias para garantizar su funcionalidad.
+
+
+d.
+Que el código esté escrito y se vea como si el mismo revisor de código lo hubiera hecho.
+
+e.
+Que el código sea tan sencillo como sea posible.
+
+Pregunta 12
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes son características de un buen comentario en una revisión de código?
+
+Pregunta 12Seleccione una:
+
+a.
+Cortesía.
+
+
+b.
+Ser amable.
+
+c.
+Dar solución usted mismo al código problemático si el autor no entiende cómo solucionarlo.
+
+
+d.
+Explicar por qué el fragmento de código debe ser mejorado.
+
+Pregunta 13
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+El proceso de revisión de código no debe ser usado para enseñar nuevas cosas a los desarrolladores ni para felicitarlos por fragmentos de código excepcionalmente buenos.
+
+Pregunta 13Seleccione una:
+Verdadero
+Falso
+Pregunta 14
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+No existe tal cosa como código perfecto. Simplemente, siempre el código puede ser mejor.
+
+Pregunta 14Seleccione una:
+Verdadero
+Falso
+Pregunta 15
+Sin responder aún
+Se puntúa como 0 sobre 0,67
+Marcar pregunta
+Enunciado de la pregunta
+¿En general, es mejor contar con revisores que tengan contexto del código que se está escribiendo?
+
+Pregunta 15Seleccione una:
+Verdadero
+Falso
