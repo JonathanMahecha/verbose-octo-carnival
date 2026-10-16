@@ -1,239 +1,84 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 0,67
+Se puntúa como 0 sobre 1,666
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál afirmación es falsa acerca del estándar de commits de ADL?
+APN significa AWS Partner Network. ¿Cuál learning path que debe ser completado a continuación de este curso de onboarding en APN, por parte de cada desarrollador?
 
 Pregunta 1Seleccione una:
 
 a.
-Se soportan Smart Commits, los cuáles permiten hacer transiciones automáticas a los tickets de Jira.
+AWS Fundamentals.
 
 b.
-Los mensajes en los commits varían en función de los acuerdos de equipo de cada célula.
+AWS Cloud Practitioner Essentials.
 
 c.
-Debe contener al menos <EMOJI> <JIRA KEY> : <DESCRIPCIÓN>.
+AWS Cloud Developer.
 
 d.
-El uso de emojis facilita tipificar los commits por la naturaleza de los cambios, lo que facilita la legibilidad del historial.
-
-e.
-Se compone de tres partes: una obligatoria y dos opcionales.
+AWS Cloud Professional.
 
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 0,67
+Se puntúa como 0 sobre 1,666
 Marcar pregunta
 Enunciado de la pregunta
-¿Los revisores de cambios, se convierten en co-autores del código al momento de aprobar, por lo tanto comparten la responsabilidad con el autor, por el código que se mezcla?
+¿El stack ID es un identificador único para las entidades a nivel de los recursos de tecnología?
 
 Pregunta 2Seleccione una:
 Verdadero
 Falso
 Pregunta 3
 Sin responder aún
-Se puntúa como 0 sobre 0,67
+Se puntúa como 0 sobre 1,666
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál de las siguientes situaciones en el código NO constituye una violación a la política de desarrollo seguro de ADL ?
+¿El Layer ID es un identificador único para el tipo de producto, que se utiliza a nivel de los recursos de tecnología en ADL?
 
 Pregunta 3Seleccione una:
-
-a.
-El desarrollador escribe los valores de las credenciales para autenticarse contra un servidor externo en el mismo código fuente.
-
-b.
-El desarrollador no está generando javadocs para sus métodos.
-
-c.
-Los campos de entrada de un formulario no están siendo validados antes de procesarlos.
-
-d.
-El desarrollador está usando un algoritmo propio para cifrar data sensible.
-
-e.
-Se encuentra que el desarrollador está usando datos de clientes reales como insumos para sus pruebas unitarias.
-
+Verdadero
+Falso
 Pregunta 4
 Sin responder aún
-Se puntúa como 0 sobre 0,67
+Se puntúa como 0 sobre 1,666
 Marcar pregunta
 Enunciado de la pregunta
-¿Dentro del aspecto de código seguro, todos los desarrolladores de ADL debería leer y estar familiarizados con la política de desarrollo seguro?
+La combinación Stack ID - Layer ID, permite identificar de manera única los recursos de una célula en ADL.
 
 Pregunta 4Seleccione una:
 Verdadero
 Falso
 Pregunta 5
 Sin responder aún
-Se puntúa como 0 sobre 0,67
+Se puntúa como 0 sobre 1,666
 Marcar pregunta
 Enunciado de la pregunta
-En temas de estilo, cualquier cuestión de estilos en la revisión de código que no se encuentre en la guía de estilos, se debe aceptar el estilo del autor.
-
+¿Dentro de los recursos de cada equipo, se pueden identificar tres ambientes: dev, stg y prod, los cuáles se mapean a distintas cuentas de AWS?
 
 Pregunta 5Seleccione una:
 Verdadero
 Falso
-
 Pregunta 6
 Sin responder aún
-Se puntúa como 0 sobre 0,67
+Se puntúa como 0 sobre 1,666
 Marcar pregunta
 Enunciado de la pregunta
-En general, si un Pull Request introduce nueva complejidad al código base, debe limpiarse antes de mezclarse, a no ser que sea una emergencia.
+¿Cuál de las siguientes herramientas están estandarizadas dentro del stack de ADL?
 
 Pregunta 6Seleccione una:
-Verdadero
-Falso
-Pregunta 7
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-El uso del prefijo Nit (del inglés nitpick - “encontrarle tres pies al gato”) en los comentarios, se puede utilizar para hacerle saber al autor, que el comentario puede ser ignorado si el autor de cambios así lo decide, ya que se trata de una preferencia personal del revisor ya que el cambio no infringe ninguna buena práctica de ingeniería.
-
-Pregunta 7Seleccione una:
-Verdadero
-Falso
-Pregunta 8
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de los siguientes no es un beneficio de los PRs de pequeño tamaño?
-
-Pregunta 8Seleccione una:
 
 a.
-Son más fáciles de revertir.
-
-
-b.
-Se revisan más a fondo.
-
-
-c.
-Son más fáciles de olvidar.
-
-
-d.
-Son más fáciles de mezcla.
-
-e.
-Se revisan más rápido.
-
-Pregunta 9
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuáles la secuencia de pasos correcta para resolver conflictos durante el proceso de revisión de código?
-
-Pregunta 9Seleccione una:
-
-a.
-1) Intentar alcanzar consenso con base en la guía de revisión de código; 2) Intentar comunicación cara a cara o por video llamada en vez de quedarse en comentarios del PR; 3) Abrir el espacio para discutirlo a nivel de equipo, incluyendo al arquitecto; 4) Escalar al arquitecto master si el PR no se ha podido resolver a nivel de equipo después de dos días.
+Bitbucket, CircleCI, GCP, Jira.
 
 b.
-1) Abrir el espacio para discutirlo a nivel de equipo, incluyendo al arquitecto; 2) Intentar comunicación cara a cara o por video llamada en vez de quedarse en comentarios del PR; 3) Escalar al arquitecto master si el PR no se ha podido resolver a nivel de equipo después de dos días; 4) Intentar alcanzar consenso con base en la guía de estilos.
-
-
-c.
-1) Escalar a arquitecto; 2) Escalar al arquitecto master si el PR no se ha podido resolver a nivel de equipo después de dos días.
-
-d.
-1) Evitar discutir cara a cara por fuera del hilo del PR; 2) Abrir el espacio para discutirlo a nivel de equipo, incluyendo al arquitecto; 3) Abrir el espacio para discutirlo con desarrolladores de otros equipos; 4) Abrir el espacio para discutirlo con todos los desarrolladores de ADL.
-
-Pregunta 10
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-¿Los revisores de cambios, no deberían favorecer la aprobación de cambios si el código no es perfecto, aunque la aprobación de dichos cambios pudieran dejar la salud global del código base en un mejor estado al estado actual?
-
-Pregunta 10Seleccione una:
-Verdadero
-Falso
-
-Pregunta 11
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de los siguientes aspectos no se debe contemplar durante una buena revisión de código?
-
-Pregunta 11Seleccione una:
-
-a.
-Que el código no abra la puerta a vulnerabilidades.
-
-
-b.
-Que el código esté bien diseñado.
+Github, Jenkins, Azure, Monday.
 
 c.
-Que el código tenga las pruebas pertinentes y necesarias para garantizar su funcionalidad.
-
-
-d.
-Que el código esté escrito y se vea como si el mismo revisor de código lo hubiera hecho.
-
-e.
-Que el código sea tan sencillo como sea posible.
-
-Pregunta 12
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de las siguientes son características de un buen comentario en una revisión de código?
-
-Pregunta 12Seleccione una:
-
-a.
-Cortesía.
-
-
-b.
-Ser amable.
-
-c.
-Dar solución usted mismo al código problemático si el autor no entiende cómo solucionarlo.
-
+Github, Jenkins, AWS, Jira.
 
 d.
-Explicar por qué el fragmento de código debe ser mejorado.
+GitLab, Bamboo, AWS, Jira.
 
-Pregunta 13
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-El proceso de revisión de código no debe ser usado para enseñar nuevas cosas a los desarrolladores ni para felicitarlos por fragmentos de código excepcionalmente buenos.
-
-Pregunta 13Seleccione una:
-Verdadero
-Falso
-Pregunta 14
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-No existe tal cosa como código perfecto. Simplemente, siempre el código puede ser mejor.
-
-Pregunta 14Seleccione una:
-Verdadero
-Falso
-Pregunta 15
-Sin responder aún
-Se puntúa como 0 sobre 0,67
-Marcar pregunta
-Enunciado de la pregunta
-¿En general, es mejor contar con revisores que tengan contexto del código que se está escribiendo?
-
-Pregunta 15Seleccione una:
-Verdadero
-Falso
+Actividad previa
+Ir a...
