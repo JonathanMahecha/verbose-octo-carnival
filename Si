@@ -75,3 +75,61 @@ devops-{layer-ID}-{stack-ID}-{suffix}
 
 d.
 {stack-ID}-{layer-ID}-devops-{suffix}
+
+Pregunta 5
+Sin responder aún
+Se puntúa como 0 sobre 1,43
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es el estándar de nombrado de los repositorios de tipo lambda que crea Hefesto?
+
+Pregunta 5Seleccione una:
+
+a.
+backend-{stack-ID}-{layer-ID}-{suffix}-lambdas
+
+
+b.
+{layer-ID}-{stack-ID}-backend-{suffix}-lambdas
+
+c.
+backend-{layer-ID}-{stack-ID}-{suffix}-lambdas
+
+
+d.
+{stack-ID}-{layer-ID}-backend-{suffix}-lambdas
+
+
+Pregunta 6
+Sin responder aún
+Se puntúa como 0 sobre 1,43
+Marcar pregunta
+Enunciado de la pregunta
+¿Con qué ramas se debe trabajar en el repositorio de Hefesto (sin contar ramas de hotfix)?
+
+Pregunta 6Seleccione una:
+
+a.
+master, release branches y feature branches.
+
+b.
+Sólo master y feature branches.
+
+
+c.
+develop, feature branches, stage y master.
+
+d.
+develop, stage, prod y feature branches.
+
+
+Pregunta 7
+Sin responder aún
+Se puntúa como 0 sobre 1,43
+Marcar pregunta
+Enunciado de la pregunta
+Las creación de recursos en las cuentas de stage y prod de AWS no está permitida a través de la consola web.
+
+Pregunta 7Seleccione una:
+Verdadero
+Falso
