@@ -1,135 +1,110 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 1,43
+Se puntúa como 0 sobre 2,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál de los siguientes roles de Hefesto NO puede acceder la cuenta prod de AWS?
+¿Cuál de los siguientes NO es un beneficio de usar módulos en Terraform?
 
 Pregunta 1Seleccione una:
 
 a.
-ROLE_ARCHITECT
-
+Permite que los equipos puedan formatear el código más fácilmente.
 
 b.
-ROLE_SUPPORT
+Permite mantener y reutilizar configuraciones estándar para los recursos.
 
 
 c.
-ROLE_FULLSTACK
-
+Pueden ser versionados y compartidos a nivel de la organización, para que los demás equipos puedan aprovisionar recursos de una forma estándar.
 
 d.
-ROLE_TECH_LEADER
+Permite crear abstracciones lógica encima de un conjunto de recursos.
 
 
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 1,43
+Se puntúa como 0 sobre 2,00
 Marcar pregunta
 Enunciado de la pregunta
-Para hacer cambios al repositorio de Hefesto se requiere revisión de código cruzada del equipo devops, solicitud que se debe gestionar a través del canal #devops-faqs de slack.
+¿Cuál de los siguientes no es un paso del flujo de trabajo con el que funciona Terraform?
 
 Pregunta 2Seleccione una:
-Verdadero
-Falso
-Pregunta 3
-Sin responder aún
-Se puntúa como 0 sobre 1,43
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de las siguientes recursos NO se pueden gestionar a través de Hefesto?
-Pregunta 3Seleccione una:
 
 a.
-Crear bases de datos, Apigateways y otros recursos en AWS.
+Plan.
+
 
 b.
-Crear repositorios en github con sus respectivos pipelines de ejecución.
+Refactor.
 
 
 c.
-Agregar o remover miembros al equipo, y gestionar el rol con el que acceden a las distintas herramientas.
+Apply.
+
+
+Pregunta 3
+Sin responder aún
+Se puntúa como 0 sobre 2,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes definiciones se acerca más a la definición de un módulo Terraform?
+
+Pregunta 3Seleccione una:
+
+a.
+Es un tipo de recurso que proporciona Terraform para crear infraestructura.
+
+b.
+Es un contenedor estándar de múltiples recursos relacionados, que puede ser compartidos a través de un Private Module Registry.
+
+c.
+Es una herramienta de política como código que se utiliza para asegurar el cumplimiento de ciertos estándares a la hora de definir recursos de infra.
 
 d.
-Acceso a las cuentas de AWS del producto.
+Es un sinónimo de Provider, es decir, son plugins que permiten interactuar con proveedores cloud, como AWS, Azure y Google Cloud Platform.
 
 
 Pregunta 4
 Sin responder aún
-Se puntúa como 0 sobre 1,43
+Se puntúa como 0 sobre 2,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál es el estándar de nombrado de los repositorios de tipo utilitario que crea Hefesto?
+¿Cuál de las siguientes opciones NO hace parte del flujo de trabajo para operar con el repositorio de Infra como código de AWS?
 
 Pregunta 4Seleccione una:
 
 a.
-devops-{stack-ID}-{layer-ID}-{suffix}
+PR de stage a master para llevar los cambios de infra a la cuenta de prod de AWS.
+
 
 b.
-{layer-ID}-{stack-ID}-devops-{suffix}
+Los PRs de feature branch a develop requieren revisión cruzada con el equipo devops.
 
 c.
-devops-{layer-ID}-{stack-ID}-{suffix}
+Los PRs de develop a stage requieren revisión cruzada con el equipo devops.
 
 d.
-{stack-ID}-{layer-ID}-devops-{suffix}
+PR de feature branch a develop para llevar los cambios de infra a la cuenta de dev de AWS.
+
+
+e.
+Las ramas de feature se sacan de la rama develop.
+
+
+f.
+Los PRs de stage a master requieren revisión cruzada con el equipo devops.
+
+g.
+PR de develop a stage para llevar los cambios de infra a la cuenta de stg de AWS.
+
 
 Pregunta 5
 Sin responder aún
-Se puntúa como 0 sobre 1,43
+Se puntúa como 0 sobre 2,00
 Marcar pregunta
 Enunciado de la pregunta
-¿Cuál es el estándar de nombrado de los repositorios de tipo lambda que crea Hefesto?
+A partir del Caso práctico, se deduce que la buena práctica en ADL para definir recursos de AWS para los cuáles no se usan módulos, deben ir en archivos .tf independientes, en ves de usar el main.tf
 
 Pregunta 5Seleccione una:
-
-a.
-backend-{stack-ID}-{layer-ID}-{suffix}-lambdas
-
-
-b.
-{layer-ID}-{stack-ID}-backend-{suffix}-lambdas
-
-c.
-backend-{layer-ID}-{stack-ID}-{suffix}-lambdas
-
-
-d.
-{stack-ID}-{layer-ID}-backend-{suffix}-lambdas
-
-
-Pregunta 6
-Sin responder aún
-Se puntúa como 0 sobre 1,43
-Marcar pregunta
-Enunciado de la pregunta
-¿Con qué ramas se debe trabajar en el repositorio de Hefesto (sin contar ramas de hotfix)?
-
-Pregunta 6Seleccione una:
-
-a.
-master, release branches y feature branches.
-
-b.
-Sólo master y feature branches.
-
-
-c.
-develop, feature branches, stage y master.
-
-d.
-develop, stage, prod y feature branches.
-
-
-Pregunta 7
-Sin responder aún
-Se puntúa como 0 sobre 1,43
-Marcar pregunta
-Enunciado de la pregunta
-Las creación de recursos en las cuentas de stage y prod de AWS no está permitida a través de la consola web.
-
-Pregunta 7Seleccione una:
 Verdadero
 Falso
