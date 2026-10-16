@@ -1,86 +1,121 @@
 Pregunta 1
 Sin responder aún
-Se puntúa como 0 sobre 1,25
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-Cada pipeline maneja 4 estados: Fallo, Éxito, Indeterminado, y Waiting (en espera).
+¿Cuál es el bot encargado de encontrar problemas de seguridad en las dependencias?
 
 Pregunta 1Seleccione una:
-Verdadero
-Falso
+
+a.
+Crawler.
+
+
+b.
+Deletebot.
+
+c.
+Dependabot.
+
+d.
+Stale.
+
+
+e.
+Work in Progress.
+
+
 Pregunta 2
 Sin responder aún
-Se puntúa como 0 sobre 1,25
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-El historial de ejecuciones de pipelines es de 15 días o hasta 20 ejecuciones.
+El bot encargado de gestionar el ciclo de vida de los Pull Requests es:
 
 Pregunta 2Seleccione una:
-Verdadero
-Falso
+
+a.
+Deletebot.
+
+b.
+Work in Progress.
+
+c.
+Stale.
+
+d.
+Crawler.
+
+
+e.
+Dependabot.
+
+
 Pregunta 3
 Sin responder aún
-Se puntúa como 0 sobre 1,25
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-Se tiene un Jenkins por cada stack (entidad), y son fácilmente identificables por su color.
+Todos los bots son configurables.
 
 Pregunta 3Seleccione una:
 Verdadero
 Falso
 Pregunta 4
 Sin responder aún
-Se puntúa como 0 sobre 1,25
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-Hay dos URLs distintas para acceder los pipelines de un stack: una para ambientes bajos (dev, stg) y otra para prod.
+¿Cuál de los siguientes NO es un bots registrado en ADL para github?
 
 Pregunta 4Seleccione una:
-Verdadero
-Falso
-Actividad previa
-Ir a...
+
+a.
+Stals.
+
+
+b.
+Dependabot.
+
+c.
+Work in Progress.
+
+d.
+Crawler.
 
 Pregunta 5
 Sin responder aún
-Se puntúa como 0 sobre 1,25
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-Los workers de Jenkins se ejecutan sobre máquinas virtuales de AWS, y utiliza una base de datos para persistir toda la configuración.
+El bot encargado de bloquear la opción de merge es:
 
 Pregunta 5Seleccione una:
-Verdadero
-Falso
+
+a.
+Work in Progress.
+
+b.
+Deletebot.
+
+c.
+Crawler.
+
+d.
+Stale.
+
+
+e.
+Dependabot.
+
 Pregunta 6
 Sin responder aún
-Se puntúa como 0 sobre 1,25
+Se puntúa como 0 sobre 1,67
 Marcar pregunta
 Enunciado de la pregunta
-Las credenciales para acceder a Jenkins, son las mismas que para acceder a AWS.
+El propósito de los bots es ayudar a gestionar los repositorios de github.
+
 
 Pregunta 6Seleccione una:
 Verdadero
 Falso
-Pregunta 7
-Sin responder aún
-Se puntúa como 0 sobre 1,25
-Marcar pregunta
-Enunciado de la pregunta
-Los pipelines de Jenkins corren sobre Spot Instances, es decir, máquinas que se adquieren por medio de subastas.
-
-Pregunta 7Seleccione una:
-Verdadero
-Falso
-Pregunta 8
-Sin responder aún
-Se puntúa como 0 sobre 1,25
-Marcar pregunta
-Enunciado de la pregunta
-Todas las ejecuciones de jenkins se notifican a un canal de slack, por equipo. El canal se llama #cicd-{stack-id}-{layer-id}
-
-Pregunta 8Seleccione una:
-Verdadero
-Falso
-Actividad previa
-
-
