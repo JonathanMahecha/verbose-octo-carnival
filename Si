@@ -1,110 +1,11 @@
-Pregunta 1
-Sin responder aún
-Se puntúa como 0 sobre 2,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de los siguientes NO es un beneficio de usar módulos en Terraform?
+#	Institución	Título	Fecha de grado
+1	Corporación Universitaria Iberoamericana	Ingeniería de Software (en curso, 6.º semestre)	Sin grado aún (LinkedIn dice oct. 2026)
+2	SENA	Tecnólogo en Programación de Computadores	oct. 2024
+3	SENA	Tecnólogo en Análisis y Desarrollo de Software (ADSO)	oct. 2023
 
-Pregunta 1Seleccione una:
+Experiencias laborales: 3
 
-a.
-Permite que los equipos puedan formatear el código más fácilmente.
-
-b.
-Permite mantener y reutilizar configuraciones estándar para los recursos.
-
-
-c.
-Pueden ser versionados y compartidos a nivel de la organización, para que los demás equipos puedan aprovisionar recursos de una forma estándar.
-
-d.
-Permite crear abstracciones lógica encima de un conjunto de recursos.
-
-
-Pregunta 2
-Sin responder aún
-Se puntúa como 0 sobre 2,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de los siguientes no es un paso del flujo de trabajo con el que funciona Terraform?
-
-Pregunta 2Seleccione una:
-
-a.
-Plan.
-
-
-b.
-Refactor.
-
-
-c.
-Apply.
-
-
-Pregunta 3
-Sin responder aún
-Se puntúa como 0 sobre 2,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de las siguientes definiciones se acerca más a la definición de un módulo Terraform?
-
-Pregunta 3Seleccione una:
-
-a.
-Es un tipo de recurso que proporciona Terraform para crear infraestructura.
-
-b.
-Es un contenedor estándar de múltiples recursos relacionados, que puede ser compartidos a través de un Private Module Registry.
-
-c.
-Es una herramienta de política como código que se utiliza para asegurar el cumplimiento de ciertos estándares a la hora de definir recursos de infra.
-
-d.
-Es un sinónimo de Provider, es decir, son plugins que permiten interactuar con proveedores cloud, como AWS, Azure y Google Cloud Platform.
-
-
-Pregunta 4
-Sin responder aún
-Se puntúa como 0 sobre 2,00
-Marcar pregunta
-Enunciado de la pregunta
-¿Cuál de las siguientes opciones NO hace parte del flujo de trabajo para operar con el repositorio de Infra como código de AWS?
-
-Pregunta 4Seleccione una:
-
-a.
-PR de stage a master para llevar los cambios de infra a la cuenta de prod de AWS.
-
-
-b.
-Los PRs de feature branch a develop requieren revisión cruzada con el equipo devops.
-
-c.
-Los PRs de develop a stage requieren revisión cruzada con el equipo devops.
-
-d.
-PR de feature branch a develop para llevar los cambios de infra a la cuenta de dev de AWS.
-
-
-e.
-Las ramas de feature se sacan de la rama develop.
-
-
-f.
-Los PRs de stage a master requieren revisión cruzada con el equipo devops.
-
-g.
-PR de develop a stage para llevar los cambios de infra a la cuenta de stg de AWS.
-
-
-Pregunta 5
-Sin responder aún
-Se puntúa como 0 sobre 2,00
-Marcar pregunta
-Enunciado de la pregunta
-A partir del Caso práctico, se deduce que la buena práctica en ADL para definir recursos de AWS para los cuáles no se usan módulos, deben ir en archivos .tf independientes, en ves de usar el main.tf
-
-Pregunta 5Seleccione una:
-Verdadero
-Falso
+#	Empresa	Cargo	Periodo
+1	ADL	QA Junior	7 sept. 2026 – actualidad
+2	DXC Technology	Tester / Automatizador QA (jornada completa)	dic. 2024 – sept. 2026
+3	Banco Davivienda	Tester / Automatizador QA (práctica profesional)	nov. 2023 – oct. 2024
