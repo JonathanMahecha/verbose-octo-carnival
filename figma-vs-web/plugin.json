@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "figma-vs-web",
+  "version": "1.0.0",
+  "description": "QA visual: analiza un frame de Figma y lo compara contra una página web real (estilos, layout, textos y diff de píxeles), generando un reporte de diferencias.",
+  "author": {
+    "name": "David Mahecha"
+  },
+  "license": "MIT",
+  "keywords": [
+    "figma",
+    "comparar figma",
+    "figma vs web",
+    "figma vs página",
+    "diseño vs implementación",
+    "pixel perfect",
+    "qa visual",
+    "regresión visual",
+    "design review",
+    "visual diff"
+  ]
+}
